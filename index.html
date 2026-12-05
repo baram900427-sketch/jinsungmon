@@ -305,6 +305,30 @@ label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}
 .rtag{font-size:9.5px;border-radius:4px;padding:1px 4px;background:var(--cyan);color:#06202a;font-weight:800;margin-left:4px}.rtag.gold{background:var(--gold)}
 .hidden{display:none!important}
 footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-height:1.5}
+
+.sug-wrap{position:relative}
+.sug-box{position:absolute;left:0;right:0;top:100%;z-index:60;margin-top:4px;background:#0f1b2e;border:1px solid #3a5271;border-radius:12px;max-height:340px;overflow-y:auto;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.sug-box.hidden{display:none!important}
+.sug-sec{padding:5px 10px;font-size:10px;color:#8fb0d8;background:#13233a;position:sticky;top:0}
+.sug-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid #1d3049;cursor:pointer}
+.sug-row:active{background:#18304d}
+.sug-row img{width:28px;height:28px;image-rendering:pixelated;object-fit:contain}
+.sug-name{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug-sub{font-size:10px;color:#8fb0d8}
+.sug-rank{font-size:11px;font-weight:900;color:#fbbf24;white-space:nowrap}
+.sug-rank.out{color:#8a9bb5;font-weight:700}
+.pix{image-rendering:pixelated}
+.rec-step input{margin-bottom:6px}
+.eval-card{background:#0f1b2e;border:1px solid #2c4366;border-radius:14px;padding:11px}
+.eval-item{margin-top:9px;font-size:12px}
+.eb2{height:7px;background:#1b2b44;border-radius:4px;overflow:hidden;margin:4px 0}
+.eb2 i{display:block;height:100%;border-radius:4px}
+.eval-grade{font-weight:900;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #475f82}
+.eval-grade.gS{background:#14532d;color:#bbf7d0}.eval-grade.gA{background:#164e63;color:#a5f3fc}.eval-grade.gB{background:#422006;color:#fde68a}.eval-grade.gC,.eval-grade.gD{background:#450a0a;color:#fecaca}
+.gm-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center;background:#16243b;border:1px solid #2c4366;border-radius:14px;padding:9px;margin-bottom:8px;cursor:pointer;position:relative}
+.gm-img{width:72px;height:72px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 6px #000a)}
+.gm-badge{position:absolute;left:6px;top:6px;font-size:9px;font-weight:900;background:#b91c1c;color:#fff;border-radius:6px;padding:1px 5px;z-index:1}
+.gm-fx{font-size:11px;color:#b6c8e4;line-height:1.5;margin-top:3px}
 </style>
 </head>
 <body>
@@ -374,20 +398,24 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
     <h2>파티 추천 & 실전 운영 팁</h2>
     <div class="small" style="margin-bottom:9px">원하는 포켓몬을 고르면 파티 순위 데이터와 상성을 분석해 다음 포지션(선봉/교체/마무리)을 연쇄 추천합니다.</div>
     <div class="rec-grid">
-      <div>
+      <div class="rec-step">
         <label>1단계 · 선봉 (Lead) 선택</label>
+        <input id="recQLead" placeholder="🔍 목록에 없으면 이름으로 검색해서 추가">
         <select id="recLead" onchange="onRecSelect('lead')"></select>
       </div>
-      <div>
-        <label>2단계 · 교체 (Switch) 추천 선택</label>
+      <div class="rec-step">
+        <label>2단계 · 교체 (Switch) 선택 <span class="small">(★ 추천 순)</span></label>
+        <input id="recQSwitch" placeholder="🔍 추천 외 포켓몬 검색해서 넣기">
         <select id="recSwitch" onchange="onRecSelect('switch')"></select>
       </div>
-      <div>
-        <label>3단계 · 마무리 (Closer) 추천 선택</label>
+      <div class="rec-step">
+        <label>3단계 · 마무리 (Closer) 선택 <span class="small">(★ 추천 순)</span></label>
+        <input id="recQCloser" placeholder="🔍 추천 외 포켓몬 검색해서 넣기">
         <select id="recCloser" onchange="onRecSelect('closer')"></select>
       </div>
     </div>
     <div id="recPreview" style="margin-top:10px"></div>
+    <div id="recEval" style="margin-top:10px"></div>
     <div id="recTips" class="tip-box"></div>
   </div>
 </section>
@@ -395,6 +423,11 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 <section id="dex" class="page">
   <h1>도감 검색</h1>
   <p class="lead">도감 번호(#150), 이름, 초성, 지방 및 타입으로 전체 포켓몬을 조회합니다.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+    <button id="dexTabMain" onclick="dexTab('main')">전체 도감</button>
+    <button id="dexTabGmax" class="secondary" onclick="dexTab('gmax')">거다이맥스 도감</button>
+  </div>
+  <div id="dexMain">
   <div class="filter-stack">
     <div>
       <label>도감 번호 / 이름 / 초성</label>
@@ -429,6 +462,21 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
     </div>
     <div id="dexGrid" class="dex-grid"></div>
     <button id="btnMoreDex" class="secondary full" style="margin-top:9px" onclick="dexLimit+=30;renderDex()">도감 더보기 (+30종)</button>
+  </div>
+  </div>
+  <div id="dexGmax" class="hidden">
+    <div class="notice">포켓몬 GO에 등장한 거다이맥스 포켓몬과 고유 거다이 기술(G-Max)입니다. 거다이맥스 포켓몬은 일반 맥스 어택 대신 자신만의 거다이 기술을 쓰고, 맥스 가드(받는 피해 감소)·맥스 스피릿(회복)도 함께 쓸 수 있어요. 부가 효과는 본가 게임 기준이라 GO와 다를 수 있습니다.</div>
+    <div class="filter-stack">
+      <div><label>이름 / 기술 검색</label><input id="gmaxSearch" placeholder="예: 리자몽, 거다이옥염, ㅍㅌ" oninput="renderGmax()"></div>
+    </div>
+    <div class="card">
+      <div class="row between" style="margin-bottom:8px"><h2 style="margin:0">거다이맥스 포켓몬</h2><span id="gmaxCount" class="tag">0종</span></div>
+      <div id="gmaxGrid"></div>
+    </div>
+    <div class="card">
+      <h2>거다이 기술 (G-Max) 정리</h2>
+      <div id="gmaxMoves" class="rank-list"></div>
+    </div>
   </div>
 </section>
 
@@ -517,7 +565,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <section id="events" class="page">
   <h1>일정 · 레이드</h1>
-  <p class="lead">이어지는 이벤트 바와 5성·4성·그림자 5성 레이드 일정을 분리해 확인합니다.</p>
+  <p class="lead">LeekDuck 실시간 피드로 이벤트·레이드·배틀리그 일정을 한글로 보여줍니다.</p>
 
   <div class="tabs3">
     <button id="evTabCal" onclick="evTab('cal')">이벤트</button>
@@ -545,9 +593,16 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
   <div id="evRaid" class="hidden">
     <div class="card">
-      <h2>진행·예정 주요 레이드 (5성 · 4성 · 그림자 5성)</h2>
-      <div class="small" style="margin-bottom:9px">보스 이름을 누르면 상세 페이지로, 카드를 누르면 요약 팝업이 열립니다. 옆에는 20Lv(일반) / 25Lv(날씨 부스트) 100% IV CP가 표시됩니다.</div>
+      <h2>레이드 일정 (진행 중 · 예정)</h2>
+      <div class="small" style="margin-bottom:9px">레이드 아워·레이드 데이·주요 레이드 기간입니다. 카드를 누르면 보스와 기간을 볼 수 있어요.</div>
+      <div id="raidEventList" class="rank-list"></div>
+      <button id="btnMoreRaidEv" class="secondary full hidden" style="margin-top:8px" onclick="moreRaidEv()">일정 더보기</button>
+    </div>
+    <div class="card">
+      <h2>현재 레이드 보스 (5성 · 메가 · 그림자 등)</h2>
+      <div class="small" style="margin-bottom:9px">보스 이름을 누르면 상세 페이지로, 카드를 누르면 요약 팝업이 열립니다. 오른쪽은 잡을 때 100% IV CP(20Lv 일반 / 25Lv 날씨 부스트)입니다.</div>
       <div id="majorRaidList" class="rank-list"></div>
+      <div id="raidSrcNote" class="small" style="margin-top:8px"></div>
     </div>
     <div class="card">
       <div class="row between" style="margin-bottom:8px">
@@ -719,34 +774,10 @@ function calc100CP(a,df,h){
   return{cp20,cp25};
 }
 
-const RAID_SCHEDULE=[
-  {tier:'5성',boss:'아머드 뮤츠',start:'2026-12-03',end:'2026-12-10',types:['에스퍼'],a:182,df:278,h:214},
-  {tier:'그림자 5성',boss:'그림자 루기아',start:'2026-12-05',end:'2026-12-07',types:['에스퍼','비행'],a:193,df:310,h:235},
-  {tier:'4성(메가)',boss:'메가마기라스',start:'2026-12-03',end:'2026-12-10',types:['바위','악'],a:309,df:276,h:225},
-  {tier:'5성',boss:'큐레무',start:'2026-12-10',end:'2026-12-18',types:['드래곤','얼음'],a:246,df:170,h:245},
-  {tier:'4성(메가)',boss:'메가팬텀',start:'2026-12-10',end:'2026-12-18',types:['고스트','독'],a:349,df:199,h:155},
-  {tier:'5성',boss:'다크라이',start:'2026-12-18',end:'2026-12-26',types:['악'],a:285,df:198,h:172}
-];
-const LOW_RAIDS=[
-  {tier:'3성',boss:'드래피온',types:['독','악'],a:180,df:202,h:172},
-  {tier:'3성',boss:'아머까오',types:['강철','비행'],a:163,df:192,h:221},
-  {tier:'1성',boss:'깜까미',types:['악','고스트'],a:141,df:136,h:137},
-  {tier:'1성',boss:'멜탄',types:['강철'],a:118,df:99,h:130}
-];
-
-const DEFAULT_EVENTS=[
-  {title:'열대낙원',start:'2026-12-01',end:'2026-12-07',kind:'이벤트',color:'ev-c1',desc:'풀·물 타입 출현율 증가 및 스페셜 리서치'},
-  {title:'우정 프라이데이',start:'2026-12-04',end:'2026-12-04',kind:'이벤트',color:'ev-c4',desc:'교환 별의모래 할인 및 반짝프렌드 확률 상승'},
-  {title:'거다이맥스 데이',start:'2026-12-05',end:'2026-12-05',kind:'이벤트',color:'ev-c2',desc:'맥스 배틀 보너스 이벤트'},
-  {title:'챔피언스 콜라보',start:'2026-12-08',end:'2026-12-14',kind:'이벤트',color:'ev-c1',desc:'메가 레이드 및 배틀 보너스 집중 주간'},
-  {title:'쌍둥이자리 유성우',start:'2026-12-12',end:'2026-12-16',kind:'이벤트',color:'ev-c2',desc:'별의모래 2배 및 야간 특별 출현'},
-  {title:'시간제한 리서치',start:'2026-12-15',end:'2026-12-21',kind:'이벤트',color:'ev-c3',desc:'12월 선택형 시간제한 리서치 주간'},
-  {title:'윈터 이벤트 2026',start:'2026-12-22',end:'2026-12-28',kind:'이벤트',color:'ev-c1',desc:'얼음 타입 대량 발생 및 사탕 2배'},
-  {title:'새해 2027 카운트다운',start:'2026-12-29',end:'2026-12-31',kind:'이벤트',color:'ev-c4',desc:'연말 부화 거리 1/2 및 새해 코스튬'}
-];
+const DEFAULT_EVENTS=[];
 
 let rankLimit=10, partyLimit=10, dexLimit=30, showAllLowRaid=false;
-let monthCursor=new Date(2026,11,1);
+let monthCursor=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1)})();
 let roster=JSON.parse(localStorage.getItem('gml_roster')||'[]');
 let events=DEFAULT_EVENTS.slice();
 let prevPage='meta';
@@ -756,19 +787,25 @@ const tk=t=>KOTYPE[t]||null;
 const RB='https://raw.githubusercontent.com/';
 const PVR=RB+'pvpoke/pvpoke/master/src/data/';
 const SPR=RB+'PokeAPI/sprites/master/sprites/pokemon/';
+const JSD='https://cdn.jsdelivr.net/gh/';
+const pv=p=>[PVR+p,JSD+'pvpoke/pvpoke@master/src/data/'+p];
+const SD=f=>[RB+'bigfoott/ScrapedDuck/data/'+f,JSD+'bigfoott/ScrapedDuck@data/'+f];
 const SRC=[
-  {key:'gm',label:'PvPoke 게임마스터',urls:[PVR+'gamemaster.min.json',PVR+'gamemaster.json'],kind:'json'},
-  {key:'r1500',label:'슈퍼리그 순위',urls:[PVR+'rankings/all/overall/rankings-1500.json'],kind:'json'},
-  {key:'r2500',label:'하이퍼리그 순위',urls:[PVR+'rankings/all/overall/rankings-2500.json'],kind:'json'},
-  {key:'r10000',label:'마스터리그 순위',urls:[PVR+'rankings/all/overall/rankings-10000.json'],kind:'json'},
-  {key:'rm1500',label:'메가 슈퍼리그 순위',urls:[PVR+'rankings/mega/overall/rankings-1500.json'],kind:'json'},
-  {key:'ko',label:'한글 포켓몬 이름',urls:[RB+'PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv'],kind:'text'},
+  {key:'gm2',label:'PvPoke 게임마스터',urls:[...pv('gamemaster.min.json'),...pv('gamemaster.json')],kind:'json'},
+  {key:'r1500',label:'슈퍼리그 순위 (PvPoke)',urls:pv('rankings/all/overall/rankings-1500.json'),kind:'json'},
+  {key:'r2500',label:'하이퍼리그 순위 (PvPoke)',urls:pv('rankings/all/overall/rankings-2500.json'),kind:'json'},
+  {key:'r10000',label:'마스터리그 순위 (PvPoke)',urls:pv('rankings/all/overall/rankings-10000.json'),kind:'json'},
+  {key:'rm1500',label:'메가 슈퍼리그 순위 (PvPoke)',urls:pv('rankings/mega/overall/rankings-1500.json'),kind:'json'},
+  {key:'rm2500',label:'메가 하이퍼리그 순위 (PvPoke)',urls:pv('rankings/mega/overall/rankings-2500.json'),kind:'json'},
+  {key:'rm10000',label:'메가 마스터리그 순위 (PvPoke)',urls:pv('rankings/mega/overall/rankings-10000.json'),kind:'json'},
+  {key:'names',label:'한글·영문 포켓몬 이름 (PokeAPI)',urls:[RB+'PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv'],kind:'text'},
   {key:'mvid',label:'기술 ID 매핑',urls:[RB+'PokeAPI/pokeapi/master/data/v2/csv/moves.csv'],kind:'text'},
   {key:'mvko',label:'한글 기술 이름',urls:[RB+'PokeAPI/pokeapi/master/data/v2/csv/move_names.csv'],kind:'text'},
-  {key:'ev',label:'실시간 이벤트 피드',urls:[RB+'bigfoott/ScrapedDuck/data/events.min.json'],kind:'json'}
+  {key:'ev',label:'이벤트·배틀리그 일정 (LeekDuck)',urls:SD('events.min.json'),kind:'json'},
+  {key:'raids',label:'현재 레이드 보스 (LeekDuck)',urls:SD('raids.min.json'),kind:'json'}
 ];
 const PV={},DIAG={};
-let GM={},MV={},KO={},MVID={},MVKO={},RK={},NAMEIDX={};
+let GM={},MV={},KO={},MVID={},MVKO={},RK={},NAMEIDX={},EN2DEX={},RAIDS=[],RAID_EVENTS=[];
 
 const MOVE_KO={
   SHADOW_CLAW:'섀도클로',FOUL_PLAY:'속임수',POWER_GEM:'파워젬',THUNDER_SHOCK:'전기쇼크',
@@ -799,7 +836,7 @@ async function clearCache(){const db=await idb;if(db)await new Promise(r=>{const
 function buildGM(j){
   const g={},m={};
   (j.moves||[]).forEach(x=>m[x.moveId]={n:x.name,t:x.type,p:x.power||0,e:x.energy||0,eg:x.energyGain||0,cd:x.cooldown||0});
-  (j.pokemon||[]).forEach(p=>g[p.speciesId]={id:p.speciesId,n:p.speciesName,d:p.dex,t:(p.types||[]).filter(t=>t&&t!=='none'),a:p.baseStats?.atk||0,df:p.baseStats?.def||0,h:p.baseStats?.hp||0,f:p.fastMoves||[],c:p.chargedMoves||[],r:p.released!==false});
+  (j.pokemon||[]).forEach(p=>g[p.speciesId]={id:p.speciesId,n:p.speciesName,d:p.dex,t:(p.types||[]).filter(t=>t&&t!=='none'),a:p.baseStats?.atk||0,df:p.baseStats?.def||0,h:p.baseStats?.hp||0,f:p.fastMoves||[],c:p.chargedMoves||[],r:p.released!==false,fm:p.family?.id||'',pr:p.family?.parent||'',ev:p.family?.evolutions||[]});
   return{g,m};
 }
 const buildRK=a=>Array.isArray(a)?a.slice(0,150).map(e=>({i:e.speciesId,s:e.score,m:e.moveset||[],mu:(e.matchups||[]).slice(0,5).map(x=>x.opponent),co:(e.counters||[]).slice(0,5).map(x=>x.opponent)})):[];
@@ -809,6 +846,17 @@ function buildCSVMap(t,langCheck){
   return o;
 }
 
+const normEn=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function buildNames(t){
+  const ko={},en={};
+  t.split('\n').forEach(l=>{
+    const p=l.split(',');
+    if(!/^\d+$/.test(p[0]))return;
+    if(p[1]==='3')ko[+p[0]]=p[2];
+    else if(p[1]==='9')en[normEn(p[2])]=+p[0];
+  });
+  return{ko,en};
+}
 const FORM_PRE={Shadow:'그림자',Mega:'메가',Primal:'원시',Armored:'아머드'};
 const FORM_SUF={Alolan:'알로라',Galarian:'가라르',Hisuian:'히스이',Paldean:'팔데아'};
 function koName(id){
@@ -831,9 +879,10 @@ async function runSync(force){
         const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
         const txt=await r.text();const raw=s.kind==='json'?JSON.parse(txt):txt;
         let c=raw;
-        if(s.key==='gm')c=buildGM(raw);
-        else if(s.key[0]==='r')c=buildRK(raw);
-        else if(s.key==='ko'||s.key==='mvko')c=buildCSVMap(raw,true);
+        if(s.key==='gm2')c=buildGM(raw);
+        else if(/^rm?\d+$/.test(s.key))c=buildRK(raw);
+        else if(s.key==='names')c=buildNames(raw);
+        else if(s.key==='mvko')c=buildCSVMap(raw,true);
         else if(s.key==='mvid')c=buildCSVMap(raw,false);
         PV[s.key]=c;DIAG[s.key]={st:'ok',at:Date.now()};
         await kvSet('data:'+s.key,c);await kvSet('meta:'+s.key,{at:Date.now()});
@@ -848,24 +897,109 @@ async function runSync(force){
 }
 
 function applyData(){
-  if(PV.gm){GM=PV.gm.g;MV=PV.gm.m}
-  KO=PV.ko||{};MVID=PV.mvid||{};MVKO=PV.mvko||{};
+  if(PV.gm2){GM=PV.gm2.g;MV=PV.gm2.m}
+  KO=PV.names?.ko||{};EN2DEX=PV.names?.en||{};MVID=PV.mvid||{};MVKO=PV.mvko||{};
   [1500,2500,10000].forEach(c=>{if(PV['r'+c])RK[c]=PV['r'+c]});
-  if(PV.rm1500)RK.m1500=PV.rm1500;
+  [1500,2500,10000].forEach(c=>{if(PV['rm'+c])RK['m'+c]=PV['rm'+c]});
 
   NAMEIDX={};
   SAMPLE_SPECIES.forEach(s=>{NAMEIDX[s.name]=s.id});
   Object.values(GM).forEach(s=>{NAMEIDX[koName(s.id)]=s.id});
+  buildSpList();
 
   const dl=document.getElementById('nameList')||Object.assign(document.createElement('datalist'),{id:'nameList'});
   if(!dl.parentNode)document.body.appendChild(dl);
   dl.innerHTML=Object.keys(NAMEIDX).slice(0,1200).map(n=>`<option value="${esc(n)}">`).join('');
 
+  buildFeeds();
   buildLeagues();
   renderMeta();
   renderDex();
   renderRoster();
+  buildRaidTargetSelect();
+  renderCalendar();
   renderRaids();
+  renderGbl();
+  renderGmax();
+}
+
+/* ===== 포켓몬 검색 자동완성 (이름 유사 목록 + 진화 계열 + 리그 순위) ===== */
+let SPLIST=[];
+function buildSpList(){
+  SPLIST=Object.values(GM).filter(s=>s.r&&!/_(xs|xl)$/.test(s.id)).map(s=>({
+    id:s.id,d:s.d,name:koName(s.id),types:s.t.map(tk).filter(Boolean),
+    fm:s.fm||'',shadow:/_shadow$/.test(s.id),a:s.a,df:s.df,h:s.h
+  }));
+}
+const leagueKeyNow=()=>document.getElementById('league')?.value||'m1500';
+let _rkCache={};
+function rankOf(id,k){
+  const rows=leagueRows(k);
+  if(!rows.length){const i=SAMPLE_SPECIES.findIndex(x=>x.id===id);return i>=0?i+1:0}
+  const key=k+'|'+rows.length+'|'+(rows[0]?.i||'');
+  let m=_rkCache[key];
+  if(!m){m={};rows.forEach((e,i)=>{if(!(e.i in m))m[e.i]=i+1});_rkCache={[key]:m}}
+  return m[id]||0;
+}
+function suggestSpecies(q,limitMain=7,limitEvo=10){
+  const k=leagueKeyNow();
+  q=String(q||'').trim().replace(/^#/,'');
+  const pool=SPLIST.length?SPLIST:SAMPLE_SPECIES.map(s=>({id:s.id,d:s.d,name:s.name,types:s.types,fm:'',shadow:false}));
+  const wantShadow=/그림자/.test(q),num=/^\d+$/.test(q);
+  const base=pool.filter(p=>wantShadow||!p.shadow);
+  const qq=q.replace(/\s/g,'');
+  const sc=p=>{const n=p.name.replace(/\s/g,'');return n===qq?0:n.startsWith(qq)?1:n.includes(qq)?2:3};
+  const hit=base.filter(p=>num?String(p.d)===q:matchName(p.name,q));
+  hit.sort((a,b)=>sc(a)-sc(b)||((rankOf(a.id,k)||999)-(rankOf(b.id,k)||999))||a.d-b.d);
+  const seen=new Set(),main=[];
+  for(const p of hit){if(seen.has(p.name))continue;seen.add(p.name);main.push(p);if(main.length>=limitMain)break}
+  const evo=[];
+  [...new Set(main.slice(0,3).map(p=>p.fm).filter(Boolean))].forEach(f=>{
+    base.filter(p=>p.fm===f).sort((a,b)=>a.d-b.d).forEach(p=>{
+      if(!seen.has(p.name)&&evo.length<limitEvo){seen.add(p.name);evo.push(p)}
+    });
+  });
+  const dec=p=>({...p,rank:rankOf(p.id,k)});
+  return{main:main.map(dec),evo:evo.map(dec),k};
+}
+function sugIcon(h){
+  return h.d?`<img class="pix" src="${SPR}${h.d}.png" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'orb\\' style=\\'width:28px;height:28px;font-size:11px\\'>◈</div>'">`:`<div class="orb" style="width:28px;height:28px;font-size:11px">◈</div>`;
+}
+function sugRows(title,arr){
+  return `<div class="sug-sec">${title}</div>`+arr.map(h=>`
+    <div class="sug-row" data-n="${esc(h.name)}">
+      ${sugIcon(h)}
+      <div style="min-width:0"><div class="sug-name">${esc(h.name)}</div><div class="sug-sub">No.${String(h.d).padStart(3,'0')} · ${h.types.join('/')}</div></div>
+      <span class="sug-rank ${h.rank?'':'out'}">${h.rank?'#'+h.rank+'위':'순위밖'}</span>
+    </div>`).join('');
+}
+function attachSuggest(inputId,onPick){
+  const inp=document.getElementById(inputId);if(!inp||inp.dataset.sug)return;
+  inp.dataset.sug='1';inp.setAttribute('autocomplete','off');
+  const wrap=document.createElement('div');wrap.className='sug-wrap';
+  inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+  const box=document.createElement('div');box.className='sug-box hidden';wrap.appendChild(box);
+  const render=()=>{
+    const q=inp.value.trim();
+    if(!q){box.classList.add('hidden');return}
+    const r=suggestSpecies(q);
+    if(!r.main.length){box.innerHTML='<div class="sug-sec">일치하는 포켓몬이 없습니다</div>';box.classList.remove('hidden');return}
+    box.innerHTML=sugRows(`검색 결과 · ${leagueName(r.k)} 기준 순위`,r.main)+(r.evo.length?sugRows('같은 진화 계열',r.evo):'');
+    box.classList.remove('hidden');
+    box.querySelectorAll('.sug-row').forEach(row=>row.addEventListener('click',()=>{
+      box.classList.add('hidden');onPick(row.dataset.n);
+    }));
+  };
+  inp.addEventListener('input',render);
+  inp.addEventListener('focus',render);
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target))box.classList.add('hidden')});
+}
+function initSuggest(){
+  attachSuggest('metaSearch',n=>{const i=document.getElementById('metaSearch');i.value=n;rankLimit=10;renderMeta()});
+  attachSuggest('dexSearch',n=>{const i=document.getElementById('dexSearch');i.value=n;dexLimit=30;renderDex()});
+  attachSuggest('recQLead',n=>recPick('lead',n));
+  attachSuggest('recQSwitch',n=>recPick('switch',n));
+  attachSuggest('recQCloser',n=>recPick('closer',n));
 }
 
 function showPage(id,btn){
@@ -905,33 +1039,111 @@ function spriteImg(name,cls=''){
   return dex?`<img class="sprite ${cls}" src="${SPR}${dex}.png" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'orb\\'>◈</div>'">`:`<div class="orb">◈</div>`;
 }
 
-const LEAGUES=[
-  {k:'m1500',ko:'메가 슈퍼리그',active:true},
-  {k:1500,ko:'슈퍼리그',active:true},
-  {k:2500,ko:'하이퍼리그',active:false},
-  {k:10000,ko:'마스터리그',active:false}
+const LEAGUE_DEFS=[
+  {k:'m1500',ko:'메가 슈퍼리그',cap:1500},
+  {k:'m2500',ko:'메가 하이퍼리그',cap:2500},
+  {k:'m10000',ko:'메가 마스터리그',cap:10000},
+  {k:'1500',ko:'슈퍼리그',cap:1500},
+  {k:'2500',ko:'하이퍼리그',cap:2500},
+  {k:'10000',ko:'마스터리그',cap:10000}
 ];
+const LEAGUE_BY_KEY=Object.fromEntries(LEAGUE_DEFS.map(l=>[l.k,l]));
+const leagueName=k=>LEAGUE_BY_KEY[String(k)]?.ko||String(k);
+const capOf=k=>LEAGUE_BY_KEY[String(k)]?.cap||(Number(k)||1500);
+const fmtMD=d=>`${d.getMonth()+1}/${d.getDate()}`;
+
+/* ---- 배틀리그 일정: LeekDuck 피드 우선, 실패 시 공식 발표 일정(저장본) ---- */
+const GBL_FALLBACK=[
+  ['2026-12-01','2026-12-08',['Great League: Mega Edition','Ultra League: Mega Edition','Master League: Mega Edition']],
+  ['2026-12-08','2026-12-15',['Great League: Mega Edition','Mountain Cup: Great League Edition']],
+  ['2026-12-15','2026-12-22',['Ultra League: Mega Edition','Holiday Cup: Great League Edition']],
+  ['2026-12-22','2026-12-29',['Master League: Mega Edition']],
+  ['2026-12-29','2027-01-05',['Great League: Mega Edition','Ultra League: Mega Edition','Master League: Mega Edition']],
+  ['2027-01-05','2027-01-12',['Great League: Mega Edition','Fighting Cup: Great League Edition']],
+  ['2027-01-12','2027-01-19',['Ultra League: Mega Edition','Jungle Cup: Great League Edition']],
+  ['2027-01-19','2027-01-26',['Master League','Master League: Mega Edition']],
+  ['2027-01-26','2027-02-02',['Great League: Mega Edition','Ultra League: Mega Edition','Master League: Mega Edition']],
+  ['2027-02-09','2027-02-16',['Ultra League: Mega Edition','Love Cup: Great League Edition','2027 GO Championship Series Cup: Great League Edition']],
+  ['2027-02-16','2027-02-23',['Master League: Mega Edition','Mega Catch Cup: Great League Edition','2027 GO Championship Series Cup: Great League Edition']],
+  ['2027-02-23','2027-03-02',['Great League: Mega Edition','Ultra League: Mega Edition','Master League: Mega Edition','Mega Catch Cup: Great League Edition']]
+];
+const CUP_WORDS=[['Championship Series','챔피언십 시리즈'],['Mega Catch','메가 캐치'],['Mega Color','메가 컬러'],['Mega Halloween','메가 할로윈'],['Mountain','마운틴'],['Holiday','홀리데이'],['Fighting','격투'],['Jungle','정글'],['Love','러브'],['Willpower','의지'],['Retro','레트로'],['Fantasy','판타지'],['Little','리틀']];
+function koCup(p){
+  let s=String(p||'').trim(),suf='';
+  const ed=s.match(/:\s*(Great|Ultra|Master|Little)\s+(?:League\s+)?Edition$/i);
+  if(ed){suf={great:'슈퍼리그',ultra:'하이퍼리그',master:'마스터리그',little:'리틀'}[ed[1].toLowerCase()];s=s.slice(0,ed.index)}
+  CUP_WORDS.forEach(([a,b])=>{s=s.replace(new RegExp(a,'i'),b)});
+  s=s.replace(/\bCup\b/i,'컵').replace(/\bLeague\b/i,'리그');
+  return s+(suf?` (${suf})`:'');
+}
+function classifyGblPart(p){
+  const s=String(p||'').trim();
+  const m=s.match(/^(great|ultra|master) league(?::\s*mega edition)?$/i);
+  if(m){
+    const mega=/mega edition/i.test(s),n={great:'1500',ultra:'2500',master:'10000'}[m[1].toLowerCase()];
+    const k=(mega?'m':'')+n;return{k,ko:leagueName(k)};
+  }
+  return{k:null,ko:koCup(s)};
+}
+function parseGblName(name){
+  const [main,season]=String(name||'').split('|').map(x=>x.trim());
+  return{parts:String(main||'').split(/\s*&\s*|\s+and\s+/i).filter(Boolean).map(classifyGblPart),season:season||''};
+}
+let GBL=[];
+function buildGbl(feed){
+  const map={};
+  (feed||[]).filter(e=>e.eventType==='go-battle-league'&&e.start&&e.end).forEach(e=>{
+    const key=e.start+'|'+e.end,pn=parseGblName(e.name);
+    const o=map[key]||(map[key]={start:new Date(e.start),end:new Date(e.end),parts:[],season:pn.season});
+    pn.parts.forEach(p=>{if(!o.parts.some(q=>q.ko===p.ko))o.parts.push(p)});
+  });
+  let arr=Object.values(map).filter(o=>!isNaN(o.start)&&!isNaN(o.end));
+  if(!arr.length){
+    arr=GBL_FALLBACK.map(([s,e,ps])=>({start:new Date(s+'T21:00:00Z'),end:new Date(e+'T21:00:00Z'),parts:ps.map(classifyGblPart),season:'Daydream Destinations',fallback:true}));
+  }
+  GBL=arr.sort((a,b)=>a.start-b.start);
+}
+const activeSlots=()=>{const n=Date.now();return GBL.filter(s=>s.start<=n&&n<s.end)};
+function activeLeagueKeys(){const set=new Set();activeSlots().forEach(s=>s.parts.forEach(p=>p.k&&set.add(p.k)));return set}
+
 function buildLeagues(){
-  const sorted=[...LEAGUES].sort((a,b)=>(b.active?1:0)-(a.active?1:0));
-  const opts=sorted.map(l=>`<option value="${l.k}">${l.active?'● ':''}${l.ko}${l.active?' (진행 중)':''}</option>`).join('');
+  const act=activeLeagueKeys();
+  const sorted=[...LEAGUE_DEFS].sort((a,b)=>(act.has(b.k)?1:0)-(act.has(a.k)?1:0));
+  const opts=sorted.map(l=>`<option value="${l.k}">${act.has(l.k)?'● ':''}${l.ko}${act.has(l.k)?' (진행 중)':''}</option>`).join('');
   const s1=document.getElementById('league'),s2=document.getElementById('teamLeague');
   const prev1=s1.value,prev2=s2.value;
   s1.innerHTML=opts;s2.innerHTML=opts;
-  if(prev1)s1.value=prev1;if(prev2)s2.value=prev2;
-  document.getElementById('leagueNote').textContent='진행 중 리그: 메가 슈퍼리그 · 슈퍼리그 (목록 최상단 고정)';
+  if(prev1&&LEAGUE_BY_KEY[prev1])s1.value=prev1;
+  if(prev2&&LEAGUE_BY_KEY[prev2])s2.value=prev2;
+  updateLeagueNote();
 }
-function onLeagueChange(){rankLimit=10;partyLimit=10;renderMeta()}
-
-function currentLeagueList(){
+function updateLeagueNote(){
+  const act=activeLeagueKeys(),names=LEAGUE_DEFS.filter(l=>act.has(l.k)).map(l=>l.ko);
+  const sl=activeSlots()[0];
+  let t=names.length?`진행 중 리그: ${names.join(' · ')}${sl?` (${fmtMD(sl.start)} ~ ${fmtMD(sl.end)})`:''}${sl?.fallback?' · 저장된 공식 발표 일정':' · 실시간 피드'}`:'진행 중 리그 정보를 찾지 못했습니다.';
   const k=document.getElementById('league').value;
-  if(Object.keys(GM).length&&RK[k]?.length){
-    return RK[k].map((e,idx)=>{
+  if(String(k)[0]==='m'&&!RK[k]?.length&&RK[String(k).slice(1)]?.length)t+=' · 이 리그의 메가 전용 순위를 받지 못해 일반 순위를 표시 중입니다.';
+  document.getElementById('leagueNote').textContent=t;
+}
+function onLeagueChange(){rankLimit=10;partyLimit=10;renderMeta();updateLeagueNote()}
+
+function leagueRows(k){
+  let src=RK[k];
+  if(!src?.length&&String(k)[0]==='m')src=RK[String(k).slice(1)];
+  return src||[];
+}
+function currentLeagueList(k){
+  k=k??document.getElementById('league').value;
+  const src=leagueRows(k);
+  if(Object.keys(GM).length&&src.length){
+    return src.map((e,idx)=>{
       const g=GM[e.i];if(!g)return null;
       return{
         id:g.id,d:g.d,name:koName(g.id),
         types:g.t.map(tk).filter(Boolean),
         rank:idx+1,score:Number(e.s||0).toFixed(1),
         fast:mvName(e.m[0]),charged:e.m.slice(1).map(mvName),
+        mt:e.m.map(m=>tk(MV[m]?.t)).filter(Boolean),
         mu:e.mu.map(koName),co:e.co.map(koName)
       };
     }).filter(Boolean);
@@ -1008,35 +1220,143 @@ function renderPartyRanks(full){
 }
 function moreParty(){partyLimit+=10;renderPartyRanks(currentLeagueList())}
 
+let recSig='';
 function initPartyRecommender(full){
+  const league=document.getElementById('league').value;
+  const sig=league+'|'+full.length+'|'+(full[0]?.name||'');
   const selL=document.getElementById('recLead');
+  if(sig===recSig&&selL.options.length)return;
+  recSig=sig;
   const prevL=selL.value;
   const names=[...new Set([...PARTY_POOL.map(x=>x.lead),...full.slice(0,25).map(x=>x.name)])];
+  if(prevL&&!names.includes(prevL))names.unshift(prevL);
   selL.innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
-  if(prevL&&names.includes(prevL))selL.value=prevL;
+  if(prevL)selL.value=prevL;
   onRecSelect('lead');
 }
 
+/* 선택한 멤버의 약점을 메우고, 상대 카운터를 잡아주는 포켓몬을 리그 순위에서 골라 추천 */
+function synergyList(chosen,exclude){
+  const list=currentLeagueList().slice(0,80);
+  const team=chosen.map(n=>findSpeciesByName(n)).filter(Boolean);
+  const cnt={};
+  TYPES.forEach(t=>{
+    cnt[t]=team.filter(s=>effectiveness(t,s.types)>1.05).length-team.filter(s=>effectiveness(t,s.types)<0.95).length;
+  });
+  const myCounters=new Set();
+  chosen.forEach(n=>{const h=list.find(x=>x.name===n);(h?.co||[]).forEach(c=>myCounters.add(c))});
+  return list.filter(x=>!exclude.includes(x.name)).map(x=>{
+    let s=Number(x.score)/8;
+    TYPES.forEach(t=>{
+      if(cnt[t]>0){const e=effectiveness(t,x.types);if(e<0.95)s+=2*cnt[t];else if(e>1.05)s-=1.5}
+    });
+    (x.mu||[]).forEach(m=>{if(myCounters.has(m))s+=3});
+    return{name:x.name,s};
+  }).sort((a,b)=>b.s-a.s);
+}
+function optList(recs,others){
+  return [...recs.map(n=>`<option value="${esc(n)}">★ 추천 · ${esc(n)}</option>`),...others.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`)].join('');
+}
 function onRecSelect(step){
   const lead=document.getElementById('recLead').value;
   const selS=document.getElementById('recSwitch');
   const selC=document.getElementById('recCloser');
+  const full=currentLeagueList();
 
   if(step==='lead'){
-    const matchedSw=[...new Set(PARTY_POOL.filter(p=>p.lead===lead).map(p=>p.sw))];
-    const fallbackSw=SAMPLE_SPECIES.map(x=>x.name).filter(n=>n!==lead);
-    const swList=[...new Set([...matchedSw,...fallbackSw])].slice(0,12);
-    selS.innerHTML=swList.map((n,i)=>`<option value="${esc(n)}">${i<matchedSw.length?'★ 추천 · ':''}${esc(n)}</option>`).join('');
+    const rec=synergyList([lead],[lead]).slice(0,8).map(x=>x.name);
+    const others=full.slice(0,40).map(x=>x.name).filter(n=>n!==lead&&!rec.includes(n));
+    selS.innerHTML=optList(rec,others);
   }
   const sw=selS.value;
   if(step==='lead'||step==='switch'){
-    const matchedCl=[...new Set(PARTY_POOL.filter(p=>p.lead===lead&&p.sw===sw).map(p=>p.cl))];
-    const matchedCl2=[...new Set(PARTY_POOL.filter(p=>p.lead===lead||p.sw===sw).map(p=>p.cl))];
-    const fallbackCl=SAMPLE_SPECIES.map(x=>x.name).filter(n=>n!==lead&&n!==sw);
-    const clList=[...new Set([...matchedCl,...matchedCl2,...fallbackCl])].slice(0,12);
-    selC.innerHTML=clList.map((n,i)=>`<option value="${esc(n)}">${i<matchedCl2.length?'★ 추천 · ':''}${esc(n)}</option>`).join('');
+    const rec=synergyList([lead,sw],[lead,sw]).slice(0,8).map(x=>x.name);
+    const others=full.slice(0,40).map(x=>x.name).filter(n=>n!==lead&&n!==sw&&!rec.includes(n));
+    selC.innerHTML=optList(rec,others);
   }
   renderRecTips(lead,selS.value,selC.value);
+}
+function recPick(step,name){
+  const ids={lead:['recLead','recQLead'],switch:['recSwitch','recQSwitch'],closer:['recCloser','recQCloser']}[step];
+  const sel=document.getElementById(ids[0]);
+  let opt=[...sel.options].find(o=>o.value===name);
+  if(!opt){opt=new Option('＋ 직접 선택 · '+name,name);sel.insertBefore(opt,sel.firstChild)}
+  sel.value=name;
+  document.getElementById(ids[1]).value='';
+  onRecSelect(step);
+}
+
+/* ===== 파티 완성도 평가 ===== */
+function evalParty(members,k){
+  const list=currentLeagueList(k);
+  const mem=members.filter(m=>m&&m.name).map(m=>{
+    const hit=list.find(x=>x.name===m.name);
+    const sp=findSpeciesByName(m.name);
+    const types=(m.types&&m.types.length)?m.types:(hit?hit.types:(sp?sp.types:[]));
+    return{name:m.name,types,hit,score:hit?Number(hit.score):null,mt:(hit&&hit.mt&&hit.mt.length)?hit.mt:types,co:hit?hit.co:[]};
+  });
+  if(mem.length<2)return null;
+  const N=TYPES.length,tips=[];
+
+  // 1) 방어 커버리지 + 2) 약점 겹침
+  let defCov=0;const lacking=[],weakCnt={};
+  TYPES.forEach(t=>{
+    const effs=mem.map(m=>m.types.length?effectiveness(t,m.types):1);
+    weakCnt[t]=effs.filter(e=>e>1.05).length;
+    if(effs.some(e=>e<0.95))defCov++;else lacking.push(t);
+  });
+  const w3=TYPES.filter(t=>weakCnt[t]>=3),w2=TYPES.filter(t=>weakCnt[t]===2);
+  const sDef=Math.round(25*defCov/N);
+  const sOver=Math.max(0,Math.min(20,20-6*w3.length-2*w2.length));
+
+  // 3) 공격 커버리지 (보유 기술 타입 기준, 순위 데이터가 없으면 본인 타입)
+  const atk=[...new Set(mem.flatMap(m=>m.mt))];
+  const missing=TYPES.filter(d=>!atk.some(a=>effectiveness(a,[d])>1.05));
+  const sOff=Math.round(25*(N-missing.length)/N);
+
+  // 4) 메타 경쟁력 (리그 순위 점수 평균, 순위밖은 70점으로 계산)
+  const ranked=mem.filter(m=>m.score!=null),unranked=mem.filter(m=>m.score==null);
+  const avg=(ranked.reduce((s,m)=>s+m.score,0)+70*unranked.length)/mem.length;
+  const sMeta=Math.round(Math.max(0,Math.min(1,(avg-70)/28))*20);
+
+  // 5) 위협 분산 (2마리 이상이 같은 카운터에게 약하면 감점)
+  const thr={};
+  mem.forEach(m=>(m.co||[]).forEach(c=>{thr[c]=(thr[c]||0)+1}));
+  const common=Object.entries(thr).filter(([,v])=>v>=2).sort((a,b)=>b[1]-a[1]).map(([n])=>n);
+  const hasCo=mem.some(m=>m.co&&m.co.length);
+  const sThr=hasCo?Math.max(0,10-3*common.length):6;
+
+  const total=sDef+sOver+sOff+sMeta+sThr;
+  const grade=total>=85?'S':total>=75?'A':total>=65?'B':total>=55?'C':'D';
+
+  if(lacking.length)tips.push(`<b>${lacking.slice(0,5).join('·')}</b> 타입 공격을 받아낼 멤버가 없습니다. 해당 타입에 내성이 있는 포켓몬으로 교체를 고려하세요.`);
+  if(w3.length)tips.push(`파티 전원이 <b>${w3.join('·')}</b> 타입에 약합니다. 가장 큰 구멍이니 우선 보완하세요.`);
+  else if(w2.length)tips.push(`<b>${w2.slice(0,4).join('·')}</b> 타입에 2마리가 약합니다. 세 번째 멤버로 커버해 주세요.`);
+  if(missing.length)tips.push(`<b>${missing.slice(0,5).join('·')}</b> 타입 상대에게 효과가 좋은 공격이 없습니다.`);
+  if(unranked.length)tips.push(`<b>${unranked.map(m=>m.name).join(', ')}</b>은(는) 선택 리그 상위 순위 밖입니다. 순위권 포켓몬과 비교해 보세요.`);
+  if(common.length)tips.push(`<b>${common.slice(0,3).join(', ')}</b>에게 2마리 이상이 약합니다 (공통 위협).`);
+
+  const items=[
+    {label:'방어 상성 커버',v:sDef,m:25,note:`${N}개 타입 중 ${defCov}개를 받아낼 수 있어요`},
+    {label:'약점 겹침 최소화',v:sOver,m:20,note:w3.length||w2.length?`3마리 약점 ${w3.length}개 · 2마리 약점 ${w2.length}개`:'겹치는 약점이 없어요'},
+    {label:'공격 커버리지',v:sOff,m:25,note:`${N}개 타입 중 ${N-missing.length}개에 효과가 좋은 공격이 있어요`},
+    {label:'메타 경쟁력',v:sMeta,m:20,note:`리그 순위 점수 평균 ${avg.toFixed(1)}${unranked.length?` (순위밖 ${unranked.length}마리)`:''}`},
+    {label:'위협 분산',v:sThr,m:10,note:hasCo?(common.length?`공통 약점 상대 ${common.length}종`:'공통으로 밀리는 상대가 없어요'):'카운터 데이터 없음 (기본 점수)'}
+  ];
+  return{total,grade,items,tips};
+}
+function renderEval(r){
+  if(!r)return '';
+  const col=(v,m)=>v/m>=.75?'#22c55e':v/m>=.5?'#eab308':'#ef4444';
+  return `<div class="eval-card">
+    <div class="row between"><b>📊 파티 완성도 평가</b><span class="eval-grade g${r.grade}">${r.grade}등급 · ${r.total}점</span></div>
+    ${r.items.map(it=>`<div class="eval-item">
+      <div class="row between"><span>${it.label}</span><b>${it.v}/${it.m}</b></div>
+      <div class="eb2"><i style="width:${Math.round(it.v/it.m*100)}%;background:${col(it.v,it.m)}"></i></div>
+      <div class="small">${it.note}</div></div>`).join('')}
+    ${r.tips.length?`<div class="notice" style="margin:8px 0 0"><b>보완 포인트</b><ul style="margin:4px 0 0 16px;padding:0">${r.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
+    <div class="small" style="margin-top:6px">타입 상성과 PvPoke 순위·카운터 데이터를 바탕으로 한 참고용 점수입니다.</div>
+  </div>`;
 }
 
 function renderRecTips(lead,sw,cl){
@@ -1046,13 +1366,14 @@ function renderRecTips(lead,sw,cl){
 
   document.getElementById('recPreview').innerHTML=`
     <div class="party-trio">
-      ${[['선봉', 'lead', lead],['교체', 'sw', sw],['마무리', 'cl', cl]].map(([r,cls,nm])=>`
+      ${[['선봉','lead',lead],['교체','sw',sw],['마무리','cl',cl]].map(([r,cls,nm])=>`
         <div class="slot-box" onclick="openDetail('${esc(nm)}')" style="cursor:pointer">
           <span class="slot-role ${cls}">${r}</span>
           <div style="display:flex;justify-content:center">${spriteImg(nm)}</div>
           <div class="slot-name">${esc(nm)}</div>
         </div>`).join('')}
     </div>`;
+  document.getElementById('recEval').innerHTML=renderEval(evalParty([lead,sw,cl].map(n=>({name:n}))));
 
   const tips=[];
   if(lead.includes('깜까미')){
@@ -1185,15 +1506,15 @@ function switchBuilderMode(mode){
   document.getElementById('tabBuildRaid').classList.toggle('secondary',mode!=='raid');
 }
 function buildRaidTargetSelect(){
-  const activeRaids=RAID_SCHEDULE.map(r=>`<option value="boss:${esc(r.boss)}">🔥 [진행 중 ${r.tier}] ${esc(r.boss)} (${r.types.join('/')})</option>`).join('');
+  const active=RAIDS.filter(r=>r.major).map(r=>`<option value="boss:${esc(r.ko)}">🔥 [진행 중 ${esc(r.label)}] ${esc(r.ko)}${r.types.length?` (${r.types.join('/')})`:''}</option>`).join('');
   const typeOpts=TYPES.map(t=>`<option value="type:${t}">⚔️ ${t} 타입 보스 공략</option>`).join('');
-  document.getElementById('raidTarget').innerHTML=`<optgroup label="현재 진행·예정 레이드 보스 (최상단)">${activeRaids}</optgroup><optgroup label="속성별 레이드 공략">${typeOpts}</optgroup>`;
+  document.getElementById('raidTarget').innerHTML=`${active?`<optgroup label="현재 진행 중 레이드 보스 (최상단)">${active}</optgroup>`:''}<optgroup label="속성별 레이드 공략">${typeOpts}</optgroup>`;
 }
 buildRaidTargetSelect();
 
 function recommendBattleTeams(){
   if(roster.length<3){document.getElementById('teamResults').innerHTML='배틀 파티 추천을 위해 내 포켓몬을 최소 3마리 이상 등록해 주세요.';return}
-  const cap=Number(document.getElementById('teamLeague').value)||1500;
+  const lk=document.getElementById('teamLeague').value,cap=capOf(lk);
   let best=null;
   for(let i=0;i<roster.length;i++)for(let j=i+1;j<roster.length;j++)for(let k=j+1;k<roster.length;k++){
     const team=[roster[i],roster[j],roster[k]];
@@ -1204,7 +1525,7 @@ function recommendBattleTeams(){
     if(!best||sc>best.sc)best={team,sc,cov};
   }
   document.getElementById('teamResults').innerHTML=`
-    <b>추천 배틀 파티 (방어 커버리지 ${best.cov}/18 타입)</b>
+    <b>추천 배틀 파티 (방어 커버리지 ${best.cov}/${TYPES.length} 타입)</b>
     <div class="party-trio">
       ${best.team.map((p,idx)=>`
         <div class="slot-box">
@@ -1213,15 +1534,17 @@ function recommendBattleTeams(){
           <div class="slot-name">${esc(p.name)}</div>
           <div class="small">CP ${p.cp}</div>
         </div>`).join('')}
-    </div>`;
+    </div>
+    ${renderEval(evalParty(best.team.map(p=>({name:p.name,types:p.types})),lk))}`;
 }
+
 function recommendRaidTeam(){
   if(!roster.length){document.getElementById('teamResults').innerHTML='레이드 파티 추천을 위해 내 포켓몬을 1마리 이상 등록해 주세요.';return}
   const val=document.getElementById('raidTarget').value;
   let defTypes=['에스퍼'],label=val;
   if(val.startsWith('boss:')){
     const bName=val.slice(5);
-    const r=RAID_SCHEDULE.find(x=>x.boss===bName);
+    const r=RAIDS.find(x=>x.ko===bName);
     defTypes=r?r.types:['에스퍼'];label=`${bName} (${defTypes.join('/')})`;
   }else{
     const t=val.slice(5);defTypes=[t];label=`${t} 속성 보스`;
@@ -1294,7 +1617,7 @@ function renderCalendar(){
   document.getElementById('calendar').innerHTML=html;
 
   const ym=`${y}-${String(m+1).padStart(2,'0')}`;
-  const mEvs=events.filter(ev=>ev.start.startsWith(ym)||ev.end.startsWith(ym));
+  const mEvs=events.filter(ev=>ev.start.startsWith(ym)||ev.end.startsWith(ym)).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
   document.getElementById('eventList').innerHTML=mEvs.map(ev=>`
     <div class="rank-row" style="grid-template-columns:10px minmax(0,1fr) auto" onclick="openEventModal(${events.indexOf(ev)})">
       <div class="${ev.color||'ev-c1'}" style="width:8px;height:28px;border-radius:4px"></div>
@@ -1303,98 +1626,324 @@ function renderCalendar(){
         <div class="rank-moves">${ev.start.slice(5)} ~ ${ev.end.slice(5)} · ${esc(ev.desc||'')}</div>
       </div>
       <span class="tag">상세</span>
-    </div>`).join('')||'<div class="small">이번 달 등록된 이벤트가 없습니다.</div>';
+    </div>`).join('')||`<div class="small">이번 달 표시할 이벤트가 없습니다.${events.length?'':' (피드 연결 안 됨: '+(DIAG.ev?.err||'대기 중')+')'}</div>`;
 }
 
 function openEventModal(i){
   const ev=events[i];if(!ev)return;
+  const link=ev.link?`<div style="margin-top:8px"><a href="${esc(ev.link)}" target="_blank" rel="noopener" style="color:var(--cyan)">원문 보기 (LeekDuck) ↗</a></div>`:'';
   document.getElementById('modalBody').innerHTML=`
     <div class="row between"><span class="tag">${esc(ev.kind)}</span><button class="ghost" onclick="closeModal()">닫기</button></div>
     <h2 style="margin:10px 0 4px">${esc(ev.title)}</h2>
-    <div class="small" style="margin-bottom:10px">기간: ${ev.start} ~ ${ev.end}</div>
-    <div class="notice" style="margin-bottom:0">${esc(ev.desc||'공식 일정 안내')}</div>`;
+    <div class="small" style="margin-bottom:10px">기간: ${ev._s?fmtDT(ev._s)+' ~ '+fmtDT(ev._e):ev.start+' ~ '+ev.end}</div>
+    <div class="notice" style="margin-bottom:0">${esc(ev.desc||'공식 일정 안내')}</div>${link}`;
   document.getElementById('modalBg').classList.add('show');
 }
 
-function renderRaids(){
-  document.getElementById('majorRaidList').innerHTML=RAID_SCHEDULE.map((r,idx)=>{
-    const cp=calc100CP(r.a,r.df,r.h);
-    return `
-    <div class="rank-row" style="grid-template-columns:38px minmax(0,1fr) 88px" onclick="openRaidPopup(${idx})">
-      ${spriteImg(r.boss)}
-      <div class="rank-info">
-        <div class="rank-name-line">
-          <span class="tag" style="background:#3b1629;border-color:#9f1239;color:#fda4af">${esc(r.tier)}</span>
-          <span class="rank-name plink" onclick="event.stopPropagation();openDetail('${esc(r.boss)}')">${esc(r.boss)}</span>
-        </div>
-        <div class="rank-moves">${r.start.slice(5)} ~ ${r.end.slice(5)} · ${r.types.join('/')}</div>
-      </div>
-      <div style="text-align:right;font-size:10px;line-height:1.35">
-        <div style="color:var(--cyan);font-weight:800">20Lv ${cp.cp20}</div>
-        <div style="color:var(--gold);font-weight:800">25Lv ${cp.cp25}</div>
-      </div>
-    </div>`;
-  }).join('');
+/* ===== 한글화 사전 ===== */
+const PREFIX_KO=[['super mega','슈퍼 메가'],['gigantamax','거다이맥스'],['dynamax','다이맥스'],['shadow','그림자'],['mega','메가'],['primal','원시'],['armored','아머드']];
+const REGION_KO={alolan:'알로라',galarian:'가라르',hisuian:'히스이',paldean:'팔데아'};
+const FORM_KO={origin:'오리진폼',altered:'어나더폼',incarnate:'화신폼',therian:'영물폼',black:'블랙',white:'화이트',dawnwings:'새벽의날개',duskmane:'황혼의갈기',zen:'달마모드',standard:'노말모드',aria:'보이스폼',pirouette:'스텝폼',blade:'블레이드폼',shield:'실드폼',sunny:'태양의 모습',rainy:'빗방울의 모습',snowy:'설운의 모습'};
+const WEATHER_KO={sunny:'맑음',clear:'맑음',rainy:'비',rain:'비',partlycloudy:'구름 조금',cloudy:'흐림',windy:'바람',snow:'눈',snowy:'눈',fog:'안개',foggy:'안개'};
+const esc2=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 
-  const lowShown=showAllLowRaid?LOW_RAIDS:LOW_RAIDS.slice(0,1);
-  document.getElementById('btnLowRaid').textContent=showAllLowRaid?'접기':'자세히 보기 ('+LOW_RAIDS.length+'종)';
-  document.getElementById('lowRaidList').innerHTML=lowShown.map(r=>{
-    const cp=calc100CP(r.a,r.df,r.h);
-    return `
-    <div class="rank-row" style="grid-template-columns:38px minmax(0,1fr) 88px" onclick="openDetail('${esc(r.boss)}')">
-      ${spriteImg(r.boss)}
-      <div class="rank-info">
-        <div class="rank-name-line">
-          <span class="tag">${esc(r.tier)}</span>
-          <span class="rank-name plink">${esc(r.boss)}</span>
-        </div>
-        <div class="rank-moves">${r.types.join('/')} 타입</div>
-      </div>
-      <div style="text-align:right;font-size:10px;line-height:1.35">
-        <div style="color:var(--cyan);font-weight:800">20Lv ${cp.cp20}</div>
-        <div style="color:var(--gold);font-weight:800">25Lv ${cp.cp25}</div>
-      </div>
-    </div>`;
-  }).join('');
+function koBoss(en){
+  let s=String(en||'').replace(/[’]/g,"'").trim(),paren='',extra='',suffix='',reg='';
+  const pre=[];
+  const m=s.match(/^(.*?)\s*\((.*)\)\s*$/);
+  if(m){s=m[1];paren=m[2]}
+  let again=true;
+  while(again){
+    again=false;const low=s.toLowerCase();
+    for(const [k,v] of PREFIX_KO){if(low.startsWith(k+' ')){pre.push(v);s=s.slice(k.length+1);again=true;break}}
+    if(!again)for(const k in REGION_KO){if(low.startsWith(k+' ')){reg=REGION_KO[k];s=s.slice(k.length+1);again=true;break}}
+  }
+  const xy=s.match(/^(.*?)\s+([XY])$/);
+  if(xy&&pre.length){suffix=' '+xy[2];s=xy[1]}
+  let dex=EN2DEX[normEn(s)]||0;
+  if(!dex){
+    const t=s.split(/\s+/);
+    for(let i=1;i<t.length&&!dex;i++){const d=EN2DEX[normEn(t.slice(i).join(' '))];if(d){dex=d;extra=t.slice(0,i).join(' ')}}
+    for(let i=t.length-1;i>0&&!dex;i--){const d=EN2DEX[normEn(t.slice(0,i).join(' '))];if(d){dex=d;extra=t.slice(i).join(' ')}}
+  }
+  const base=dex&&KO[dex]?KO[dex]:s;
+  let ko=(pre.length?pre.join(' ')+' ':'')+base+suffix;
+  if(reg)ko+=` (${reg})`;
+  const form=(paren||extra).trim();
+  if(form){
+    const key=normEn(form).replace(/forme?$/,'');
+    ko+=` (${FORM_KO[key]||form})`;
+  }
+  return{ko,dex};
 }
-function toggleLowRaid(){showAllLowRaid=!showAllLowRaid;renderRaids()}
 
+const EVT_PH=[['Pokémon GO Fest','포켓몬 GO 페스트'],['Pokemon GO Fest','포켓몬 GO 페스트'],['Community Day','커뮤니티 데이'],['Mega Raid Hour','메가 레이드 아워'],['Raid Hour','레이드 아워'],['Raid Day','레이드 데이'],['Raid Weekend','레이드 위켄드'],['Spotlight Hour','스포트라이트 아워'],['Bonus Hour','보너스 아워'],['Max Battle Day','맥스 배틀 데이'],['Max Battle Weekend','맥스 배틀 위켄드'],['Max Battles','맥스 배틀'],['Max Monday','맥스 먼데이'],['Mega Raids','메가 레이드'],['Elite Raids','엘리트 레이드'],['Shadow Raids','그림자 레이드'],['Raid Battles','레이드'],['Raids','레이드'],['5-star','5성'],['3-star','3성'],['Safari Zone','사파리 존'],['Global Challenge','글로벌 챌린지'],['Research Day','리서치 데이'],['Hatch Day','부화 데이'],['Lunar New Year','설날'],['Halloween','할로윈'],['Holiday','홀리데이'],['Winter','겨울'],['Showcase','쇼케이스'],['Event','이벤트']].sort((a,b)=>b[0].length-a[0].length);
+const TOK_KO={mega:'메가',shadow:'그림자',primal:'원시',dynamax:'다이맥스',gigantamax:'거다이맥스',alolan:'알로라',galarian:'가라르',hisuian:'히스이',paldean:'팔데아',and:'·','&':'·'};
+function koEvent(name){
+  let s=String(name||'').replace(/[’]/g,"'");
+  EVT_PH.forEach(([a,b])=>{s=s.replace(new RegExp(esc2(a),'gi'),b)});
+  const DROP=new Set(['in','during','the','a','of','with']);
+  return s.split(/\s+/).filter(t=>t&&!DROP.has(t.toLowerCase())).map(t=>{
+    const m=t.match(/^([^A-Za-z]*)([A-Za-z.'\-]+?)('s)?([^A-Za-z]*)$/);
+    if(!m)return t;
+    const w=m[2],k=TOK_KO[w.toLowerCase()];
+    if(k)return m[1]+k+m[4];
+    const d=EN2DEX[normEn(w)];
+    return d&&KO[d]?m[1]+KO[d]+m[4]:t;
+  }).join(' ');
+}
+function koBonus(t){
+  return String(t||'').replace(/Transfer Candy/gi,'교환 사탕').replace(/Catch Candy/gi,'포획 사탕').replace(/Catch Stardust/gi,'포획 별의모래').replace(/Catch XP/gi,'포획 XP').replace(/Evolution XP/gi,'진화 XP').replace(/Hatch Distance/gi,'부화 거리').replace(/Stardust/gi,'별의모래').replace(/Candy XL/gi,'XL 사탕').replace(/Candy/gi,'사탕').replace(/Lure Module/gi,'루어 모듈').replace(/Incense/gi,'향로').replace(/(\d+(?:\.\d+)?)\s*[×x]\s*/gi,'$1배 ');
+}
+function raidTier(t,name){
+  const s=String(t||'').toLowerCase(),n=String(name||'').toLowerCase();
+  const num=parseInt((s.match(/(\d)/)||[])[1]||'0',10);
+  const shadow=/shadow/.test(s)||/^shadow /.test(n),mega=/mega/.test(s)||/^mega /.test(n),primal=/primal/.test(s)||/^primal /.test(n),elite=/elite/.test(s);
+  if(primal)return{label:'원시 레이드',major:true,order:0};
+  if(mega&&(/legend|6/.test(s)||num>=6))return{label:'메가 전설',major:true,order:1};
+  if(elite)return{label:`엘리트 ${num||5}성`,major:true,order:2};
+  if(shadow){const big=!num||num>=4;return{label:`그림자 ${num||5}성`,major:big,order:big?3:8}}
+  if(mega)return{label:'메가 레이드',major:true,order:5};
+  if(num>=5)return{label:`${num}성`,major:true,order:4};
+  if(num===4)return{label:'4성',major:true,order:6};
+  if(num>=1)return{label:`${num}성`,major:false,order:10-num};
+  return{label:String(t||'레이드'),major:true,order:7};
+}
+
+/* ===== 이벤트 피드(LeekDuck) → 달력·레이드·배틀리그 ===== */
+function evMeta(t){
+  t=String(t||'');
+  if(/go-battle-league|research|season|update|showcase|pokestop|potential|city|pass|breakthrough|promo|mastery/.test(t))return null;
+  if(/community-day/.test(t))return{kind:'커뮤니티 데이',color:'ev-c1',pr:0};
+  if(/fest|tour|ticketed|safari|live|global|location/.test(t))return{kind:'특별 이벤트',color:'ev-c1',pr:1};
+  if(/raid-day|raid-weekend|elite/.test(t))return{kind:/elite/.test(t)?'엘리트 레이드':/weekend/.test(t)?'레이드 위켄드':'레이드 데이',color:'ev-c2',pr:1,raid:true};
+  if(/raid-hour/.test(t))return{kind:'레이드 아워',color:'ev-c2',pr:3,raid:true};
+  if(/raid/.test(t))return{kind:'레이드',color:'ev-c2',pr:5,raid:true};
+  if(/max/.test(t))return{kind:'맥스 배틀',color:'ev-c2',pr:3};
+  if(/spotlight/.test(t))return{kind:'스포트라이트 아워',color:'ev-c4',pr:4};
+  if(/bonus/.test(t))return{kind:'보너스 아워',color:'ev-c4',pr:5};
+  return{kind:'이벤트',color:'ev-c3',pr:2};
+}
+const isoLocal=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function fmtDT(d){return `${d.getMonth()+1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]}) ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function evState(s,e){
+  const n=Date.now();
+  if(n>=s&&n<e)return{t:'● 진행 중',c:'var(--cyan)'};
+  const d=Math.ceil((s-n)/864e5);
+  return{t:d<=0?'오늘 시작':`D-${d}`,c:'var(--gold)'};
+}
+function typesByDex(d,ko){
+  const hit=SPLIST.find(p=>p.d===d&&p.name===ko&&!p.shadow)||SPLIST.find(p=>p.d===d&&!p.shadow);
+  return hit?hit.types:[];
+}
+function buildFeeds(){
+  const feed=Array.isArray(PV.ev)?PV.ev:[];
+  buildGbl(feed);
+  events=[];RAID_EVENTS=[];
+  feed.forEach(e=>{
+    const meta=evMeta(e.eventType);
+    if(!meta||!e.start||!e.end)return;
+    const s=new Date(e.start),en=new Date(e.end);
+    if(isNaN(s)||isNaN(en))return;
+    const ex=e.extraData||{};
+    const bosses=((ex.raidbattles||{}).bosses||[]).map(b=>{const k=koBoss(b.name);return{en:b.name,ko:k.ko,dex:k.dex,img:b.image,shiny:!!b.canBeShiny}});
+    let title=koEvent(e.name);
+    if(bosses.length&&/[A-Za-z]{4,}/.test(title.replace(/GO/g,'')))title=`${bosses.slice(0,2).map(b=>b.ko).join('·')}${bosses.length>2?' 외':''} ${meta.kind}`;
+    let desc='';
+    if(bosses.length)desc=`보스: ${bosses.map(b=>b.ko).join(', ')}`;
+    if(ex.communityday?.spawns?.length)desc=`출현: ${ex.communityday.spawns.map(x=>koBoss(x.name).ko).join(', ')}`;
+    if(ex.spotlight?.name)desc=`${koBoss(ex.spotlight.name).ko}${ex.spotlight.bonus?' · '+koBonus(ex.spotlight.bonus):''}`;
+    const item={title,start:isoLocal(s),end:isoLocal(en),kind:meta.kind,color:meta.color,desc:desc||'세부 내용은 원문 링크를 확인하세요',link:e.link,_pr:meta.pr,_s:s,_e:en,bosses};
+    events.push(item);
+    if(meta.raid)RAID_EVENTS.push(item);
+  });
+  events.sort((a,b)=>a._pr-b._pr||a._s-b._s);
+  RAID_EVENTS.sort((a,b)=>a._s-b._s);
+
+  const raw=Array.isArray(PV.raids)?PV.raids:[];
+  RAIDS=raw.map(r=>{
+    const k=koBoss(r.name),t=raidTier(r.tier,r.name);
+    let types=(r.types||[]).map(x=>typeof x==='string'?x:x?.name).map(x=>KOTYPE[String(x||'').toLowerCase()]).filter(Boolean);
+    if(!types.length&&k.dex)types=typesByDex(k.dex,k.ko);
+    const cp=r.combatPower||{};
+    return{
+      en:r.name,ko:k.ko,dex:k.dex,img:r.image,tierRaw:r.tier,label:t.label,major:t.major,order:t.order,types,
+      cp20:cp.normal?.max||0,cp25:cp.boosted?.max||0,
+      cpMin20:cp.normal?.min||0,cpMin25:cp.boosted?.min||0,
+      weather:(r.boostedWeather||[]).map(w=>{const nm=typeof w==='string'?w:w?.name;return WEATHER_KO[normEn(nm)]||nm}).filter(Boolean),
+      shiny:!!r.canBeShiny
+    };
+  }).sort((a,b)=>a.order-b.order||a.ko.localeCompare(b.ko,'ko'));
+  RAIDS.forEach((r,i)=>{r.idx=i});
+}
+
+/* ===== 레이드 탭 ===== */
+let raidEvLimit=6;
+function bossImg(r,cls=''){
+  const fb=r.dex?`${SPR}${r.dex}.png`:'';
+  const src=r.img||fb;
+  if(!src)return '<div class="orb">◈</div>';
+  return `<img class="sprite ${cls}" src="${esc(src)}" alt="${esc(r.ko)}" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb}else{this.outerHTML='<div class=\\'orb\\'>◈</div>'}">`;
+}
+function raidRow(r){
+  const nm=`<span class="rank-name plink" data-n="${esc(r.ko)}" onclick="event.stopPropagation();openDetail(this.dataset.n)">${esc(r.ko)}</span>`;
+  return `
+    <div class="rank-row" style="grid-template-columns:38px minmax(0,1fr) 88px" onclick="openRaidPopup(${r.idx})">
+      ${bossImg(r)}
+      <div class="rank-info">
+        <div class="rank-name-line">
+          <span class="tag" style="background:#3b1629;border-color:#9f1239;color:#fda4af">${esc(r.label)}</span>${nm}${r.shiny?'<span class="tag">✨</span>':''}
+        </div>
+        <div class="rank-moves">${r.types.join('/')||'타입 정보 없음'}${r.weather.length?' · 날씨 '+r.weather.join('·'):''}</div>
+      </div>
+      <div style="text-align:right;font-size:10px;line-height:1.35">
+        <div style="color:var(--cyan);font-weight:800">20Lv ${r.cp20||'-'}</div>
+        <div style="color:var(--gold);font-weight:800">25Lv ${r.cp25||'-'}</div>
+      </div>
+    </div>`;
+}
+function renderRaids(){
+  const box=document.getElementById('majorRaidList');if(!box)return;
+  const now=Date.now();
+  const evs=RAID_EVENTS.filter(e=>e._e>now);
+  document.getElementById('raidEventList').innerHTML=evs.slice(0,raidEvLimit).map(e=>{
+    const st=evState(e._s,e._e),b=e.bosses[0];
+    return `
+    <div class="rank-row" style="grid-template-columns:38px minmax(0,1fr) auto" onclick="openRaidEvent(${RAID_EVENTS.indexOf(e)})">
+      ${b?bossImg(b):'<div class="orb">⚔</div>'}
+      <div class="rank-info">
+        <div class="rank-name-line"><span class="tag">${esc(e.kind)}</span><span class="rank-name">${esc(e.title)}</span></div>
+        <div class="rank-moves">${fmtDT(e._s)} ~ ${fmtDT(e._e)}</div>
+      </div>
+      <span class="tag" style="color:${st.c}">${st.t}</span>
+    </div>`;
+  }).join('')||`<div class="small">진행·예정 레이드 일정이 없거나 불러오지 못했습니다. (${esc(DIAG.ev?.err||'연동 대기')})</div>`;
+  const mb=document.getElementById('btnMoreRaidEv');
+  if(mb){if(evs.length>raidEvLimit){mb.classList.remove('hidden');mb.textContent=`일정 더보기 (${raidEvLimit}/${evs.length})`}else mb.classList.add('hidden')}
+
+  const major=RAIDS.filter(r=>r.major),low=RAIDS.filter(r=>!r.major);
+  box.innerHTML=major.map(raidRow).join('')||`<div class="small">레이드 보스 정보를 불러오지 못했습니다. (${esc(DIAG.raids?.err||'연동 대기')}) 연동진단 탭에서 전체 동기화를 눌러 주세요.</div>`;
+  const shown=showAllLowRaid?low:low.slice(0,1);
+  document.getElementById('btnLowRaid').textContent=showAllLowRaid?'접기':`자세히 보기 (${low.length}종)`;
+  document.getElementById('lowRaidList').innerHTML=shown.map(raidRow).join('')||'<div class="small">표시할 3성 이하 레이드가 없습니다.</div>';
+  const st=DIAG.raids?.st;
+  document.getElementById('raidSrcNote').textContent=`출처: LeekDuck(ScrapedDuck 피드) · ${st==='ok'?'방금 갱신':st==='cache'?'캐시 사용 (6시간 이내)':'연결 안 됨'} · 보스 이름·타입·CP는 피드 값을 한글로 변환`;
+}
+function moreRaidEv(){raidEvLimit+=8;renderRaids()}
+function toggleLowRaid(){showAllLowRaid=!showAllLowRaid;renderRaids()}
+function raidPeriod(r){
+  const n=normEn(r.en);
+  const hit=RAID_EVENTS.filter(e=>e._e>Date.now()&&e.bosses.some(b=>normEn(b.en)===n)).sort((a,b)=>a._s-b._s)[0];
+  return hit?`${fmtDT(hit._s)} ~ ${fmtDT(hit._e)}`:'';
+}
 function openRaidPopup(idx){
-  const r=RAID_SCHEDULE[idx];if(!r)return;
-  const cp=calc100CP(r.a,r.df,r.h);
-  const weak=matchupGroups(r.types).weak.sort((a,b)=>b.m-a.m);
+  const r=RAIDS[idx];if(!r)return;
+  const weak=r.types.length?matchupGroups(r.types).weak.sort((a,b)=>b.m-a.m):[];
+  const per=raidPeriod(r);
   document.getElementById('modalBody').innerHTML=`
     <div class="row between"><span class="tag" style="border-color:#f43f5e;color:#fda4af">레이드 요약</span><button class="ghost" onclick="closeModal()">닫기</button></div>
-    <h2 style="margin:10px 0 6px">${esc(r.tier)}: <span class="plink" onclick="closeModal();openDetail('${esc(r.boss)}')">${esc(r.boss)}</span></h2>
+    <h2 style="margin:10px 0 6px">${esc(r.label)}: <span class="plink" data-n="${esc(r.ko)}" onclick="closeModal();openDetail(this.dataset.n)">${esc(r.ko)}</span></h2>
     <div class="row" style="margin:8px 0">
-      ${spriteImg(r.boss,'med')}
+      ${bossImg(r,'med')}
       <div>
-        <div>${r.types.map(t=>`<span class="type">${t}</span>`).join('')}</div>
-        <div class="small" style="margin-top:4px">기간: ${r.start} ~ ${r.end}</div>
-        <div class="small" style="color:var(--gold);font-weight:700">100% CP · 20Lv: ${cp.cp20} / 25Lv(날씨): ${cp.cp25}</div>
+        <div>${r.types.map(t=>`<span class="type">${t}</span>`).join('')}${r.shiny?' <span class="tag">✨ 이로치 가능</span>':''}</div>
+        ${per?`<div class="small" style="margin-top:4px">일정: ${per}</div>`:''}
+        <div class="small" style="color:var(--gold);font-weight:700">잡을 때 CP · 20Lv ${r.cpMin20||'-'}~${r.cp20||'-'} / 25Lv(날씨) ${r.cpMin25||'-'}~${r.cp25||'-'}</div>
+        ${r.weather.length?`<div class="small">날씨 부스트: ${r.weather.join(', ')}</div>`:''}
       </div>
     </div>
-    <div class="notice" style="margin-bottom:8px">
-      <b>약점 공략 속성:</b> ${weak.map(w=>`${w.type}(×${w.m.toFixed(2)})`).join(', ')}
-    </div>
-    <button class="full" onclick="closeModal();openDetail('${esc(r.boss)}')">${esc(r.boss)} 배틀·레이드 상세 보기 →</button>`;
+    ${weak.length?`<div class="notice" style="margin-bottom:8px"><b>약점 공략 속성:</b> ${weak.map(w=>`${w.type}(×${w.m.toFixed(2)})`).join(', ')}</div>`:''}
+    <button class="full" data-n="${esc(r.ko)}" onclick="closeModal();openDetail(this.dataset.n)">${esc(r.ko)} 배틀·레이드 상세 보기 →</button>`;
+  document.getElementById('modalBg').classList.add('show');
+}
+function openRaidEvent(i){
+  const e=RAID_EVENTS[i];if(!e)return;
+  const link=e.link?`<div style="margin-top:8px"><a href="${esc(e.link)}" target="_blank" rel="noopener" style="color:var(--cyan)">원문 보기 (LeekDuck) ↗</a></div>`:'';
+  document.getElementById('modalBody').innerHTML=`
+    <div class="row between"><span class="tag">${esc(e.kind)}</span><button class="ghost" onclick="closeModal()">닫기</button></div>
+    <h2 style="margin:10px 0 4px">${esc(e.title)}</h2>
+    <div class="small" style="margin-bottom:10px">${fmtDT(e._s)} ~ ${fmtDT(e._e)}</div>
+    ${e.bosses.length?e.bosses.map(b=>`<div class="rank-row" style="grid-template-columns:38px minmax(0,1fr) auto;cursor:pointer" data-n="${esc(b.ko)}" onclick="closeModal();openDetail(this.dataset.n)">${bossImg(b)}<div class="rank-name">${esc(b.ko)}</div>${b.shiny?'<span class="tag">✨</span>':'<span></span>'}</div>`).join(''):`<div class="notice">${esc(e.desc)}</div>`}
+    ${link}`;
   document.getElementById('modalBg').classList.add('show');
 }
 
+/* ===== 배틀리그 일정 탭 ===== */
 function renderGbl(){
+  const now=Date.now();
+  const rows=GBL.filter(s=>s.end>now).slice(0,8);
+  const season=GBL.find(s=>s.season)?.season;
   document.getElementById('evGbl').innerHTML=`
     <div class="card">
-      <h2>GO 배틀리그 · 시즌 29 로테이션</h2>
-      <div class="small" style="margin-bottom:8px">현재 진행 중인 리그는 배틀분석 탭 최상단에 자동 배치됩니다.</div>
-      <div class="rank-row" style="grid-template-columns:1fr auto;border-color:var(--cyan)">
-        <div><b>12/01 ~ 12/08 (진행 중)</b><div class="rank-moves">메가 슈퍼리그 · 슈퍼리그 · 하이퍼 · 마스터</div></div>
-        <span class="tag" style="color:var(--cyan)">● 진행 중</span>
-      </div>
-      <div class="rank-row" style="grid-template-columns:1fr auto;margin-top:6px">
-        <div><b>12/08 ~ 12/15</b><div class="rank-moves">메가 슈퍼리그 · 마운틴 컵(슈퍼)</div></div>
-        <span class="tag">예정</span>
-      </div>
+      <h2>GO 배틀리그 일정${season?` · ${esc(season)} 시즌`:''}</h2>
+      <div class="small" style="margin-bottom:8px">진행 중인 리그는 배틀분석 탭 리그 선택 목록 최상단에 자동 배치됩니다. ${GBL[0]?.fallback?'(피드 연결 전이라 저장된 공식 발표 일정을 표시 중)':'(LeekDuck 실시간 피드)'}</div>
+      ${rows.map(s=>{
+        const live=s.start<=now;
+        return `<div class="rank-row" style="grid-template-columns:1fr auto;margin-top:6px;cursor:default;${live?'border-color:var(--cyan)':''}">
+          <div><b>${fmtMD(s.start)} ~ ${fmtMD(s.end)}</b><div class="rank-moves">${s.parts.map(p=>esc(p.ko)).join(' · ')}</div></div>
+          <span class="tag" style="${live?'color:var(--cyan)':''}">${live?'● 진행 중':'예정'}</span>
+        </div>`;
+      }).join('')||'<div class="small">표시할 일정이 없습니다.</div>'}
     </div>`;
+}
+
+/* ===== 거다이맥스 도감 ===== */
+const GMAX=[
+  {d:3,sd:'venusaur',ko:'이상해꽃',t:['풀','독'],mv:'g-max-vine-lash',mvEn:'G-Max Vine Lash',mvKo:'거다이편달',mt:'풀',fx:'4턴간 풀 타입이 아닌 상대에게 지속 피해를 줍니다.',rel:'2024-10-26'},
+  {d:6,sd:'charizard',ko:'리자몽',t:['불꽃','비행'],mv:'g-max-wildfire',mvEn:'G-Max Wildfire',mvKo:'거다이옥염',mt:'불꽃',fx:'4턴간 불꽃 타입이 아닌 상대에게 지속 피해를 줍니다.',rel:'2024-10-26'},
+  {d:9,sd:'blastoise',ko:'거북왕',t:['물'],mv:'g-max-cannonade',mvEn:'G-Max Cannonade',mvKo:'거다이포격',mt:'물',fx:'4턴간 물 타입이 아닌 상대에게 지속 피해를 줍니다.',rel:'2024-10-26'},
+  {d:12,sd:'butterfree',ko:'버터플',t:['벌레','비행'],mv:'g-max-befuddle',mvEn:'G-Max Befuddle',mvKo:'거다이고혹',mt:'벌레',fx:'상대에게 독·마비·잠듦 중 하나를 겁니다.',rel:'2025-08-03'},
+  {d:25,sd:'pikachu',ko:'피카츄',t:['전기'],mv:'g-max-volt-crash',mvEn:'G-Max Volt Crash',mvKo:'거다이만뢰',mt:'전기',fx:'상대 전원을 마비시킵니다.',rel:'2026-03-28'},
+  {d:52,sd:'meowth',ko:'나옹',t:['노말'],mv:'g-max-gold-rush',mvEn:'G-Max Gold Rush',mvKo:'',mt:'노말',fx:'상대를 혼란에 빠뜨리고 돈을 얻습니다.',rel:'2026-02-15'},
+  {d:68,sd:'machamp',ko:'괴력몬',t:['격투'],mv:'g-max-chi-strike',mvEn:'G-Max Chi Strike',mvKo:'거다이회심격',mt:'격투',fx:'급소율이 올라갑니다 (중첩).',rel:'2025-05-25'},
+  {d:94,sd:'gengar',ko:'팬텀',t:['고스트','독'],mv:'g-max-terror',mvEn:'G-Max Terror',mvKo:'거다이환영',mt:'고스트',fx:'상대가 교체하지 못하게 합니다.',rel:'2024-10-31'},
+  {d:99,sd:'kingler',ko:'킹크랩',t:['물'],mv:'g-max-foam-burst',mvEn:'G-Max Foam Burst',mvKo:'거다이포말',mt:'물',fx:'상대의 스피드를 크게 떨어뜨립니다.',rel:'2025-02-01'},
+  {d:131,sd:'lapras',ko:'라프라스',t:['물','얼음'],mv:'g-max-resonance',mvEn:'G-Max Resonance',mvKo:'거다이선율',mt:'얼음',fx:'5턴간 받는 피해를 절반으로 줄이는 오로라베일을 펼칩니다.',rel:'2024-12-08'},
+  {d:143,sd:'snorlax',ko:'잠만보',t:['노말'],mv:'g-max-replenish',mvEn:'G-Max Replenish',mvKo:'거다이재생',mt:'노말',fx:'사용한 나무열매를 되살릴 수 있습니다.',rel:'2025-04-19'},
+  {d:569,sd:'garbodor',ko:'더스트나',t:['독'],mv:'g-max-malodor',mvEn:'G-Max Malodor',mvKo:'',mt:'독',fx:'상대 전원을 독 상태로 만듭니다.',rel:'2025-11-01'},
+  {d:812,sd:'rillaboom',ko:'고릴타',t:['풀'],mv:'g-max-drum-solo',mvEn:'G-Max Drum Solo',mvKo:'거다이난타',mt:'풀',fx:'상대의 특성에 방해받지 않고 공격합니다.',rel:'2025-05-29'},
+  {d:815,sd:'cinderace',ko:'에이스번',t:['불꽃'],mv:'g-max-fireball',mvEn:'G-Max Fireball',mvKo:'거다이화염구',mt:'불꽃',fx:'상대의 특성에 방해받지 않고 공격합니다.',rel:'2025-06-05'},
+  {d:818,sd:'inteleon',ko:'인텔리레온',t:['물'],mv:'g-max-hydrosnipe',mvEn:'G-Max Hydrosnipe',mvKo:'거다이저격',mt:'물',fx:'상대의 특성에 방해받지 않고 공격합니다.',rel:'2025-06-12'},
+  {d:849,sd:'toxtricity',ko:'스트린더',t:['전기','독'],mv:'g-max-stun-shock',mvEn:'G-Max Stun Shock',mvKo:'거다이감전',mt:'전기',fx:'상대를 독 또는 마비 상태로 만듭니다.',rel:'2024-11-16'},
+  {d:861,sd:'grimmsnarl',ko:'오롱털',t:['악','페어리'],mv:'g-max-snooze',mvEn:'G-Max Snooze',mvKo:'거다이수마',mt:'악',fx:'상대를 졸음 상태로 만듭니다 (다음 턴에 잠들 수 있음).',rel:'2025-11-07'},
+  {d:884,sd:'duraludon',ko:'두랄루돈',t:['강철','드래곤'],mv:'g-max-depletion',mvEn:'G-Max Depletion',mvKo:'',mt:'드래곤',fx:'상대가 마지막으로 쓴 기술의 PP를 줄입니다.',rel:'2026-11-06'}
+];
+const gmName=g=>KO[g.d]||g.ko;
+const gmMove=g=>MVKO[MVID[g.mv]]||g.mvKo||g.mvEn;
+const gmUrls=g=>[`https://play.pokemonshowdown.com/sprites/gen5/${g.sd}-gmax.png`,`https://play.pokemonshowdown.com/sprites/ani/${g.sd}-gmax.gif`,`https://play.pokemonshowdown.com/sprites/dex/${g.sd}-gmax.png`,`${SPR}${g.d}.png`];
+function gmaxFb(img){
+  const l=(img.dataset.l||'').split('|');const i=(+img.dataset.i||0)+1;
+  if(i<l.length){img.dataset.i=i;img.src=l[i]}else{img.onerror=null;img.style.opacity='.35'}
+}
+const gmImg=(g,cls='')=>{const u=gmUrls(g);return `<img class="pix gm-img ${cls}" data-l="${u.join('|')}" data-i="0" src="${u[0]}" alt="거다이맥스 ${esc(gmName(g))}" loading="lazy" onerror="gmaxFb(this)">`};
+function dexTab(w){
+  document.getElementById('dexMain').classList.toggle('hidden',w!=='main');
+  document.getElementById('dexGmax').classList.toggle('hidden',w!=='gmax');
+  document.getElementById('dexTabMain').classList.toggle('secondary',w!=='main');
+  document.getElementById('dexTabGmax').classList.toggle('secondary',w!=='gmax');
+  if(w==='gmax')renderGmax();
+}
+function renderGmax(){
+  const grid=document.getElementById('gmaxGrid');if(!grid)return;
+  const q=(document.getElementById('gmaxSearch')?.value||'').trim();
+  const list=GMAX.filter(g=>!q||matchName('거다이맥스'+gmName(g),q)||matchName(gmMove(g),q)||g.mvEn.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('gmaxCount').textContent=`${list.length}종`;
+  grid.innerHTML=list.map(g=>`
+    <div class="gm-card" data-n="${esc(gmName(g))}" onclick="openDetail(this.dataset.n)">
+      <span class="gm-badge">G-MAX</span>
+      ${gmImg(g)}
+      <div style="min-width:0">
+        <div class="small" style="font-weight:800;color:var(--gold)">No.${String(g.d).padStart(3,'0')} · ${g.rel} 출시</div>
+        <div class="rank-name">거다이맥스 ${esc(gmName(g))}</div>
+        <div>${g.t.map(t=>`<span class="type">${t}</span>`).join('')}</div>
+        <div class="gm-fx"><b>${esc(gmMove(g))}</b> <span class="type">${g.mt}</span><br>${g.fx}</div>
+      </div>
+    </div>`).join('')||'<div class="small">조건에 맞는 거다이맥스 포켓몬이 없습니다.</div>';
+  document.getElementById('gmaxMoves').innerHTML=list.map(g=>`
+    <div class="rank-row" style="grid-template-columns:minmax(0,1fr) auto;cursor:default">
+      <div><div class="rank-name">${esc(gmMove(g))}</div><div class="rank-moves">${g.mvEn} · 사용: 거다이맥스 ${esc(gmName(g))}</div></div>
+      <span class="type">${g.mt}</span>
+    </div>`).join('');
 }
 
 function openDetail(name){
@@ -1408,10 +1957,10 @@ function openDetail(name){
   const g=matchupGroups(sp.types);
   const gEntry=sp.id&&GM[sp.id];
 
-  const leagues=[['메가 슈퍼리그','m1500'],['슈퍼리그',1500],['하이퍼리그',2500],['마스터리그',10000]].map(([label,k])=>{
+  const leagues=LEAGUE_DEFS.map(l=>[l.ko,l.k]).map(([label,k])=>{
     const list=RK[k]||[];
     const idx=list.findIndex(e=>koName(e.i)===name);
-    const rk=idx>=0?`#${idx+1}위 (점수 ${list[idx].s})`:(sample?`#${sample.rank}위 (샘플)`:'150위 밖');
+    const rk=idx>=0?`#${idx+1}위 (점수 ${list[idx].s})`:(sample?`#${sample.rank}위 (샘플)`:'순위밖');
     return `<div class="rank-row" style="grid-template-columns:1fr auto;cursor:default"><span>${label}</span><b>${rk}</b></div>`;
   }).join('');
 
@@ -1495,6 +2044,9 @@ renderDex();
 renderRoster();
 renderCalendar();
 renderRaids();
+renderGbl();
+renderGmax();
+initSuggest();
 renderDiag();
 runSync(false);
 </script>

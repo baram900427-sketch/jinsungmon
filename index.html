@@ -14,34 +14,34 @@
 <title>진성몬 | 포켓몬 GO 배틀 · 도감 · 레이드 분석</title>
 <style>
 :root{
-  --bg:#0b1220;
-  --panel:#131e30;
-  --panel2:#1a2940;
-  --line:#293a54;
-  --text:#edf3fc;
-  --muted:#9aabc2;
-  --blue:#69a8ff;
-  --cyan:#54d6d0;
+  --bg:#211133;
+  --panel:#311d48;
+  --panel2:#40265e;
+  --line:#553678;
+  --text:#f4edfc;
+  --muted:#ad9ac2;
+  --blue:#b79cff;
+  --cyan:#c4b5fd;
   --gold:#f4c66a;
   --red:#ff818b;
   --green:#75d6a0;
   --purple:#7e22ce;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#070c16;color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:clip}
+html,body{margin:0;padding:0;background:#180c25;color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:clip}
 body{
   width:100%;
   max-width:480px;
   min-height:100vh;
   margin:0 auto;
-  background:linear-gradient(165deg,#0b1220,#101b2d 55%,#0b1220);
-  border-left:1px solid #1e2d44;
-  border-right:1px solid #1e2d44;
+  background:linear-gradient(165deg,#211133,#2d1844 55%,#211133);
+  border-left:1px solid #452c63;
+  border-right:1px solid #452c63;
   padding-bottom:calc(36px + env(safe-area-inset-bottom));
 }
 header{
   position:static;
-  background:#0c1524;
+  background:#241338;
   border-bottom:1px solid var(--line);
   padding-top:env(safe-area-inset-top);
 }
@@ -60,8 +60,8 @@ header{
 nav{
   display:grid;
   grid-template-columns:repeat(5,1fr);
-  border-top:1px solid #1b283d;
-  background:#0e1829;
+  border-top:1px solid #3f2859;
+  background:#29153f;
 }
 nav button{
   border:0;
@@ -76,14 +76,14 @@ nav button{
   overflow:hidden;
   text-overflow:ellipsis;
 }
-nav button.active{color:var(--cyan);border-color:var(--cyan);background:#132238}
+nav button.active{color:var(--cyan);border-color:var(--cyan);background:#361c53}
 main{padding:12px}
 .page{display:none}.page.active{display:block}
 h1{font-size:19px;margin:0 0 4px}
 h2{font-size:15px;margin:0 0 10px}
 .lead{color:var(--muted);font-size:12px;margin:0 0 12px;line-height:1.5}
 .card{
-  background:linear-gradient(160deg,#17253a,#111c2d);
+  background:linear-gradient(160deg,#3a2256,#2e1a44);
   border:1px solid var(--line);
   border-radius:14px;
   padding:12px;
@@ -95,13 +95,13 @@ h2{font-size:15px;margin:0 0 10px}
 .between{justify-content:space-between}
 .muted{color:var(--muted)}
 .small{font-size:11px;color:var(--muted);line-height:1.45}
-.tag{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid #3a5271;border-radius:999px;font-size:10px;color:#bcd6f7;white-space:nowrap}
-.type{font-size:10px;border-radius:5px;padding:2px 5px;background:#253a53;color:#d8e9ff;display:inline-block;margin:1px 2px 1px 0;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid #543a71;border-radius:999px;font-size:10px;color:#d8bff4;white-space:nowrap}
+.type{font-size:10px;border-radius:5px;padding:2px 5px;background:#543577;color:#ebdef9;display:inline-block;margin:1px 2px 1px 0;white-space:nowrap}
 .good{color:var(--green)}.bad{color:var(--red)}
 button,.btn{
-  background:#23456c;
-  border:1px solid #39658f;
-  color:#eff7ff;
+  background:#542a83;
+  border:1px solid #61398f;
+  color:#f7f1fd;
   border-radius:9px;
   padding:8px 10px;
   font-weight:700;
@@ -109,15 +109,15 @@ button,.btn{
   cursor:pointer;
 }
 button:active{transform:scale(.98)}
-button.secondary{background:#1a2a40;border-color:#334761}
+button.secondary{background:#40265e;border-color:#553678}
 button.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
 button.danger{background:#512b38;border-color:#81404e}
 button.full{width:100%;justify-content:center}
 input,select,textarea{
   width:100%;
-  background:#0c1727;
+  background:#26133c;
   color:var(--text);
-  border:1px solid #344963;
+  border:1px solid #553678;
   border-radius:9px;
   padding:9px 10px;
   font:inherit;
@@ -126,7 +126,7 @@ input,select,textarea{
 }
 label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}
 .field{margin-bottom:9px}
-.notice{padding:9px 11px;border-radius:10px;background:#1e2c42;border:1px solid #3b5273;color:#dceaff;font-size:11px;line-height:1.5;margin-bottom:10px}
+.notice{padding:9px 11px;border-radius:10px;background:#442b60;border:1px solid #553b73;color:#ede1fa;font-size:11px;line-height:1.5;margin-bottom:10px}
 .jump-tabs{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -136,12 +136,12 @@ label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}
 .jump-tabs button{
   padding:9px 4px;
   font-size:12px;
-  background:#152236;
-  border:1px solid #2e4463;
-  color:#cbe0fa;
+  background:#361f50;
+  border:1px solid #553678;
+  color:#e1cff6;
 }
 .jump-tabs button.active{
-  background:#183a52;
+  background:#4a2377;
   border-color:var(--cyan);
   color:var(--cyan);
 }
@@ -149,7 +149,7 @@ label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}
   display:grid;
   grid-template-columns:1fr;
   gap:7px;
-  background:#111b2c;
+  background:#2d1a43;
   border:1px solid var(--line);
   border-radius:12px;
   padding:10px;
@@ -161,28 +161,28 @@ label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}
   grid-template-columns:34px 38px minmax(0,1fr) 52px;
   align-items:center;
   gap:7px;
-  background:#101b2c;
+  background:#2c1843;
   border:1px solid var(--line);
   border-radius:11px;
   padding:7px 8px;
   cursor:pointer;
   min-width:0;
 }
-.rank-row:hover{border-color:#446791}
+.rank-row:hover{border-color:#684491}
 .rank-num{font-weight:900;font-size:12px;color:var(--gold);text-align:center;white-space:nowrap}
 .rank-num.top3{color:var(--cyan)}
 .sprite{width:38px;height:38px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 4px #0008);display:block}
 .sprite.med{width:48px;height:48px}
 .sprite.large{width:84px;height:84px}
-.orb{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#284d6b,#22314d);display:grid;place-items:center;font-size:15px;border:1px solid #496783}
+.orb{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#542f7e,#4e316f);display:grid;place-items:center;font-size:15px;border:1px solid #644983}
 .rank-info{min-width:0;overflow:hidden}
 .rank-name-line{display:flex;align-items:center;gap:4px;min-width:0}
 .rank-name{font-weight:800;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rank-moves{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .score-pill{
-  background:#163d4f;
-  border:1px solid #2e758c;
-  color:#8ff3ee;
+  background:#472073;
+  border:1px solid #5a2e8c;
+  color:#be96ec;
   font-weight:800;
   font-size:11px;
   border-radius:8px;
@@ -192,7 +192,7 @@ label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}
 }
 .score-pill.gold{background:#3f3219;border-color:#8a6b2c;color:var(--gold)}
 .party-card{
-  background:#101b2c;
+  background:#2c1843;
   border:1px solid var(--line);
   border-radius:11px;
   padding:9px;
@@ -205,27 +205,27 @@ label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}
   margin-top:7px;
 }
 .slot-box{
-  background:#152338;
-  border:1px solid #293e5c;
+  background:#371f53;
+  border:1px solid #543578;
   border-radius:9px;
   padding:6px 4px;
   text-align:center;
   min-width:0;
 }
 .slot-role{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;display:inline-block;margin-bottom:3px}
-.slot-role.lead{background:#164552;color:var(--cyan)}
-.slot-role.sw{background:#2c364a;color:#cbd5e1}
+.slot-role.lead{background:#482077;color:var(--cyan)}
+.slot-role.sw{background:#533575;color:#d5cbe1}
 .slot-role.cl{background:#4a2531;color:#fda4af}
 .slot-name{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .rec-grid{display:grid;grid-template-columns:1fr;gap:8px}
 .tip-box{
-  background:#122236;
-  border:1px solid #2b4c70;
+  background:#341b51;
+  border:1px solid #4b2b70;
   border-radius:10px;
   padding:10px;
   margin-top:10px;
 }
-.tip-box ul{margin:6px 0 0;padding-left:16px;font-size:11.5px;line-height:1.55;color:#dbeafe}
+.tip-box ul{margin:6px 0 0;padding-left:16px;font-size:11.5px;line-height:1.55;color:#ece0f9}
 .tip-box li{margin-bottom:4px}
 .dex-grid{
   display:grid;
@@ -233,7 +233,7 @@ label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}
   gap:7px;
 }
 .dex-card{
-  background:#101b2c;
+  background:#2c1843;
   border:1px solid var(--line);
   border-radius:11px;
   padding:8px;
@@ -253,17 +253,17 @@ label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}
   margin-bottom:3px;
 }
 .cal-cell{
-  background:#101b2c;
-  border:1px solid #22324a;
+  background:#2c1843;
+  border:1px solid #4c306c;
   border-radius:7px;
   min-height:66px;
   padding:3px;
   font-size:10px;
 }
 .cal-cell.dim{opacity:.45}
-.cal-cell .dnum{font-weight:700;color:#cbd5e1;margin-bottom:2px}
+.cal-cell .dnum{font-weight:700;color:#d5cbe1;margin-bottom:2px}
 .cal-cell.sun .dnum{color:#fb7185}
-.cal-cell.sat .dnum{color:#60a5fa}
+.cal-cell.sat .dnum{color:#a974e6}
 .cal-bars{
   position:absolute;
   left:0;right:0;top:19px;
@@ -295,40 +295,65 @@ label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}
 .ev-c4{background:#b45309}
 .modal-bg{position:fixed;inset:0;background:#000c;z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
 .modal-bg.show{display:flex}
-.modal{background:#131e30;border:1px solid var(--line);border-radius:16px;padding:15px;max-width:420px;width:100%;max-height:84vh;overflow:auto}
+.modal{background:#311d48;border:1px solid var(--line);border-radius:16px;padding:15px;max-width:420px;width:100%;max-height:84vh;overflow:auto}
 .plink{cursor:pointer;color:var(--cyan);text-decoration:underline dotted;text-underline-offset:2px}
 .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .tabs3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .mv2{display:grid;grid-template-columns:1fr;gap:6px}
-.mv{display:flex;gap:7px;align-items:center;padding:7px;border-radius:9px;border:1px solid var(--line);background:#101b2c;margin-bottom:4px}
-.mv.rec{background:#16405a;border-color:var(--cyan)}.mv.rec2{background:#3d3420;border-color:var(--gold)}
-.rtag{font-size:9.5px;border-radius:4px;padding:1px 4px;background:var(--cyan);color:#06202a;font-weight:800;margin-left:4px}.rtag.gold{background:var(--gold)}
+.mv{display:flex;gap:7px;align-items:center;padding:7px;border-radius:9px;border:1px solid var(--line);background:#2c1843;margin-bottom:4px}
+.mv.rec{background:#4d2082;border-color:var(--cyan)}.mv.rec2{background:#3d3420;border-color:var(--gold)}
+.rtag{font-size:9.5px;border-radius:4px;padding:1px 4px;background:var(--cyan);color:#240942;font-weight:800;margin-left:4px}.rtag.gold{background:var(--gold)}
 .hidden{display:none!important}
 footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-height:1.5}
 
 .sug-wrap{position:relative}
-.sug-box{position:absolute;left:0;right:0;top:100%;z-index:60;margin-top:4px;background:#0f1b2e;border:1px solid #3a5271;border-radius:12px;max-height:340px;overflow-y:auto;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.sug-box{position:absolute;left:0;right:0;top:100%;z-index:60;margin-top:4px;background:#2d1746;border:1px solid #543a71;border-radius:12px;max-height:340px;overflow-y:auto;box-shadow:0 10px 24px rgba(0,0,0,.55)}
 .sug-box.hidden{display:none!important}
-.sug-sec{padding:5px 10px;font-size:10px;color:#8fb0d8;background:#13233a;position:sticky;top:0}
-.sug-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid #1d3049;cursor:pointer}
-.sug-row:active{background:#18304d}
+.sug-sec{padding:5px 10px;font-size:10px;color:#b18fd8;background:#371c56;position:sticky;top:0}
+.sug-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid #482a6a;cursor:pointer}
+.sug-row:active{background:#472370}
 .sug-row img{width:28px;height:28px;image-rendering:pixelated;object-fit:contain}
 .sug-name{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sug-sub{font-size:10px;color:#8fb0d8}
+.sug-sub{font-size:10px;color:#b18fd8}
 .sug-rank{font-size:11px;font-weight:900;color:#fbbf24;white-space:nowrap}
-.sug-rank.out{color:#8a9bb5;font-weight:700}
+.sug-rank.out{color:#9e8ab5;font-weight:700}
 .pix{image-rendering:pixelated}
 .rec-step input{margin-bottom:6px}
-.eval-card{background:#0f1b2e;border:1px solid #2c4366;border-radius:14px;padding:11px}
+.eval-card{background:#2d1746;border:1px solid #543479;border-radius:14px;padding:11px}
 .eval-item{margin-top:9px;font-size:12px}
-.eb2{height:7px;background:#1b2b44;border-radius:4px;overflow:hidden;margin:4px 0}
+.eb2{height:7px;background:#432763;border-radius:4px;overflow:hidden;margin:4px 0}
 .eb2 i{display:block;height:100%;border-radius:4px}
-.eval-grade{font-weight:900;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #475f82}
-.eval-grade.gS{background:#14532d;color:#bbf7d0}.eval-grade.gA{background:#164e63;color:#a5f3fc}.eval-grade.gB{background:#422006;color:#fde68a}.eval-grade.gC,.eval-grade.gD{background:#450a0a;color:#fecaca}
-.gm-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center;background:#16243b;border:1px solid #2c4366;border-radius:14px;padding:9px;margin-bottom:8px;cursor:pointer;position:relative}
+.eval-grade{font-weight:900;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #634782}
+.eval-grade.gS{background:#14532d;color:#bbf7d0}.eval-grade.gA{background:#53208e;color:#ceb0f1}.eval-grade.gB{background:#422006;color:#fde68a}.eval-grade.gC,.eval-grade.gD{background:#450a0a;color:#fecaca}
+.gm-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center;background:#3a2057;border:1px solid #543479;border-radius:14px;padding:9px;margin-bottom:8px;cursor:pointer;position:relative}
 .gm-img{width:72px;height:72px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 6px #000a)}
 .gm-badge{position:absolute;left:6px;top:6px;font-size:9px;font-weight:900;background:#b91c1c;color:#fff;border-radius:6px;padding:1px 5px;z-index:1}
-.gm-fx{font-size:11px;color:#b6c8e4;line-height:1.5;margin-top:3px}
+.gm-fx{font-size:11px;color:#cbb6e4;line-height:1.5;margin-top:3px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.chip-live{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:900;background:#4c1d95;border:1px solid #c4b5fd;color:#f5f3ff}
+.aitag{display:inline-block;font-size:9px;font-weight:900;padding:1px 6px;border-radius:5px;background:#7c3aed;color:#fff;margin-right:3px}
+.ai-note{margin:8px 0 0;border-color:#a78bfa}
+.ivl{margin-top:3px;line-height:1.35;color:#c4b5fd}
+.res-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px;border:1px solid #543479;background:#2e1a44;border-radius:12px}
+.res-t{font-size:12.5px;font-weight:800;margin-top:4px;line-height:1.35}
+.res-r{display:flex;gap:4px;align-items:flex-start;justify-content:flex-end}
+.rw{position:relative;width:46px;text-align:center}
+.rw img,.rw canvas{width:40px;height:40px;image-rendering:pixelated;object-fit:contain;display:block;margin:0 auto}
+.rw i{position:absolute;top:-4px;right:2px;font-style:normal;font-size:11px}
+.rw span{display:block;font-size:8.5px;line-height:1.15;color:#c9bfe8;margin-top:1px;word-break:keep-all}
+.ticon{display:inline-block;vertical-align:middle;object-fit:contain}
+.tline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tchip{display:inline-flex;align-items:center;gap:4px;font-size:11px}
+.mvcols{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.mvh{font-size:11px;font-weight:900;color:var(--gold);margin-bottom:5px}
+.mvc{position:relative;padding:9px 7px 7px;border-radius:10px;border:1px solid var(--line);background:#2c1843;margin-bottom:6px}
+.mvc.isrec{border-color:#047857}
+.mvtags{position:absolute;top:4px;right:4px;display:flex;gap:3px}
+.bdg{display:inline-block;font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:5px;color:#fff;line-height:1.2}
+.bdg.rec{background:#047857}
+.bdg.lg{background:#c2410c}
+.mvname{display:flex;align-items:center;gap:4px;margin:12px 0 3px;font-size:12px;line-height:1.25}
 </style>
 </head>
 <body>
@@ -347,16 +372,16 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
     </div>
   </div>
   <nav>
-    <button class="active" data-page="meta" onclick="showPage('meta',this)">① 배틀분석</button>
-    <button data-page="dex" onclick="showPage('dex',this)">② 도감검색</button>
-    <button data-page="roster" onclick="showPage('roster',this)">③ 내포켓몬</button>
-    <button data-page="events" onclick="showPage('events',this)">④ 일정·레이드</button>
+    <button class="active" data-page="events" onclick="showPage('events',this)">① 일정·레이드</button>
+    <button data-page="dex" onclick="showPage('dex',this)">② 도감</button>
+    <button data-page="meta" onclick="showPage('meta',this)">③ 메타분석</button>
+    <button data-page="roster" onclick="showPage('roster',this)">④ 내포켓몬</button>
     <button data-page="diag" id="navDiag" onclick="showPage('diag',this)">⑤ 연동진단</button>
   </nav>
 </header>
 
 <main>
-<section id="meta" class="page active">
+<section id="meta" class="page">
   <div class="jump-tabs">
     <button class="active" onclick="jumpSec('secRank',this)">개체 순위</button>
     <button onclick="jumpSec('secPartyRank',this)">파티 순위</button>
@@ -372,6 +397,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
       <label for="metaSearch">포켓몬 이름 / 초성 검색</label>
       <input id="metaSearch" placeholder="예: 메가깜까미, 멜메탈, ㅁㄱㄹㅅ" oninput="renderMeta()">
     </div>
+    <div id="leagueChips" class="chips"></div>
     <div id="leagueNote" class="small"></div>
   </div>
 
@@ -522,6 +548,15 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
         <button type="button" class="secondary" onclick="resetForm()">초기화</button>
       </div>
     </form>
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <h3 style="margin:0 0 4px">📷 일괄 등록하기</h3>
+    <div class="small" style="margin-bottom:8px">보관함 화면 캡처를 올리면 글자를 읽어 <b>포켓몬 이름만</b> 등록합니다 (CP·기술은 비워 둠). 처음엔 글자 읽기 엔진을 내려받느라 시간이 걸려요.</div>
+    <input id="bulkFiles" type="file" accept="image/*" multiple>
+    <div class="field" style="margin-top:8px"><label>또는 이름 직접 붙여넣기 (줄바꿈·쉼표 구분)</label><textarea id="bulkText" rows="3" placeholder="예: 메가 깜까미, 마기라스, 아머까오"></textarea></div>
+    <button type="button" class="full" onclick="runBulk()">이름 찾기</button>
+    <div id="bulkStatus" class="small" style="margin:8px 0"></div>
+    <div id="bulkList" class="rank-list"></div>
+    <button id="bulkSave" type="button" class="full hidden" style="margin-top:8px" onclick="saveBulk()">선택한 포켓몬 등록</button>
   </div>
 
   <div class="card">
@@ -563,13 +598,14 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
   </div>
 </section>
 
-<section id="events" class="page">
+<section id="events" class="page active">
   <h1>일정 · 레이드</h1>
   <p class="lead">LeekDuck 실시간 피드로 이벤트·레이드·배틀리그 일정을 한글로 보여줍니다.</p>
 
-  <div class="tabs3">
+  <div class="tabs3" style="grid-template-columns:repeat(4,1fr)">
     <button id="evTabCal" onclick="evTab('cal')">이벤트</button>
     <button id="evTabRaid" class="secondary" onclick="evTab('raid')">레이드</button>
+    <button id="evTabRes" class="secondary" onclick="evTab('res')">리서치</button>
     <button id="evTabGbl" class="secondary" onclick="evTab('gbl')">배틀리그</button>
   </div>
 
@@ -581,7 +617,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
         <button class="secondary" style="padding:6px 10px" onclick="changeMonth(1)">다음 ▶</button>
       </div>
       <div class="cal-head">
-        <span style="color:#fb7185">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span style="color:#60a5fa">토</span>
+        <span style="color:#fb7185">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span style="color:#a974e6">토</span>
       </div>
       <div id="calendar"></div>
     </div>
@@ -610,6 +646,17 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
         <button id="btnLowRaid" class="secondary" style="padding:5px 9px;font-size:11px" onclick="toggleLowRaid()">자세히 보기</button>
       </div>
       <div id="lowRaidList" class="rank-list"></div>
+    </div>
+  </div>
+
+  <div id="evRes" class="hidden">
+    <div class="card">
+      <h2>필드 리서치 보상</h2>
+      <div id="resPeriod" class="notice" style="margin-bottom:8px"></div>
+      <div class="field"><label>리서치 검색 (비슷한 말도 추천해 줘요)</label><input id="resSearch" placeholder="예: 풀타입, 부화, 스핀, ㅍㅌ"></div>
+      <div id="resList" class="rank-list" style="margin-top:8px"></div>
+      <button id="btnMoreRes" class="secondary full hidden" style="margin-top:8px" onclick="moreRes()">더보기</button>
+      <div id="resSrc" class="small" style="margin-top:8px"></div>
     </div>
   </div>
 
@@ -649,7 +696,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
     start_url: ".",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#0b1220",
+    background_color: "#150f26",
     theme_color: "#6b21a8",
     icons: [
       { src: iconHref, sizes: "192x192", type: "image/png", purpose: "any maskable" },
@@ -791,7 +838,7 @@ const JSD='https://cdn.jsdelivr.net/gh/';
 const pv=p=>[PVR+p,JSD+'pvpoke/pvpoke@master/src/data/'+p];
 const SD=f=>[RB+'bigfoott/ScrapedDuck/data/'+f,JSD+'bigfoott/ScrapedDuck@data/'+f];
 const SRC=[
-  {key:'gm2',label:'PvPoke 게임마스터',urls:[...pv('gamemaster.min.json'),...pv('gamemaster.json')],kind:'json'},
+  {key:'gm3',label:'PvPoke 게임마스터',urls:[...pv('gamemaster.min.json'),...pv('gamemaster.json')],kind:'json'},
   {key:'r1500',label:'슈퍼리그 순위 (PvPoke)',urls:pv('rankings/all/overall/rankings-1500.json'),kind:'json'},
   {key:'r2500',label:'하이퍼리그 순위 (PvPoke)',urls:pv('rankings/all/overall/rankings-2500.json'),kind:'json'},
   {key:'r10000',label:'마스터리그 순위 (PvPoke)',urls:pv('rankings/all/overall/rankings-10000.json'),kind:'json'},
@@ -801,8 +848,9 @@ const SRC=[
   {key:'names',label:'한글·영문 포켓몬 이름 (PokeAPI)',urls:[RB+'PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv'],kind:'text'},
   {key:'mvid',label:'기술 ID 매핑',urls:[RB+'PokeAPI/pokeapi/master/data/v2/csv/moves.csv'],kind:'text'},
   {key:'mvko',label:'한글 기술 이름',urls:[RB+'PokeAPI/pokeapi/master/data/v2/csv/move_names.csv'],kind:'text'},
-  {key:'ev',label:'이벤트·배틀리그 일정 (LeekDuck)',urls:SD('events.min.json'),kind:'json'},
-  {key:'raids',label:'현재 레이드 보스 (LeekDuck)',urls:SD('raids.min.json'),kind:'json'}
+  {key:'ev',label:'이벤트·배틀리그 일정 (LeekDuck)',urls:SD('events.min.json'),kind:'json',ttl:20*60e3},
+  {key:'raids',label:'현재 레이드 보스 (LeekDuck)',urls:SD('raids.min.json'),kind:'json',ttl:60*60e3},
+  {key:'research',label:'필드 리서치 (LeekDuck)',urls:SD('research.min.json'),kind:'json',ttl:60*60e3}
 ];
 const PV={},DIAG={};
 let GM={},MV={},KO={},MVID={},MVKO={},RK={},NAMEIDX={},EN2DEX={},RAIDS=[],RAID_EVENTS=[];
@@ -836,7 +884,7 @@ async function clearCache(){const db=await idb;if(db)await new Promise(r=>{const
 function buildGM(j){
   const g={},m={};
   (j.moves||[]).forEach(x=>m[x.moveId]={n:x.name,t:x.type,p:x.power||0,e:x.energy||0,eg:x.energyGain||0,cd:x.cooldown||0});
-  (j.pokemon||[]).forEach(p=>g[p.speciesId]={id:p.speciesId,n:p.speciesName,d:p.dex,t:(p.types||[]).filter(t=>t&&t!=='none'),a:p.baseStats?.atk||0,df:p.baseStats?.def||0,h:p.baseStats?.hp||0,f:p.fastMoves||[],c:p.chargedMoves||[],r:p.released!==false,fm:p.family?.id||'',pr:p.family?.parent||'',ev:p.family?.evolutions||[]});
+  (j.pokemon||[]).forEach(p=>g[p.speciesId]={id:p.speciesId,n:p.speciesName,d:p.dex,t:(p.types||[]).filter(t=>t&&t!=='none'),a:p.baseStats?.atk||0,df:p.baseStats?.def||0,h:p.baseStats?.hp||0,f:p.fastMoves||[],c:p.chargedMoves||[],r:p.released!==false,fm:p.family?.id||'',pr:p.family?.parent||'',ev:p.family?.evolutions||[],lg:[...(p.legacyMoves||[]),...(p.eliteMoves||[])]});
   return{g,m};
 }
 const buildRK=a=>Array.isArray(a)?a.slice(0,150).map(e=>({i:e.speciesId,s:e.score,m:e.moveset||[],mu:(e.matchups||[]).slice(0,5).map(x=>x.opponent),co:(e.counters||[]).slice(0,5).map(x=>x.opponent)})):[];
@@ -873,13 +921,13 @@ async function runSync(force){
   SRC.forEach(s=>DIAG[s.key]={st:'run'});renderDiag();
   await Promise.all(SRC.map(async s=>{
     const meta=await kvGet('meta:'+s.key),cached=await kvGet('data:'+s.key);
-    if(!force&&cached&&meta&&Date.now()-meta.at<6*3600e3){PV[s.key]=cached;DIAG[s.key]={st:'cache',at:meta.at};return}
+    if(!force&&cached&&meta&&Date.now()-meta.at<(s.ttl||6*3600e3)){PV[s.key]=cached;DIAG[s.key]={st:'cache',at:meta.at};return}
     for(const url of s.urls){
       try{
         const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
         const txt=await r.text();const raw=s.kind==='json'?JSON.parse(txt):txt;
         let c=raw;
-        if(s.key==='gm2')c=buildGM(raw);
+        if(s.key==='gm3')c=buildGM(raw);
         else if(/^rm?\d+$/.test(s.key))c=buildRK(raw);
         else if(s.key==='names')c=buildNames(raw);
         else if(s.key==='mvko')c=buildCSVMap(raw,true);
@@ -897,7 +945,7 @@ async function runSync(force){
 }
 
 function applyData(){
-  if(PV.gm2){GM=PV.gm2.g;MV=PV.gm2.m}
+  if(PV.gm3){GM=PV.gm3.g;MV=PV.gm3.m}
   KO=PV.names?.ko||{};EN2DEX=PV.names?.en||{};MVID=PV.mvid||{};MVKO=PV.mvko||{};
   [1500,2500,10000].forEach(c=>{if(PV['r'+c])RK[c]=PV['r'+c]});
   [1500,2500,10000].forEach(c=>{if(PV['rm'+c])RK['m'+c]=PV['rm'+c]});
@@ -912,6 +960,7 @@ function applyData(){
   dl.innerHTML=Object.keys(NAMEIDX).slice(0,1200).map(n=>`<option value="${esc(n)}">`).join('');
 
   buildFeeds();
+  buildResearch();
   buildLeagues();
   renderMeta();
   renderDex();
@@ -921,6 +970,7 @@ function applyData(){
   renderRaids();
   renderGbl();
   renderGmax();
+  renderResearch();
 }
 
 /* ===== 포켓몬 검색 자동완성 (이름 유사 목록 + 진화 계열 + 리그 순위) ===== */
@@ -969,26 +1019,39 @@ function sugRows(title,arr){
   return `<div class="sug-sec">${title}</div>`+arr.map(h=>`
     <div class="sug-row" data-n="${esc(h.name)}">
       ${sugIcon(h)}
-      <div style="min-width:0"><div class="sug-name">${esc(h.name)}</div><div class="sug-sub">No.${String(h.d).padStart(3,'0')} · ${h.types.join('/')}</div></div>
+      <div style="min-width:0"><div class="sug-name">${h.ai?'<span class="aitag">AI추천</span> ':''}${esc(h.name)}</div><div class="sug-sub">${h.d?'No.'+String(h.d).padStart(3,'0')+' · ':''}${(h.types||[]).join('/')}</div></div>
       <span class="sug-rank ${h.rank?'':'out'}">${h.rank?'#'+h.rank+'위':'순위밖'}</span>
     </div>`).join('');
 }
-function attachSuggest(inputId,onPick){
+function attachSuggest(inputId,onPick,opts={}){
   const inp=document.getElementById(inputId);if(!inp||inp.dataset.sug)return;
   inp.dataset.sug='1';inp.setAttribute('autocomplete','off');
   const wrap=document.createElement('div');wrap.className='sug-wrap';
   inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
   const box=document.createElement('div');box.className='sug-box hidden';wrap.appendChild(box);
+  const aiRows=()=>{
+    const k=leagueKeyNow();
+    return (opts.top?opts.top():[]).map(t=>{
+      const sp=SPLIST.find(p=>p.name===t.name&&!p.shadow)||findSpeciesByName(t.name)||{};
+      return{...sp,name:t.name,types:t.types||sp.types||[],rank:rankOf(sp.id,k),ai:true};
+    });
+  };
+  const bind=()=>box.querySelectorAll('.sug-row').forEach(row=>row.addEventListener('click',()=>{box.classList.add('hidden');onPick(row.dataset.n)}));
   const render=()=>{
     const q=inp.value.trim();
-    if(!q){box.classList.add('hidden');return}
+    const ai=aiRows();
+    if(!q){
+      if(ai.length){box.innerHTML=sugRows('🤖 AI추천 · 앞의 두 마리를 가장 잘 보완하는 포켓몬',ai);box.classList.remove('hidden');bind()}
+      else box.classList.add('hidden');
+      return;
+    }
     const r=suggestSpecies(q);
-    if(!r.main.length){box.innerHTML='<div class="sug-sec">일치하는 포켓몬이 없습니다</div>';box.classList.remove('hidden');return}
-    box.innerHTML=sugRows(`검색 결과 · ${leagueName(r.k)} 기준 순위`,r.main)+(r.evo.length?sugRows('같은 진화 계열',r.evo):'');
-    box.classList.remove('hidden');
-    box.querySelectorAll('.sug-row').forEach(row=>row.addEventListener('click',()=>{
-      box.classList.add('hidden');onPick(row.dataset.n);
-    }));
+    const aiHit=ai.filter(h=>matchName(h.name,q));
+    const names=new Set(aiHit.map(h=>h.name));
+    const main=[...aiHit,...r.main.filter(h=>!names.has(h.name))];
+    if(!main.length){box.innerHTML='<div class="sug-sec">일치하는 포켓몬이 없습니다</div>';box.classList.remove('hidden');return}
+    box.innerHTML=sugRows(`검색 결과 · ${leagueName(r.k)} 기준 순위`,main)+(r.evo.length?sugRows('같은 진화 계열',r.evo.filter(h=>!names.has(h.name))):'');
+    box.classList.remove('hidden');bind();
   };
   inp.addEventListener('input',render);
   inp.addEventListener('focus',render);
@@ -999,7 +1062,8 @@ function initSuggest(){
   attachSuggest('dexSearch',n=>{const i=document.getElementById('dexSearch');i.value=n;dexLimit=30;renderDex()});
   attachSuggest('recQLead',n=>recPick('lead',n));
   attachSuggest('recQSwitch',n=>recPick('switch',n));
-  attachSuggest('recQCloser',n=>recPick('closer',n));
+  attachSuggest('recQCloser',n=>recPick('closer',n),{top:currentAI});
+  initResSuggest();
 }
 
 function showPage(id,btn){
@@ -1077,50 +1141,53 @@ function koCup(p){
   return s+(suf?` (${suf})`:'');
 }
 function classifyGblPart(p){
-  const s=String(p||'').trim();
-  const m=s.match(/^(great|ultra|master) league(?::\s*mega edition)?$/i);
-  if(m){
-    const mega=/mega edition/i.test(s),n={great:'1500',ultra:'2500',master:'10000'}[m[1].toLowerCase()];
+  const s=String(p||'').trim().toLowerCase().replace(/[:\-–—]/g,' ').replace(/\s+/g,' ');
+  const m=s.match(/^(great|ultra|master) league\b(.*)$/);
+  if(m&&!/\bcup\b|remix|little|premier|classic/.test(s)){
+    const mega=/mega/.test(m[2]),n={great:'1500',ultra:'2500',master:'10000'}[m[1]];
     const k=(mega?'m':'')+n;return{k,ko:leagueName(k)};
   }
-  return{k:null,ko:koCup(s)};
+  return{k:null,ko:koCup(p)};
 }
 function parseGblName(name){
   const [main,season]=String(name||'').split('|').map(x=>x.trim());
   return{parts:String(main||'').split(/\s*&\s*|\s+and\s+/i).filter(Boolean).map(classifyGblPart),season:season||''};
 }
-let GBL=[];
+let GBL=[],GBL_FB=[];
 function buildGbl(feed){
   const map={};
-  (feed||[]).filter(e=>e.eventType==='go-battle-league'&&e.start&&e.end).forEach(e=>{
+  (feed||[]).filter(e=>e.start&&e.end&&(/battle-league/i.test(e.eventType||'')||/(great|ultra|master) league/i.test(e.name||''))).forEach(e=>{
     const key=e.start+'|'+e.end,pn=parseGblName(e.name);
     const o=map[key]||(map[key]={start:new Date(e.start),end:new Date(e.end),parts:[],season:pn.season});
     pn.parts.forEach(p=>{if(!o.parts.some(q=>q.ko===p.ko))o.parts.push(p)});
   });
-  let arr=Object.values(map).filter(o=>!isNaN(o.start)&&!isNaN(o.end));
-  if(!arr.length){
-    arr=GBL_FALLBACK.map(([s,e,ps])=>({start:new Date(s+'T21:00:00Z'),end:new Date(e+'T21:00:00Z'),parts:ps.map(classifyGblPart),season:'Daydream Destinations',fallback:true}));
-  }
-  GBL=arr.sort((a,b)=>a.start-b.start);
+  GBL_FB=GBL_FALLBACK.map(([s,e,ps])=>({start:new Date(s+'T21:00:00Z'),end:new Date(e+'T21:00:00Z'),parts:ps.map(classifyGblPart),season:'Daydream Destinations',fallback:true}));
+  const arr=Object.values(map).filter(o=>!isNaN(o.start)&&!isNaN(o.end)).sort((a,b)=>a.start-b.start);
+  GBL=arr.length?arr:GBL_FB;
 }
-const activeSlots=()=>{const n=Date.now();return GBL.filter(s=>s.start<=n&&n<s.end)};
+/* 진행 중 리그 = 실시간 피드 ∪ 저장된 공식 일정 (둘 중 하나라도 진행 중이면 표시) */
+const allSlots=()=>GBL===GBL_FB?GBL:GBL.concat(GBL_FB);
+const activeSlots=()=>{const n=Date.now();return allSlots().filter(s=>s.start<=n&&n<s.end)};
 function activeLeagueKeys(){const set=new Set();activeSlots().forEach(s=>s.parts.forEach(p=>p.k&&set.add(p.k)));return set}
 
 function buildLeagues(){
   const act=activeLeagueKeys();
   const sorted=[...LEAGUE_DEFS].sort((a,b)=>(act.has(b.k)?1:0)-(act.has(a.k)?1:0));
-  const opts=sorted.map(l=>`<option value="${l.k}">${act.has(l.k)?'● ':''}${l.ko}${act.has(l.k)?' (진행 중)':''}</option>`).join('');
+  const opts=sorted.map(l=>`<option value="${l.k}">${act.has(l.k)?'★ 진행중 · ':''}${l.ko}</option>`).join('');
   const s1=document.getElementById('league'),s2=document.getElementById('teamLeague');
   const prev1=s1.value,prev2=s2.value;
   s1.innerHTML=opts;s2.innerHTML=opts;
   if(prev1&&LEAGUE_BY_KEY[prev1])s1.value=prev1;
   if(prev2&&LEAGUE_BY_KEY[prev2])s2.value=prev2;
+  const chips=document.getElementById('leagueChips');
+  if(chips)chips.innerHTML=sorted.filter(l=>act.has(l.k)).map(l=>`<button type="button" class="chip-live" onclick="pickLeague('${l.k}')">★ 진행중 · ${l.ko}</button>`).join('');
   updateLeagueNote();
 }
+function pickLeague(k){document.getElementById('league').value=k;onLeagueChange()}
 function updateLeagueNote(){
   const act=activeLeagueKeys(),names=LEAGUE_DEFS.filter(l=>act.has(l.k)).map(l=>l.ko);
-  const sl=activeSlots()[0];
-  let t=names.length?`진행 중 리그: ${names.join(' · ')}${sl?` (${fmtMD(sl.start)} ~ ${fmtMD(sl.end)})`:''}${sl?.fallback?' · 저장된 공식 발표 일정':' · 실시간 피드'}`:'진행 중 리그 정보를 찾지 못했습니다.';
+  const sl=activeSlots().sort((a,b)=>a.end-b.end)[0];
+  let t=names.length?`진행 중 ${names.length}개 리그${sl?` (~${fmtMD(sl.end)}까지)`:''} · 앱을 열 때마다 자동 갱신`:'진행 중 리그 정보를 찾지 못했습니다.';
   const k=document.getElementById('league').value;
   if(String(k)[0]==='m'&&!RK[k]?.length&&RK[String(k).slice(1)]?.length)t+=' · 이 리그의 메가 전용 순위를 받지 못해 일반 순위를 표시 중입니다.';
   document.getElementById('leagueNote').textContent=t;
@@ -1143,7 +1210,8 @@ function currentLeagueList(k){
         types:g.t.map(tk).filter(Boolean),
         rank:idx+1,score:Number(e.s||0).toFixed(1),
         fast:mvName(e.m[0]),charged:e.m.slice(1).map(mvName),
-        mt:e.m.map(m=>tk(MV[m]?.t)).filter(Boolean),
+        mt:e.m.map(m=>tk(MV[m]?.t)).filter(Boolean),mvIds:e.m,
+        mv:e.m.map(m=>({n:mvName(m),t:tk(MV[m]?.t)})),
         mu:e.mu.map(koName),co:e.co.map(koName)
       };
     }).filter(Boolean);
@@ -1257,33 +1325,104 @@ function synergyList(chosen,exclude){
 function optList(recs,others){
   return [...recs.map(n=>`<option value="${esc(n)}">★ 추천 · ${esc(n)}</option>`),...others.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`)].join('');
 }
-function onRecSelect(step){
-  const lead=document.getElementById('recLead').value;
-  const selS=document.getElementById('recSwitch');
-  const selC=document.getElementById('recCloser');
-  const full=currentLeagueList();
-
-  if(step==='lead'){
-    const rec=synergyList([lead],[lead]).slice(0,8).map(x=>x.name);
-    const others=full.slice(0,40).map(x=>x.name).filter(n=>n!==lead&&!rec.includes(n));
-    selS.innerHTML=optList(rec,others);
-  }
-  const sw=selS.value;
-  if(step==='lead'||step==='switch'){
-    const rec=synergyList([lead,sw],[lead,sw]).slice(0,8).map(x=>x.name);
-    const others=full.slice(0,40).map(x=>x.name).filter(n=>n!==lead&&n!==sw&&!rec.includes(n));
-    selC.innerHTML=optList(rec,others);
-  }
-  renderRecTips(lead,selS.value,selC.value);
+const hasBatchim=t=>{const c=String(t).replace(/[^가-힣a-zA-Z0-9]+$/,'').slice(-1);const n=c.charCodeAt(0)-44032;return n>=0&&n<11172&&n%28!==0};
+const josa=(t,a,b)=>hasBatchim(t)?a:b;
+function memberLite(name,k){
+  const list=currentLeagueList(k);
+  const hit=list.find(x=>x.name===name);
+  const sp=findSpeciesByName(name);
+  const types=hit?hit.types:(sp?sp.types:[]);
+  return{name,types,hit,mt:hit&&hit.mt&&hit.mt.length?hit.mt:types};
 }
-function recPick(step,name){
-  const ids={lead:['recLead','recQLead'],switch:['recSwitch','recQSwitch'],closer:['recCloser','recQCloser']}[step];
-  const sel=document.getElementById(ids[0]);
-  let opt=[...sel.options].find(o=>o.value===name);
-  if(!opt){opt=new Option('＋ 직접 선택 · '+name,name);sel.insertBefore(opt,sel.firstChild)}
-  sel.value=name;
-  document.getElementById(ids[1]).value='';
-  onRecSelect(step);
+function analyzeTeam(mem){
+  const weakCnt={},noResist={};
+  TYPES.forEach(t=>{
+    const effs=mem.map(m=>m.types.length?effectiveness(t,m.types):1);
+    weakCnt[t]=effs.filter(e=>e>1.05).length;
+    noResist[t]=!effs.some(e=>e<0.95);
+  });
+  const atk=[...new Set(mem.flatMap(m=>m.mt))];
+  const missing=TYPES.filter(d=>!atk.some(a=>effectiveness(a,[d])>1.05));
+  return{weakCnt,noResist,atk,missing};
+}
+
+/* ===== AI 추천: 두 마리의 약점·부족한 공격 타입을 가장 잘 메우는 포켓몬 ===== */
+function aiPick(base,k){
+  const list=currentLeagueList(k);
+  const mem=base.map(n=>memberLite(n,k));
+  const A=analyzeTeam(mem);
+  const needDef=TYPES.filter(t=>A.weakCnt[t]>=1&&A.noResist[t]);
+  const shared=TYPES.filter(t=>A.weakCnt[t]>=2);
+  const needOff=A.missing;
+  const res=list.slice(0,80).filter(x=>!base.includes(x.name)).map(c=>{
+    const coverDef=needDef.filter(t=>effectiveness(t,c.types)<0.95);
+    const coverShared=shared.filter(t=>effectiveness(t,c.types)<0.95);
+    const offTypes=[...new Set(c.mt&&c.mt.length?c.mt:c.types)];
+    const coverOff=needOff.filter(d=>offTypes.some(a=>effectiveness(a,[d])>1.05));
+    const selfWeak=TYPES.filter(t=>effectiveness(t,c.types)>1.05&&A.weakCnt[t]>=1);
+    const s=coverDef.length*2+coverShared.length*2+coverOff.length*1.5-selfWeak.length*1.5+Number(c.score)/12;
+    return{name:c.name,s,types:c.types,coverDef,coverOff,selfWeak,mv:c.mv||[]};
+  }).sort((a,b)=>b.s-a.s);
+  return{A,needDef,needOff,top:res.slice(0,3)};
+}
+function aiWhy(base,ai,p){
+  const d=ai.needDef.slice(0,4),o=ai.needOff.slice(0,4);
+  const head=`${base.join('·')} 두 마리는 ${d.length?`<b>${d.join('·')}</b> 타입 공격을 받아낼 수단이 없고`:'방어 상성에는 큰 구멍이 없고'}${o.length?`, <b>${o.join('·')}</b> 타입 상대에게 효과가 좋은 공격이 부족합니다`:', 공격 커버도 무난합니다'}.`;
+  const defTxt=p.coverDef.length?`<b>${p.types.join('/')}</b> 타입이라 ${p.coverDef.slice(0,4).join('·')} 공격을 잘 받아내고`:'';
+  let offTxt='';
+  if(p.coverOff.length){
+    const mvs=[...new Set((p.mv||[]).filter(m=>p.coverOff.some(x=>effectiveness(m.t,[x])>1.05)).map(m=>m.n))];
+    offTxt=`${mvs.length?`<b>${mvs.join('·')}</b> 기술로 `:''}${p.coverOff.slice(0,4).join('·')} 타입을 공략할 수 있어요`;
+  }
+  let body;
+  if(defTxt&&offTxt)body=`${defTxt}, ${offTxt}`;
+  else if(defTxt)body=defTxt.replace(/받아내고$/,'받아내 줘요');
+  else if(offTxt)body=offTxt;
+  else body='리그 상위권이라 파티 전체 균형을 잡아줍니다';
+  return `${head} <b>${esc(p.name)}</b>${josa(p.name,'은','는')} ${body}.`;
+}
+function currentAI(){
+  const lead=document.getElementById('recLead').value,sw=document.getElementById('recSwitch').value;
+  if(!lead||!sw)return[];
+  return aiPick([lead,sw]).top;
+}
+
+/* ===== 속성 커버를 위한 기술 교체 제안 ===== */
+function swapTips(mem){
+  const out=[],A=analyzeTeam(mem);
+  if(!A.missing.length)return out;
+  const coverCount=ts=>TYPES.filter(d=>ts.some(a=>effectiveness(a,[d])>1.05)).length;
+  const baseTypes=mem.flatMap(m=>m.mt);
+  const cands=TYPES.filter(a=>!A.atk.includes(a)).map(a=>({a,cov:A.missing.filter(d=>effectiveness(a,[d])>1.05)})).filter(x=>x.cov.length).sort((x,y)=>y.cov.length-x.cov.length);
+  const usedMem=new Set();
+  for(const {a,cov} of cands){
+    if(out.length>=2)break;
+    let best=null;
+    mem.forEach((m,mi)=>{
+      const g=m.hit&&GM[m.hit.id];
+      if(!g||usedMem.has(mi)||!m.hit.mvIds)return;
+      const cur=m.hit.mvIds.slice(1);
+      (g.c||[]).forEach(nid=>{
+        const N=MV[nid];
+        if(!N||tk(N.t)!==a||cur.includes(nid))return;
+        cur.forEach(oid=>{
+          const O=MV[oid];if(!O)return;
+          const ot=tk(O.t),arr=[...baseTypes];
+          arr.splice(arr.indexOf(ot),1);arr.push(a);
+          const gain=coverCount([...new Set(arr)])-coverCount([...new Set(baseTypes)]);
+          if(gain<=0)return;
+          const q=N.p/(N.e||50);
+          if(!best||gain>best.gain||(gain===best.gain&&q>best.q))best={mi,m,nid,oid,gain,q};
+        });
+      });
+    });
+    if(best){
+      usedMem.add(best.mi);
+      const legacy=(GM[best.m.hit.id].lg||[]).includes(best.nid);
+      out.push(`<b>${a}</b> 타입 공격이 없어 ${cov.slice(0,3).join('·')} 타입에 약합니다. <b>${esc(best.m.name)}</b>의 <s>${esc(mvName(best.oid))}</s>(${tk(MV[best.oid].t)})${josa(mvName(best.oid),'을','를')} <b>${esc(mvName(best.nid))}</b>(${a})${josa(a,'으로','로')} 바꾸는 것을 고려하세요${legacy?' (레거시 기술이라 보유 여부 확인 필요)':''}.`);
+    }
+  }
+  return out;
 }
 
 /* ===== 파티 완성도 평가 ===== */
@@ -1297,29 +1436,20 @@ function evalParty(members,k){
   });
   if(mem.length<2)return null;
   const N=TYPES.length,tips=[];
+  const A=analyzeTeam(mem);
 
-  // 1) 방어 커버리지 + 2) 약점 겹침
-  let defCov=0;const lacking=[],weakCnt={};
-  TYPES.forEach(t=>{
-    const effs=mem.map(m=>m.types.length?effectiveness(t,m.types):1);
-    weakCnt[t]=effs.filter(e=>e>1.05).length;
-    if(effs.some(e=>e<0.95))defCov++;else lacking.push(t);
-  });
-  const w3=TYPES.filter(t=>weakCnt[t]>=3),w2=TYPES.filter(t=>weakCnt[t]===2);
+  const defCov=TYPES.filter(t=>!A.noResist[t]).length;
+  const lacking=TYPES.filter(t=>A.noResist[t]);
+  const w3=TYPES.filter(t=>A.weakCnt[t]>=3),w2=TYPES.filter(t=>A.weakCnt[t]===2);
   const sDef=Math.round(25*defCov/N);
   const sOver=Math.max(0,Math.min(20,20-6*w3.length-2*w2.length));
-
-  // 3) 공격 커버리지 (보유 기술 타입 기준, 순위 데이터가 없으면 본인 타입)
-  const atk=[...new Set(mem.flatMap(m=>m.mt))];
-  const missing=TYPES.filter(d=>!atk.some(a=>effectiveness(a,[d])>1.05));
+  const missing=A.missing;
   const sOff=Math.round(25*(N-missing.length)/N);
 
-  // 4) 메타 경쟁력 (리그 순위 점수 평균, 순위밖은 70점으로 계산)
   const ranked=mem.filter(m=>m.score!=null),unranked=mem.filter(m=>m.score==null);
   const avg=(ranked.reduce((s,m)=>s+m.score,0)+70*unranked.length)/mem.length;
   const sMeta=Math.round(Math.max(0,Math.min(1,(avg-70)/28))*20);
 
-  // 5) 위협 분산 (2마리 이상이 같은 카운터에게 약하면 감점)
   const thr={};
   mem.forEach(m=>(m.co||[]).forEach(c=>{thr[c]=(thr[c]||0)+1}));
   const common=Object.entries(thr).filter(([,v])=>v>=2).sort((a,b)=>b[1]-a[1]).map(([n])=>n);
@@ -1333,7 +1463,8 @@ function evalParty(members,k){
   if(w3.length)tips.push(`파티 전원이 <b>${w3.join('·')}</b> 타입에 약합니다. 가장 큰 구멍이니 우선 보완하세요.`);
   else if(w2.length)tips.push(`<b>${w2.slice(0,4).join('·')}</b> 타입에 2마리가 약합니다. 세 번째 멤버로 커버해 주세요.`);
   if(missing.length)tips.push(`<b>${missing.slice(0,5).join('·')}</b> 타입 상대에게 효과가 좋은 공격이 없습니다.`);
-  if(unranked.length)tips.push(`<b>${unranked.map(m=>m.name).join(', ')}</b>은(는) 선택 리그 상위 순위 밖입니다. 순위권 포켓몬과 비교해 보세요.`);
+  swapTips(mem).forEach(t=>tips.push(`🔧 기술 변경 제안: ${t}`));
+  if(unranked.length)tips.push(`<b>${unranked.map(m=>m.name).join(', ')}</b>${josa(unranked[unranked.length-1].name,'은','는')} 선택 리그 상위 순위 밖입니다. 순위권 포켓몬과 비교해 보세요.`);
   if(common.length)tips.push(`<b>${common.slice(0,3).join(', ')}</b>에게 2마리 이상이 약합니다 (공통 위협).`);
 
   const items=[
@@ -1343,7 +1474,7 @@ function evalParty(members,k){
     {label:'메타 경쟁력',v:sMeta,m:20,note:`리그 순위 점수 평균 ${avg.toFixed(1)}${unranked.length?` (순위밖 ${unranked.length}마리)`:''}`},
     {label:'위협 분산',v:sThr,m:10,note:hasCo?(common.length?`공통 약점 상대 ${common.length}종`:'공통으로 밀리는 상대가 없어요'):'카운터 데이터 없음 (기본 점수)'}
   ];
-  return{total,grade,items,tips};
+  return{total,grade,items,tips,mem};
 }
 function renderEval(r){
   if(!r)return '';
@@ -1354,9 +1485,40 @@ function renderEval(r){
       <div class="row between"><span>${it.label}</span><b>${it.v}/${it.m}</b></div>
       <div class="eb2"><i style="width:${Math.round(it.v/it.m*100)}%;background:${col(it.v,it.m)}"></i></div>
       <div class="small">${it.note}</div></div>`).join('')}
+    ${r.aiNote?`<div class="notice ai-note"><b>🤖 AI추천을 선택하셨어요</b><div style="margin-top:3px">${r.aiNote}</div></div>`:''}
     ${r.tips.length?`<div class="notice" style="margin:8px 0 0"><b>보완 포인트</b><ul style="margin:4px 0 0 16px;padding:0">${r.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
-    <div class="small" style="margin-top:6px">타입 상성과 PvPoke 순위·카운터 데이터를 바탕으로 한 참고용 점수입니다.</div>
+    <div class="small" style="margin-top:6px">타입 상성과 PvPoke 순위·카운터·기술 데이터를 바탕으로 한 참고용 점수입니다.</div>
   </div>`;
+}
+
+function onRecSelect(step){
+  const lead=document.getElementById('recLead').value;
+  const selS=document.getElementById('recSwitch');
+  const selC=document.getElementById('recCloser');
+  const full=currentLeagueList();
+
+  if(step==='lead'){
+    const rec=synergyList([lead],[lead]).slice(0,8).map(x=>x.name);
+    const others=full.slice(0,40).map(x=>x.name).filter(n=>n!==lead&&!rec.includes(n));
+    selS.innerHTML=optList(rec,others);
+  }
+  const sw=selS.value;
+  if(step==='lead'||step==='switch'){
+    const ai=aiPick([lead,sw]).top.map(x=>x.name);
+    const rec=synergyList([lead,sw],[lead,sw]).slice(0,8).map(x=>x.name).filter(n=>!ai.includes(n));
+    const others=full.slice(0,40).map(x=>x.name).filter(n=>n!==lead&&n!==sw&&!ai.includes(n)&&!rec.includes(n));
+    selC.innerHTML=ai.map(n=>`<option value="${esc(n)}">🤖 AI추천 · ${esc(n)}</option>`).join('')+optList(rec,others);
+  }
+  renderRecTips(lead,selS.value,selC.value);
+}
+function recPick(step,name){
+  const ids={lead:['recLead','recQLead'],switch:['recSwitch','recQSwitch'],closer:['recCloser','recQCloser']}[step];
+  const sel=document.getElementById(ids[0]);
+  let opt=[...sel.options].find(o=>o.value===name);
+  if(!opt){opt=new Option('＋ 직접 선택 · '+name,name);sel.insertBefore(opt,sel.firstChild)}
+  sel.value=name;
+  document.getElementById(ids[1]).value='';
+  onRecSelect(step);
 }
 
 function renderRecTips(lead,sw,cl){
@@ -1367,13 +1529,22 @@ function renderRecTips(lead,sw,cl){
   document.getElementById('recPreview').innerHTML=`
     <div class="party-trio">
       ${[['선봉','lead',lead],['교체','sw',sw],['마무리','cl',cl]].map(([r,cls,nm])=>`
-        <div class="slot-box" onclick="openDetail('${esc(nm)}')" style="cursor:pointer">
+        <div class="slot-box" data-n="${esc(nm)}" onclick="openDetail(this.dataset.n)" style="cursor:pointer">
           <span class="slot-role ${cls}">${r}</span>
           <div style="display:flex;justify-content:center">${spriteImg(nm)}</div>
           <div class="slot-name">${esc(nm)}</div>
+          ${ivLine(nm)}
         </div>`).join('')}
     </div>`;
-  document.getElementById('recEval').innerHTML=renderEval(evalParty([lead,sw,cl].map(n=>({name:n}))));
+
+  const ev=evalParty([lead,sw,cl].map(n=>({name:n})));
+  if(ev){
+    const ai=aiPick([lead,sw]);
+    const picked=ai.top.find(t=>t.name===cl);
+    if(picked)ev.aiNote=aiWhy([lead,sw],ai,picked);
+    else if(ai.top[0])ev.tips.push(`🤖 <b>AI추천 · ${esc(ai.top[0].name)}</b>: ${aiWhy([lead,sw],ai,ai.top[0])}`);
+    document.getElementById('recEval').innerHTML=renderEval(ev);
+  }else document.getElementById('recEval').innerHTML='';
 
   const tips=[];
   if(lead.includes('깜까미')){
@@ -1450,9 +1621,10 @@ function getRecommendedBuild(name,purpose){
   const sp=findSpeciesByName(name);
   const sample=SAMPLE_SPECIES.find(x=>x.name===name);
   const rkEntry=(RK[purpose]||[]).find(e=>koName(e.i)===name);
-  const cap=Number(purpose);
-  const recCP=cap===1500?1498:(cap===2500?2496:(sp?(calc100CP(sp.a,sp.df,sp.h).cp25*1.25)|0:3500));
-  const recIV=cap<=2500?[0,15,15]:[15,15,15];
+  const cap=capOf(purpose);
+  const b=sp&&sp.a?bestIV(sp.a,sp.df,sp.h,cap):null;
+  const recCP=b?b.cp:(cap===1500?1498:(cap===2500?2496:3500));
+  const recIV=b?b.iv:(cap<=2500?[0,15,15]:[15,15,15]);
   const fast=rkEntry?mvName(rkEntry.m[0]):(sample?.fast||'섀도클로');
   const charged=rkEntry?rkEntry.m.slice(1).map(mvName):(sample?.charged||['속임수','스톤샤워']);
   return{types:sp?.types||['노말'],cp:recCP,iv:recIV,fast,charged};
@@ -1493,7 +1665,7 @@ function renderRoster(){
           <span class="rank-name plink" onclick="openDetail('${esc(p.name)}')">${esc(p.name)}</span>
           ${p.types.map(t=>`<span class="type">${t}</span>`).join('')}
         </div>
-        <div class="rank-moves">CP ${p.cp} · IV ${p.iv.join('/')} · ${esc(p.fast)} / ${esc(p.charged.join(', '))}</div>
+        <div class="rank-moves">${p.cp?`CP ${p.cp} · IV ${(p.iv||[]).join('/')} · ${esc(p.fast)} / ${esc((p.charged||[]).join(', '))}`:'스펙 미입력 (이름만 등록됨)'}</div>
       </div>
       <button class="danger" style="padding:5px 8px;font-size:11px" onclick="deletePokemon('${p.id}')">삭제</button>
     </div>`).join('')||'<div class="small">아직 등록된 포켓몬이 없습니다. 위 입력창에서 이름만 넣고 저장해도 추천 스펙으로 등록됩니다.</div>';
@@ -1521,23 +1693,24 @@ function recommendBattleTeams(){
     let cov=0;
     TYPES.forEach(t=>{if(Math.min(...team.map(p=>effectiveness(t,p.types)))<=1.0)cov++;});
     const cpOver=cap<10000?team.filter(p=>p.cp>cap).length*5:0;
-    const sc=cov-cpOver;
+    const rankBonus=team.reduce((s,p)=>s+(rankOf(NAMEIDX[p.name],lk)?1:0),0)*0.5;
+    const sc=cov-cpOver+rankBonus;
     if(!best||sc>best.sc)best={team,sc,cov};
   }
   document.getElementById('teamResults').innerHTML=`
-    <b>추천 배틀 파티 (방어 커버리지 ${best.cov}/${TYPES.length} 타입)</b>
+    <b>추천 배틀 파티 (방어 커버리지 ${best.cov}/${TYPES.length} 타입 · ${leagueName(lk)} 기준)</b>
     <div class="party-trio">
       ${best.team.map((p,idx)=>`
         <div class="slot-box">
           <span class="slot-role ${idx===0?'lead':idx===1?'sw':'cl'}">${idx===0?'선봉':idx===1?'교체':'마무리'}</span>
           <div style="display:flex;justify-content:center">${spriteImg(p.name)}</div>
           <div class="slot-name">${esc(p.name)}</div>
-          <div class="small">CP ${p.cp}</div>
+          ${p.cp?`<div class="small">보유 CP ${p.cp}</div>`:''}
+          ${ivLine(p.name,lk)}
         </div>`).join('')}
     </div>
     ${renderEval(evalParty(best.team.map(p=>({name:p.name,types:p.types})),lk))}`;
 }
-
 function recommendRaidTeam(){
   if(!roster.length){document.getElementById('teamResults').innerHTML='레이드 파티 추천을 위해 내 포켓몬을 1마리 이상 등록해 주세요.';return}
   const val=document.getElementById('raidTarget').value;
@@ -1551,7 +1724,7 @@ function recommendRaidTeam(){
   }
   const ranked=roster.map(p=>{
     const mult=Math.max(...p.types.map(at=>effectiveness(at,defTypes)),1);
-    return{p,score:p.cp*mult,mult};
+    return{p,score:(p.cp||1500)*mult,mult};
   }).sort((a,b)=>b.score-a.score).slice(0,6);
 
   document.getElementById('teamResults').innerHTML=`
@@ -1562,21 +1735,158 @@ function recommendRaidTeam(){
           <span class="slot-role ${i===0?'lead':'sw'}">${i+1}번 주자</span>
           <div style="display:flex;justify-content:center">${spriteImg(x.p.name)}</div>
           <div class="slot-name">${esc(x.p.name)}</div>
-          <div class="small">CP ${x.p.cp} · ×${x.mult.toFixed(1)}</div>
+          <div class="small">${x.p.cp?'CP '+x.p.cp+' · ':''}×${x.mult.toFixed(1)}</div>
         </div>`).join('')}
     </div>`;
 }
 
+/* ===== 필드 리서치 (LeekDuck 피드) ===== */
+let RESEARCH=[],resLimit=10;
+const TASK_TYPE_KO={event:'이벤트',catch:'포획',throw:'던지기',battle:'배틀',explore:'탐험',training:'육성',rocket:'로켓단',buddy:'파트너',ar:'AR',sponsored:'제휴'};
+const THROW_KO={nice:'굿',great:'그레이트',excellent:'엑셀런트'};
+const kt=t=>{const k=KOTYPE[String(t||'').toLowerCase()];return k?k+'타입':t};
+function koTask(text){
+  let s=String(text||'').trim().replace(/[’]/g,"'");
+  const R=(re,f)=>{const m=s.match(re);return m?f(m):null};
+  const row=R(/ in a row/i,()=>' (연속)')||'';
+  const base=s.replace(/ in a row/i,'');
+  const rules=[
+    [/^Catch (\d+) (\w+)-type Pok[eé]mon$/i,m=>`${kt(m[2])} 포켓몬 ${m[1]}마리 잡기`],
+    [/^Catch a (\w+)-type Pok[eé]mon$/i,m=>`${kt(m[1])} 포켓몬 1마리 잡기`],
+    [/^Catch (\d+) different species of Pok[eé]mon$/i,m=>`서로 다른 종류의 포켓몬 ${m[1]}마리 잡기`],
+    [/^Catch (\d+) Pok[eé]mon with Weather Boost$/i,m=>`날씨 부스트 포켓몬 ${m[1]}마리 잡기`],
+    [/^Catch (\d+) Pok[eé]mon$/i,m=>`포켓몬 ${m[1]}마리 잡기`],
+    [/^Catch a Pok[eé]mon$/i,()=>'포켓몬 1마리 잡기'],
+    [/^Make (\d+) (Nice|Great|Excellent) Curveball Throws?$/i,m=>`${THROW_KO[m[2].toLowerCase()]} 커브볼 던지기 ${m[1]}번 성공`],
+    [/^Make (\d+) Curveball Throws?$/i,m=>`커브볼 던지기 ${m[1]}번 성공`],
+    [/^Make (\d+) (Nice|Great|Excellent) Throws?$/i,m=>`${THROW_KO[m[2].toLowerCase()]} 던지기 ${m[1]}번 성공`],
+    [/^Make an? (Nice|Great|Excellent) Throw$/i,m=>`${THROW_KO[m[1].toLowerCase()]} 던지기 1번 성공`],
+    [/^Use (\d+) Berries to help catch Pok[eé]mon$/i,m=>`열매 ${m[1]}개 써서 포켓몬 잡기`],
+    [/^Hatch (\d+) Eggs?$/i,m=>`알 ${m[1]}개 부화시키기`],
+    [/^Hatch an Egg$/i,()=>'알 1개 부화시키기'],
+    [/^Spin (\d+) Pok[eé]Stops? or Gyms?$/i,m=>`포케스톱·체육관 ${m[1]}곳 돌리기`],
+    [/^Spin a Pok[eé]Stop or Gym$/i,()=>'포케스톱·체육관 1곳 돌리기'],
+    [/^Battle in a Raid$/i,()=>'레이드 배틀 1번 참가하기'],
+    [/^Win (\d+) Raids?$/i,m=>`레이드 ${m[1]}번 승리하기`],
+    [/^Win a Raid$/i,()=>'레이드 1번 승리하기'],
+    [/^Win a Gym battle$/i,()=>'체육관 배틀 1번 승리하기'],
+    [/^Battle in (\d+) Gym battles?$/i,m=>`체육관 배틀 ${m[1]}번 참가하기`],
+    [/^Win (\d+) Trainer Battles?$/i,m=>`트레이너 배틀 ${m[1]}번 승리하기`],
+    [/^Win a Trainer Battle$/i,()=>'트레이너 배틀 1번 승리하기'],
+    [/^Battle another Trainer$/i,()=>'다른 트레이너와 배틀하기'],
+    [/^Win a (Great|Ultra|Master) League battle$/i,m=>`${{great:'슈퍼',ultra:'하이퍼',master:'마스터'}[m[1].toLowerCase()]}리그 배틀 1번 승리하기`],
+    [/^Complete (\d+) GO Battle League battles?$/i,m=>`GO 배틀리그 ${m[1]}번 대전하기`],
+    [/^Win (\d+) GO Battle League battles?$/i,m=>`GO 배틀리그 ${m[1]}번 승리하기`],
+    [/^Send (\d+) Gifts? to friends?$/i,m=>`친구에게 선물 ${m[1]}개 보내기`],
+    [/^Send a Gift to a friend$/i,()=>'친구에게 선물 1개 보내기'],
+    [/^Trade (\d+) Pok[eé]mon$/i,m=>`포켓몬 ${m[1]}마리 교환하기`],
+    [/^Trade a Pok[eé]mon$/i,()=>'포켓몬 1마리 교환하기'],
+    [/^Evolve (\d+) Pok[eé]mon$/i,m=>`포켓몬 ${m[1]}마리 진화시키기`],
+    [/^Evolve a Pok[eé]mon$/i,()=>'포켓몬 1마리 진화시키기'],
+    [/^Power up (\d+) Pok[eé]mon$/i,m=>`포켓몬 ${m[1]}마리 강화하기`],
+    [/^Power up a Pok[eé]mon (\d+) times?$/i,m=>`포켓몬 ${m[1]}번 강화하기`],
+    [/^Walk (\d+) ?km$/i,m=>`${m[1]}km 걷기`],
+    [/^Earn (\d+) Candy walking with your buddy$/i,m=>`파트너와 걸으며 사탕 ${m[1]}개 얻기`],
+    [/^Earn a Candy walking with your buddy$/i,()=>'파트너와 걸으며 사탕 1개 얻기'],
+    [/^Use (\d+) super effective Charged Attacks? in Gym or Raid battles?$/i,m=>`체육관·레이드 배틀에서 효과가 굉장한 차지 공격 ${m[1]}번 사용하기`],
+    [/^Use (\d+) Charged Attacks? in Gym or Raid battles?$/i,m=>`체육관·레이드 배틀에서 차지 공격 ${m[1]}번 사용하기`],
+    [/^Defeat (\d+) Team GO Rocket Grunts?$/i,m=>`로켓단 단원 ${m[1]}명 물리치기`],
+    [/^Defeat a Team GO Rocket Grunt$/i,()=>'로켓단 단원 1명 물리치기'],
+    [/^Take (\d+) snapshots? of wild Pok[eé]mon$/i,m=>`야생 포켓몬 스냅샷 ${m[1]}장 찍기`],
+    [/^Take a snapshot of your buddy$/i,()=>'파트너 스냅샷 1장 찍기'],
+    [/^Use an? Incense$/i,()=>'향로 1개 사용하기'],
+    [/^Catch (\d+) Pok[eé]mon in a row$/i,m=>`포켓몬 ${m[1]}마리 연속으로 잡기`]
+  ];
+  for(const [re,f] of rules){const m=base.match(re);if(m)return f(m)+row}
+  // 규칙에 없으면 타입·포켓몬 이름만이라도 한글로
+  return koEvent(s.replace(/(\w+)-type/gi,(_,t)=>kt(t)));
+}
+function buildResearch(){
+  const raw=Array.isArray(PV.research)?PV.research:[];
+  RESEARCH=raw.map(r=>({
+    en:r.text,ko:koTask(r.text),type:TASK_TYPE_KO[r.type]||r.type||'',
+    rewards:(r.rewards||[]).map(w=>{const k=koBoss(w.name);return{ko:k.ko,dex:k.dex,img:w.image,shiny:!!w.canBeShiny,cp:w.combatPower}})
+  }));
+}
+const RES_SYN=[['포획','잡'],['잡','포획'],['부화','알'],['알','부화'],['스핀','포케스톱'],['스핀','돌리'],['던지','스로'],['스로','던지'],['대전','배틀'],['로켓','로켓단'],['친구','선물'],['걷','걸어'],['파트너','버디'],['레이드','레이드'],['타입','속성']];
+function expandQuery(q){
+  const out=[q];
+  RES_SYN.forEach(([a,b])=>{if(q.includes(a))out.push(q.replace(a,b))});
+  if(/[가-힣]$/.test(q)&&!/타입|속성/.test(q)&&TYPES.includes(q))out.push(q+'타입');
+  return [...new Set(out)];
+}
+function resMatches(q){
+  q=String(q||'').trim();if(!q)return RESEARCH;
+  const qs=expandQuery(q);
+  return RESEARCH.filter(r=>qs.some(x=>matchName(r.ko,x)||r.en.toLowerCase().includes(x.toLowerCase())));
+}
+function pxFallback(img){
+  const u=img.dataset.img;img.onerror=null;
+  if(!u){img.replaceWith(document.createTextNode('◈'));return}
+  const im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=44;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const t=document.createElement('canvas');t.width=t.height=22;t.getContext('2d').drawImage(im,0,0,22,22);x.drawImage(t,0,0,44,44);c.className='pix rwc';img.replaceWith(c)};
+  im.onerror=()=>img.replaceWith(document.createTextNode('◈'));
+  im.src=u;
+}
+function rwIcon(w){
+  const src=w.dex?`${SPR}${w.dex}.png`:(w.img||'');
+  const cp=w.cp&&w.cp.max?` · CP ${w.cp.min}~${w.cp.max}`:'';
+  return `<div class="rw" title="${esc(w.ko)}${cp}"><img class="pix" src="${esc(src)}" data-img="${esc(w.img||'')}" alt="${esc(w.ko)}" loading="lazy" onerror="pxFallback(this)">${w.shiny?'<i>✨</i>':''}<span>${esc(w.ko.replace(/^그림자 |^메가 /,''))}</span></div>`;
+}
+function resPeriodText(){
+  const n=Date.now();
+  const ev=(Array.isArray(PV.ev)?PV.ev:[]).filter(e=>/season/.test(e.eventType||'')&&e.start&&e.end).map(e=>({e,s:new Date(e.start),en:new Date(e.end)})).find(x=>x.s<=n&&n<x.en);
+  if(ev)return `📅 적용 기간: ${fmtMD(ev.s)} ~ ${fmtMD(ev.en)} (${esc(koEvent(ev.e.name))}) · 필드 리서치는 이 기간 동안 아래 과제·보상이 나와요`;
+  return `📅 현재 적용 중인 필드 리서치 (${new Date().getMonth()+1}/${new Date().getDate()} 기준 · 시즌이 바뀌면 자동으로 갱신)`;
+}
+function renderResearch(){
+  const box=document.getElementById('resList');if(!box)return;
+  document.getElementById('resPeriod').textContent=resPeriodText();
+  const q=document.getElementById('resSearch').value.trim();
+  const list=resMatches(q);
+  const shown=list.slice(0,resLimit);
+  box.innerHTML=shown.map(r=>`
+    <div class="res-row">
+      <div class="res-l"><span class="tag">${esc(r.type||'리서치')}</span><div class="res-t">${esc(r.ko)}</div></div>
+      <div class="res-r">${r.rewards.slice(0,4).map(rwIcon).join('')}${r.rewards.length>4?`<span class="small">+${r.rewards.length-4}</span>`:''}</div>
+    </div>`).join('')||`<div class="small">${RESEARCH.length?'검색 결과가 없습니다.':'리서치 데이터를 불러오지 못했습니다 ('+esc(DIAG.research?.err||'연동 대기')+'). 연동진단 탭에서 전체 동기화를 눌러 주세요.'}</div>`;
+  const mb=document.getElementById('btnMoreRes');
+  if(list.length>resLimit){mb.classList.remove('hidden');mb.textContent=`더보기 (+10 · ${shown.length}/${list.length})`}else mb.classList.add('hidden');
+  const st=DIAG.research?.st;
+  document.getElementById('resSrc').textContent=`출처: LeekDuck(ScrapedDuck) · ${st==='ok'?'방금 갱신':st==='cache'?'캐시 사용':'연결 안 됨'} · 과제 문구는 한글로 변환, 보상은 픽셀 스프라이트`;
+}
+function moreRes(){resLimit+=10;renderResearch()}
+function initResSuggest(){
+  const inp=document.getElementById('resSearch');if(!inp||inp.dataset.sug)return;
+  inp.dataset.sug='1';inp.setAttribute('autocomplete','off');
+  const wrap=document.createElement('div');wrap.className='sug-wrap';
+  inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+  const box=document.createElement('div');box.className='sug-box hidden';wrap.appendChild(box);
+  const render=()=>{
+    const q=inp.value.trim();resLimit=10;renderResearch();
+    if(!q){box.classList.add('hidden');return}
+    const seen=new Set(),items=[];
+    resMatches(q).forEach(r=>{if(!seen.has(r.ko)&&items.length<8){seen.add(r.ko);items.push(r)}});
+    box.innerHTML=items.length?`<div class="sug-sec">비슷한 리서치</div>`+items.map(r=>`<div class="sug-row" style="grid-template-columns:1fr auto" data-t="${esc(r.ko)}"><div class="sug-name" style="white-space:normal">${esc(r.ko)}</div><span class="small">${r.rewards.length?r.rewards.length+'종 보상':''}</span></div>`).join(''):'<div class="sug-sec">일치하는 리서치가 없습니다</div>';
+    box.classList.remove('hidden');
+    box.querySelectorAll('.sug-row').forEach(row=>row.addEventListener('click',()=>{inp.value=row.dataset.t;box.classList.add('hidden');resLimit=10;renderResearch()}));
+  };
+  inp.addEventListener('input',render);
+  inp.addEventListener('focus',()=>{if(inp.value.trim())render()});
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target))box.classList.add('hidden')});
+}
 function evTab(w){
-  document.getElementById('evCal').classList.toggle('hidden',w!=='cal');
-  document.getElementById('evRaid').classList.toggle('hidden',w!=='raid');
-  document.getElementById('evGbl').classList.toggle('hidden',w!=='gbl');
-  document.getElementById('evTabCal').classList.toggle('secondary',w!=='cal');
-  document.getElementById('evTabRaid').classList.toggle('secondary',w!=='raid');
-  document.getElementById('evTabGbl').classList.toggle('secondary',w!=='gbl');
+  const map={cal:'evCal',raid:'evRaid',res:'evRes',gbl:'evGbl'};
+  const btn={cal:'evTabCal',raid:'evTabRaid',res:'evTabRes',gbl:'evTabGbl'};
+  Object.keys(map).forEach(k=>{
+    document.getElementById(map[k]).classList.toggle('hidden',w!==k);
+    document.getElementById(btn[k]).classList.toggle('secondary',w!==k);
+  });
   if(w==='raid')renderRaids();
+  if(w==='res')renderResearch();
   if(w==='gbl')renderGbl();
 }
+
 function changeMonth(n){monthCursor.setMonth(monthCursor.getMonth()+n);renderCalendar()}
 
 function renderCalendar(){
@@ -1644,7 +1954,7 @@ function openEventModal(i){
 const PREFIX_KO=[['super mega','슈퍼 메가'],['gigantamax','거다이맥스'],['dynamax','다이맥스'],['shadow','그림자'],['mega','메가'],['primal','원시'],['armored','아머드']];
 const REGION_KO={alolan:'알로라',galarian:'가라르',hisuian:'히스이',paldean:'팔데아'};
 const FORM_KO={origin:'오리진폼',altered:'어나더폼',incarnate:'화신폼',therian:'영물폼',black:'블랙',white:'화이트',dawnwings:'새벽의날개',duskmane:'황혼의갈기',zen:'달마모드',standard:'노말모드',aria:'보이스폼',pirouette:'스텝폼',blade:'블레이드폼',shield:'실드폼',sunny:'태양의 모습',rainy:'빗방울의 모습',snowy:'설운의 모습'};
-const WEATHER_KO={sunny:'맑음',clear:'맑음',rainy:'비',rain:'비',partlycloudy:'구름 조금',cloudy:'흐림',windy:'바람',snow:'눈',snowy:'눈',fog:'안개',foggy:'안개'};
+const WEATHER_KO={sunny:'맑음',clear:'맑음',sunnyclear:'맑음',partly:'구름 조금',foggy:'안개',rainy:'비',rain:'비',partlycloudy:'구름 조금',cloudy:'흐림',windy:'바람',snow:'눈',snowy:'눈',fog:'안개',foggy:'안개'};
 const esc2=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 
 function koBoss(en){
@@ -1946,6 +2256,69 @@ function renderGmax(){
     </div>`).join('');
 }
 
+/* ===== 타입 아이콘 (그림 우선, 실패 시 색 원 아이콘) ===== */
+const TYPE_EN={노말:'normal',불꽃:'fire',물:'water',전기:'electric',풀:'grass',얼음:'ice',격투:'fighting',독:'poison',땅:'ground',비행:'flying',에스퍼:'psychic',벌레:'bug',바위:'rock',고스트:'ghost',드래곤:'dragon',악:'dark',강철:'steel',페어리:'fairy'};
+const TYPE_COL={노말:'#9099a1',불꽃:'#ff9c54',물:'#8c4dd5',전기:'#f3d23b',풀:'#63bb5b',얼음:'#9e74ce',격투:'#ce416b',독:'#ab6ac8',땅:'#d97746',비행:'#b38fdd',에스퍼:'#f97176',벌레:'#90c12c',바위:'#c7b78b',고스트:'#7c52ac',드래곤:'#610bc3',악:'#5a5465',강철:'#7c5aa2',페어리:'#ec8fe6'};
+const TYPE_EMO={노말:'◎',불꽃:'🔥',물:'💧',전기:'⚡',풀:'🍃',얼음:'❄',격투:'✊',독:'☠',땅:'⛰',비행:'🕊',에스퍼:'🔮',벌레:'🐛',바위:'🪨',고스트:'👻',드래곤:'🐉',악:'🌑',강철:'⚙',페어리:'✨'};
+function typeSvg(t){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="${TYPE_COL[t]||'#777'}"/><circle cx="20" cy="20" r="19" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><text x="20" y="27" font-size="20" text-anchor="middle">${TYPE_EMO[t]||'?'}</text></svg>`;
+  return 'data:image/svg+xml,'+encodeURIComponent(svg);
+}
+function typeIcon(t,size=24){
+  const en=TYPE_EN[t];
+  if(!en)return `<span class="type">${esc(t)}</span>`;
+  return `<img class="ticon" width="${size}" height="${size}" src="https://www.leekduck.com/assets/img/types/${en}.png" alt="${esc(t)}" title="${esc(t)}" onerror="this.onerror=null;this.src='${typeSvg(t)}'">`;
+}
+
+/* ===== 추천 개체값 (CP 상한 안에서 스탯곱이 가장 큰 IV) ===== */
+const CPM_INT=[0,0.094,0.16639787,0.21573247,0.25572005,0.29024988,0.3210876,0.34921268,0.3752356,0.39956728,0.4225,0.44310755,0.4627984,0.48168495,0.49985844,0.51739395,0.5343543,0.5507927,0.5667545,0.5822789,0.5974,0.6121573,0.6265671,0.640653,0.6544356,0.667934,0.6811649,0.6941437,0.7068842,0.7193991,0.7317,0.7377695,0.7437894,0.749761,0.7556855,0.7615638,0.7673972,0.7731865,0.7789325,0.784637,0.7903,0.7953,0.8003,0.8053,0.8103,0.8153,0.8203,0.8253,0.8303,0.8353,0.8403,0.8453];
+const LEVELS=[];for(let l=1;l<=50;l+=0.5)LEVELS.push(l);
+function cpmAt(l){const i=Math.floor(l);return l===i?CPM_INT[i]:Math.sqrt((CPM_INT[i]**2+CPM_INT[i+1]**2)/2)}
+const cpOf=(a,d,h,ia,id,ih,L)=>{const c=cpmAt(L);return Math.max(10,Math.floor((a+ia)*Math.sqrt(d+id)*Math.sqrt(h+ih)*c*c/10))};
+const _ivCache={};
+function bestIV(a,d,h,cap){
+  if(!a||!d||!h)return null;
+  const key=[a,d,h,cap].join('|');if(key in _ivCache)return _ivCache[key];
+  let best=null;
+  for(let ia=0;ia<=15;ia++)for(let id=0;id<=15;id++)for(let ih=0;ih<=15;ih++){
+    let lo=0,hi=LEVELS.length-1,pick=-1;
+    if(cap>=10000)pick=hi;
+    else{while(lo<=hi){const mid=(lo+hi)>>1;if(cpOf(a,d,h,ia,id,ih,LEVELS[mid])<=cap){pick=mid;lo=mid+1}else hi=mid-1}}
+    if(pick<0)continue;
+    const L=LEVELS[pick],c=cpmAt(L);
+    const prod=(a+ia)*c*(d+id)*c*Math.floor((h+ih)*c);
+    if(!best||prod>best.prod||(prod===best.prod&&ia+id+ih>best.iv[0]+best.iv[1]+best.iv[2]))best={prod,iv:[ia,id,ih],level:L,cp:cpOf(a,d,h,ia,id,ih,L)};
+  }
+  return _ivCache[key]=best;
+}
+function ivLine(name,k){
+  const sp=findSpeciesByName(name);
+  if(!sp||!sp.a)return '';
+  const b=bestIV(sp.a,sp.df,sp.h,capOf(k||leagueKeyNow()));
+  if(!b)return '';
+  return `<div class="small ivl">추천 IV <b>${b.iv.join('/')}</b><br>Lv ${b.level} · CP ${b.cp}</div>`;
+}
+
+/* ===== 배틀 상세 페이지 ===== */
+function detailMoves(gEntry,sp){
+  const rec=new Set(),order=[leagueKeyNow(),'m1500','1500','2500','10000','m2500','m10000'];
+  for(const k of order){const e=leagueRows(k).find(x=>x.i===sp.id);if(e){e.m.forEach(m=>rec.add(m));break}}
+  const lg=new Set(gEntry.lg||[]);
+  const card=(m,fast)=>{
+    const M=MV[m];if(!M)return '';
+    const isRec=rec.has(m),isLg=lg.has(m);
+    return `<div class="mvc ${isRec?'isrec':''}">
+      <div class="mvtags">${isRec?'<span class="bdg rec">추천</span>':''}${isLg?'<span class="bdg lg">레거시</span>':''}</div>
+      <div class="mvname">${typeIcon(tk(M.t),20)}<b>${esc(mvName(m))}</b></div>
+      <div class="small">${fast?`위력 ${M.p} · 에너지 +${M.eg} · ${M.cd/500}턴`:`위력 ${M.p} · 필요 에너지 ${M.e}`}</div>
+    </div>`;
+  };
+  const sortRec=arr=>[...arr].sort((a,b)=>(rec.has(b)?1:0)-(rec.has(a)?1:0));
+  return `<div class="mvcols">
+    <div><div class="mvh">노말 기술</div>${sortRec(gEntry.f).map(m=>card(m,true)).join('')||'<div class="small">없음</div>'}</div>
+    <div><div class="mvh">차지 기술</div>${sortRec(gEntry.c).map(m=>card(m,false)).join('')||'<div class="small">없음</div>'}</div>
+  </div>`;
+}
 function openDetail(name){
   closeModal();
   const cur=document.querySelector('.page.active')?.id;
@@ -1957,18 +2330,18 @@ function openDetail(name){
   const g=matchupGroups(sp.types);
   const gEntry=sp.id&&GM[sp.id];
 
-  const leagues=LEAGUE_DEFS.map(l=>[l.ko,l.k]).map(([label,k])=>{
+  const leagues=LEAGUE_DEFS.map(l=>[l.ko,l.k,l.cap]).map(([label,k,cap])=>{
     const list=RK[k]||[];
     const idx=list.findIndex(e=>koName(e.i)===name);
     const rk=idx>=0?`#${idx+1}위 (점수 ${list[idx].s})`:(sample?`#${sample.rank}위 (샘플)`:'순위밖');
-    return `<div class="rank-row" style="grid-template-columns:1fr auto;cursor:default"><span>${label}</span><b>${rk}</b></div>`;
+    const b=sp.a?bestIV(sp.a,sp.df,sp.h,cap):null;
+    const iv=b?`<div class="small">추천 IV ${b.iv.join('/')} · Lv ${b.level} · CP ${b.cp}</div>`:'';
+    return `<div class="rank-row" style="grid-template-columns:1fr auto;cursor:default"><div><span>${label}</span>${iv}</div><b>${rk}</b></div>`;
   }).join('');
 
   let movesHtml='';
   if(gEntry&&Object.keys(MV).length){
-    const fasts=gEntry.f.slice(0,4).map(m=>MV[m]?`<div class="mv rec"><div><b>${mvName(m)}</b> <span class="rtag">노말</span><div class="small">위력 ${MV[m].p} · 에너지 +${MV[m].eg} · ${MV[m].cd/500}턴</div></div></div>`:'').join('');
-    const chargeds=gEntry.c.slice(0,5).map(m=>MV[m]?`<div class="mv rec2"><div><b>${mvName(m)}</b> <span class="rtag gold">차지</span><div class="small">위력 ${MV[m].p} · 요구 에너지 ${MV[m].e}</div></div></div>`:'').join('');
-    movesHtml=fasts+chargeds;
+    movesHtml=detailMoves(gEntry,sp);
   }else if(sample){
     movesHtml=`
       <div class="mv rec"><div><b>${sample.fast}</b> <span class="rtag">추천 노말</span><div class="small">빠른 에너지 수급 및 자속/견제 타점</div></div></div>
@@ -1976,6 +2349,7 @@ function openDetail(name){
   }else{
     movesHtml='<div class="small">상세 기술 데이터를 동기화하면 전체 기술 수치가 표시됩니다.</div>';
   }
+  const chip=x=>`<span class="tchip">${typeIcon(x.type,22)}<b>×${x.m.toFixed(2)}</b></span>`;
 
   document.getElementById('detailBody').innerHTML=`
     <div class="card">
@@ -1983,26 +2357,27 @@ function openDetail(name){
         ${spriteImg(name,'large')}
         <div>
           <div class="small" style="color:var(--gold);font-weight:800">No.${String(sp.d).padStart(3,'0')}</div>
-          <h1 style="margin:2px 0 4px">${esc(name)}</h1>
-          <div>${sp.types.map(t=>`<span class="type">${t}</span>`).join('')}</div>
+          <h1 style="margin:2px 0 6px">${esc(name)}</h1>
+          <div class="tline">${sp.types.map(t=>typeIcon(t,30)).join('')}</div>
           <div class="small" style="margin-top:5px">100% 개체 CP · <b>20Lv ${cp.cp20}</b> / <b>25Lv ${cp.cp25}</b></div>
         </div>
       </div>
     </div>
     <div class="card">
-      <h2>PvP 리그별 배틀 순위</h2>
+      <h2>PvP 리그별 배틀 순위 · 추천 개체값</h2>
       <div class="rank-list">${leagues}</div>
     </div>
     <div class="card">
-      <h2>추천 기술 및 기술 설명</h2>
-      <div class="mv2">${movesHtml}</div>
+      <h2>기술 정보</h2>
+      <div class="small" style="margin-bottom:6px">왼쪽은 노말, 오른쪽은 차지 기술입니다. <span class="bdg rec">추천</span>은 선택 리그 추천 기술, <span class="bdg lg">레거시</span>는 현재 습득이 제한된 기술입니다.</div>
+      ${movesHtml}
     </div>
     <div class="card">
       <h2>방어 상성 요약</h2>
       <div class="small bad" style="margin-bottom:4px">약점 (받는 피해 증가)</div>
-      <div style="margin-bottom:8px">${g.weak.map(x=>`<span class="type">${x.type} ×${x.m.toFixed(2)}</span>`).join('')||'없음'}</div>
+      <div class="tline" style="margin-bottom:8px">${g.weak.map(chip).join('')||'없음'}</div>
       <div class="small good" style="margin-bottom:4px">내성 (받는 피해 감소)</div>
-      <div>${[...g.resist,...g.hard].map(x=>`<span class="type">${x.type} ×${x.m.toFixed(2)}</span>`).join('')||'없음'}</div>
+      <div class="tline">${[...g.resist,...g.hard].map(chip).join('')||'없음'}</div>
     </div>`;
   showPage('detail');
   window.scrollTo(0,0);
@@ -2036,6 +2411,105 @@ function importRoster(e){
   r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d)){roster=d;localStorage.setItem('gml_roster',JSON.stringify(roster));renderRoster();alert('불러오기 완료')}}catch(err){alert('파일 형식 오류')}};
   r.readAsText(f);e.target.value='';
 }
+/* ===== 보유 포켓몬 일괄 등록 (이미지 → 글자 추출 → 이름만 등록) ===== */
+let BULK=[];
+async function loadTesseract(){
+  if(window.Tesseract)return;
+  await new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    s.onload=res;s.onerror=()=>rej(new Error('OCR 엔진을 불러오지 못했습니다'));
+    document.head.appendChild(s);
+  });
+}
+function lev(a,b){
+  const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);
+  for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[m][n];
+}
+function bulkPool(){
+  const base=SPLIST.length?SPLIST:SAMPLE_SPECIES.map(s=>({id:s.id,d:s.d,name:s.name,types:s.types,shadow:false}));
+  const seen=new Set();
+  return base.filter(p=>!p.shadow&&!seen.has(p.name)&&seen.add(p.name));
+}
+function matchSpeciesName(tok,pool){
+  const t=tok.replace(/\s/g,'');
+  const exact=pool.find(p=>p.name.replace(/\s/g,'')===t);
+  if(exact)return{p:exact,fuzzy:false};
+  if(t.length<3)return null;
+  let best=null;
+  pool.forEach(p=>{
+    const n=p.name.replace(/\s/g,'');
+    if(Math.abs(n.length-t.length)>1||n.length<3)return;
+    const d=lev(n,t);
+    if(d<=1&&(!best||d<best.d))best={p,d};
+  });
+  return best?{p:best.p,fuzzy:true}:null;
+}
+function extractNames(text,pool){
+  const out=[];
+  String(text||'').split(/\n/).forEach(line=>{
+    const toks=line.match(/[가-힣]{2,}/g)||[];
+    for(let i=0;i<toks.length;i++){
+      let m=null;
+      if(i+1<toks.length&&/^(메가|원시|그림자)/.test(toks[i]))m=matchSpeciesName(toks[i]+toks[i+1],pool);
+      if(m){out.push(m);i++;continue}
+      m=matchSpeciesName(toks[i],pool);
+      if(m)out.push(m);
+    }
+  });
+  return out;
+}
+async function runBulk(){
+  const st=document.getElementById('bulkStatus');
+  const files=[...document.getElementById('bulkFiles').files];
+  const manual=document.getElementById('bulkText').value;
+  const texts=[];
+  if(manual.trim())texts.push(manual);
+  if(!files.length&&!manual.trim()){st.textContent='이미지를 선택하거나 이름을 입력해 주세요.';return}
+  if(files.length){
+    try{
+      st.textContent='글자 읽기 엔진을 불러오는 중… (처음 한 번은 1~2분 걸릴 수 있어요)';
+      await loadTesseract();
+      const worker=await Tesseract.createWorker('kor',1,{logger:m=>{if(m.status==='recognizing text')st.textContent=`이미지 읽는 중… ${Math.round(m.progress*100)}%`}});
+      for(let i=0;i<files.length;i++){
+        st.textContent=`(${i+1}/${files.length}) 이미지 읽는 중…`;
+        const r=await worker.recognize(files[i]);
+        texts.push(r.data.text);
+      }
+      await worker.terminate();
+    }catch(e){
+      st.textContent='이미지를 읽지 못했어요: '+e.message+' · 아래 이름 입력칸에 직접 적어서 등록할 수도 있어요.';
+    }
+  }
+  const pool=bulkPool();
+  BULK=extractNames(texts.join('\n'),pool).map(m=>({name:m.p.name,types:m.p.types,d:m.p.d,fuzzy:m.fuzzy,on:true}));
+  if(!BULK.length&&files.length&&!st.textContent.startsWith('이미지를 읽지'))st.textContent='포켓몬 이름을 찾지 못했어요. 글자가 선명한 화면(이름이 크게 보이는 목록)으로 다시 시도해 보세요.';
+  else if(BULK.length)st.textContent=`${BULK.length}마리를 찾았어요. 틀린 항목은 체크를 해제하고 등록하세요.`;
+  renderBulk();
+}
+function renderBulk(){
+  document.getElementById('bulkList').innerHTML=BULK.map((b,i)=>`
+    <label class="rank-row" style="grid-template-columns:22px 34px minmax(0,1fr) auto;cursor:pointer">
+      <input type="checkbox" ${b.on?'checked':''} onchange="BULK[${i}].on=this.checked">
+      ${b.d?`<img class="pix" style="width:30px;height:30px" src="${SPR}${b.d}.png" alt="">`:'<span></span>'}
+      <div class="rank-name">${esc(b.name)}</div>
+      ${b.fuzzy?'<span class="tag">유사 일치</span>':'<span></span>'}
+    </label>`).join('');
+  document.getElementById('bulkSave').classList.toggle('hidden',!BULK.length);
+}
+function saveBulk(){
+  const picks=BULK.filter(b=>b.on);
+  if(!picks.length){alert('등록할 포켓몬을 선택해 주세요.');return}
+  picks.forEach(b=>roster.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),name:b.name,types:b.types,cp:0,iv:[],fast:'',charged:[],bulk:true}));
+  localStorage.setItem('gml_roster',JSON.stringify(roster));
+  renderRoster();
+  document.getElementById('bulkStatus').textContent=`${picks.length}마리를 등록했어요. (CP·기술은 비워 둠)`;
+  BULK=[];renderBulk();
+  document.getElementById('bulkText').value='';
+}
+
 function closeModal(){document.getElementById('modalBg').classList.remove('show')}
 
 buildLeagues();
@@ -2049,6 +2523,8 @@ renderGmax();
 initSuggest();
 renderDiag();
 runSync(false);
+setInterval(()=>{buildLeagues();renderGbl()},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){runSync(false)}});
 </script>
 </body>
 </html>

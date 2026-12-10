@@ -396,6 +396,14 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 .role-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:900;font-size:12px;margin-top:6px}
 .role-badge.d{background:#7f1d1d;color:#fecaca;border:1px solid #f87171}
 .role-badge.t{background:#0e4f63;color:#a5f3fc;border:1px solid #22d3ee}
+
+.lg-badge{display:inline-block;margin:2px 0 8px;padding:5px 11px;border-radius:999px;font-size:12px;background:#2e1b47;border:1px solid #7c5ab8;color:#eadfff;cursor:pointer}
+.chip-pos2{display:inline-flex;align-items:center;border-radius:999px;background:#2e1b47;border:1px solid #553678;overflow:hidden}
+.chip-pos2 a{padding:5px 8px;font-size:11px;font-weight:700;color:#eadfff;cursor:pointer}
+.chip-pos2 a b{color:var(--gold)}
+.chip-pos2 button{padding:5px 9px;border:0;border-left:1px solid #553678;border-radius:0;background:#4c1d95;color:#fff;font-size:12px;font-weight:900}
+.ivg{display:grid;grid-template-columns:30px repeat(3,minmax(0,1fr)) 38px 48px 54px;gap:2px;width:100%;box-sizing:border-box;overflow:hidden;white-space:nowrap;align-items:center;text-align:center}
+.ivg span{display:block;min-width:0;border:0;text-decoration:none;padding:0}
 </style>
 </head>
 <body>
@@ -405,7 +413,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
       <img class="app-badge" src="data:image/png;base64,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" alt="진성몬 아이콘">
       <div>
         <div class="brand">진성몬 <span>포켓몬 LAB</span></div>
-        <div class="subbrand">포켓몬 GO PvP · 도감 · 레이드 · v1.6</div>
+        <div class="subbrand">포켓몬 GO PvP · 도감 · 레이드 · v1.7</div>
       </div>
     </div>
     <div class="row">
@@ -492,6 +500,8 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <section id="dex" class="page">
   <h1>도감 검색</h1>
+  <div class="lg-badge" data-src="league" onclick="showPage('meta')"></div>
+  <div class="lg-badge" data-src="league" onclick="showPage('meta')"></div>
   <p class="lead">도감 번호(#150), 이름, 초성, 지방 및 타입으로 전체 포켓몬을 조회합니다.</p>
   <div class="subtabs">
     <button id="dexTabMain" onclick="dexTab('main')">전체</button>
@@ -566,6 +576,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <section id="roster" class="page">
   <h1>내 포켓몬</h1>
+  <div class="lg-badge" data-src="team" onclick="showPage('roster')"></div>
   <p class="lead">CP나 기술을 비워두고 저장하면 선택한 용도에 맞는 추천값으로 자동 채워집니다.</p>
 
   <div class="card">
@@ -627,7 +638,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
     <div id="builderBattleBox">
       <div class="field">
         <label>배틀 리그 선택 (진행 중 리그 최상단)</label>
-        <select id="teamLeague"></select>
+        <select id="teamLeague" onchange="updateLeagueBadges()"></select>
       </div>
       <button class="full" onclick="recommendBattleTeams()">보유 포켓몬 배틀 파티 추천</button>
     </div>
@@ -658,6 +669,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <section id="events" class="page active">
   <h1>일정 · 레이드</h1>
+  <div class="lg-badge" data-src="league" onclick="showPage('meta')"></div>
   <p class="lead">LeekDuck 실시간 피드로 이벤트·레이드·배틀리그 일정을 한글로 보여줍니다.</p>
 
   <div class="tabs3" style="grid-template-columns:repeat(4,1fr)">
@@ -687,23 +699,23 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
   <div id="evRaid" class="hidden">
     <div class="card">
-      <h2>현재 레이드 보스 (5성 · 메가 · 그림자 등)</h2>
-      <div class="small" style="margin-bottom:9px">지금 진행 중인 레이드 보스예요. 보스 이름을 누르면 상세 페이지로, 카드를 누르면 요약 팝업이 열립니다. 오른쪽은 잡을 때 100% IV CP(20Lv 일반 / 25Lv 날씨 부스트)입니다.</div>
+      <h2>현재 진행 중인 레이드 보스</h2>
+      <div class="small" style="margin-bottom:9px">5성 · 메가 · 그림자 등 지금 열려 있는 레이드예요. 보스 이름을 누르면 상세 페이지로, 카드를 누르면 요약 팝업이 열려요. 오른쪽은 잡을 때 100% IV CP(20Lv 일반 / 25Lv 날씨 부스트)입니다.</div>
       <div id="majorRaidList" class="rank-list"></div>
       <div id="raidSrcNote" class="small" style="margin-top:8px"></div>
     </div>
     <div class="card">
-      <h2>레이드 일정 (진행 중 · 예정)</h2>
-      <div class="small" style="margin-bottom:9px">레이드 아워·레이드 데이·주요 레이드 기간입니다. 카드를 누르면 보스와 기간을 볼 수 있어요.</div>
-      <div id="raidEventList" class="rank-list"></div>
-      <button id="btnMoreRaidEv" class="secondary full hidden" style="margin-top:8px" onclick="moreRaidEv()">일정 더보기</button>
-    </div>
-    <div class="card">
       <div class="row between" style="margin-bottom:8px">
-        <h2 style="margin:0">3성 이하 레이드</h2>
+        <h2 style="margin:0">3성 이하 레이드 (진행 중)</h2>
         <button id="btnLowRaid" class="secondary" style="padding:5px 9px;font-size:11px" onclick="toggleLowRaid()">자세히 보기</button>
       </div>
       <div id="lowRaidList" class="rank-list"></div>
+    </div>
+    <div class="card">
+      <h2>예정 레이드 일정 (공식 공지분)</h2>
+      <div class="small" style="margin-bottom:9px">아직 시작하지 않은 레이드 아워·레이드 데이·주요 레이드 중 공지된 것만 보여줘요.</div>
+      <div id="raidEventList" class="rank-list"></div>
+      <button id="btnMoreRaidEv" class="secondary full hidden" style="margin-top:8px" onclick="moreRaidEv()">일정 더보기</button>
     </div>
   </div>
 
@@ -743,7 +755,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <div id="modalBg" class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBody"></div></div>
 
-<footer>진성몬 포켓몬 LAB v1.6 · iPhone Safari '홈 화면에 추가' 및 모바일 웹앱 지원 · Pokémon 및 관련 상표는 각 권리자에게 귀속됩니다.</footer>
+<footer>진성몬 포켓몬 LAB v1.7 · iPhone Safari '홈 화면에 추가' 및 모바일 웹앱 지원 · Pokémon 및 관련 상표는 각 권리자에게 귀속됩니다.</footer>
 
 <script>
 (function setupWebManifest(){
@@ -892,7 +904,7 @@ const tk=t=>KOTYPE[t]||null;
 const RB='https://raw.githubusercontent.com/';
 const PVR=RB+'pvpoke/pvpoke/master/src/data/';
 const SPR=RB+'PokeAPI/sprites/master/sprites/pokemon/';
-const CACHE_V='v15';
+const CACHE_V='v17';
 const JSD='https://cdn.jsdelivr.net/gh/';
 const pv=p=>[PVR+p,JSD+'pvpoke/pvpoke@master/src/data/'+p];
 const SD=f=>[RB+'bigfoott/ScrapedDuck/data/'+f,JSD+'bigfoott/ScrapedDuck@data/'+f];
@@ -909,7 +921,8 @@ const SRC=[
   {key:'mvid',label:'기술 ID 매핑',urls:[RB+'PokeAPI/pokeapi/master/data/v2/csv/moves.csv'],kind:'text'},
   {key:'mvko',label:'한글 기술 이름',urls:[RB+'PokeAPI/pokeapi/master/data/v2/csv/move_names.csv'],kind:'text'},
   {key:'ev',label:'이벤트·배틀리그 일정 (LeekDuck)',urls:[...SD('events.min.json'),...SD('events.json')],kind:'json',ttl:20*60e3},
-  {key:'raids',label:'현재 레이드 보스 (LeekDuck)',urls:[...SD('raids.min.json'),...SD('raids.json')],kind:'json',ttl:60*60e3},
+  {key:'raids',label:'현재 레이드 보스 (LeekDuck)',urls:[...SD('raids.min.json'),...SD('raids.json')],kind:'json',ttl:30*60e3},
+  {key:'raidapi',label:'현재 레이드 (pokemon-go-api)',urls:['https://pokemon-go-api.github.io/pokemon-go-api/api/raidboss.json'],kind:'json',ttl:30*60e3},
   {key:'research',label:'필드 리서치 (LeekDuck)',urls:SD('research.min.json'),kind:'json',ttl:60*60e3}
 ];
 const PV={},DIAG={};
@@ -944,7 +957,7 @@ async function clearCache(){const db=await idb;if(db)await new Promise(r=>{const
 function buildGM(j){
   const g={},m={};
   (j.moves||[]).forEach(x=>m[x.moveId]={n:x.name,t:x.type,p:x.power||0,e:x.energy||0,eg:x.energyGain||0,cd:x.cooldown||0});
-  (j.pokemon||[]).forEach(p=>g[p.speciesId]={id:p.speciesId,n:p.speciesName,d:p.dex,t:(p.types||[]).filter(t=>t&&t!=='none'),a:p.baseStats?.atk||0,df:p.baseStats?.def||0,h:p.baseStats?.hp||0,f:p.fastMoves||[],c:p.chargedMoves||[],r:p.released!==false,fm:p.family?.id||'',pr:p.family?.parent||'',ev:p.family?.evolutions||[],lg:[...(p.legacyMoves||[]),...(p.eliteMoves||[])]});
+  (j.pokemon||[]).forEach(p=>g[p.speciesId]={id:p.speciesId,n:p.speciesName,d:p.dex,t:(p.types||[]).filter(t=>t&&t!=='none'),a:p.baseStats?.atk||0,df:p.baseStats?.def||0,h:p.baseStats?.hp||0,f:p.fastMoves||[],c:p.chargedMoves||[],r:p.released!==false,fm:p.family?.id||'',pr:p.family?.parent||'',ev:p.family?.evolutions||[],lg:[...(p.legacyMoves||[]),...(p.eliteMoves||[])],tg:p.tags||[]});
   return{g,m,f:(j.formats||[]).map(x=>({t:x.title,c:x.cup,cap:x.cap}))};
 }
 const buildRK=a=>Array.isArray(a)?a.map((e,idx)=>idx<150?({i:e.speciesId,s:e.score,m:e.moveset||[],mu:(e.matchups||[]).slice(0,5).map(x=>x.opponent),co:(e.counters||[]).slice(0,5).map(x=>x.opponent)}):({i:e.speciesId,s:e.score,m:e.moveset||[],mu:[],co:[]})):[];
@@ -1218,9 +1231,9 @@ function parseGblName(name){
 let GBL=[],GBL_FB=[];
 function buildGbl(feed){
   const map={};
-  (feed||[]).filter(e=>e.start&&e.end&&(/battle-league/i.test(e.eventType||'')||/(great|ultra|master) league/i.test(e.name||''))).forEach(e=>{
+  (feed||[]).filter(e=>e.start&&e.end&&(/battle-league/i.test(e.eventType||'')||/(great|ultra|master) league/i.test(e.name||'')||(/\bcup\b/i.test(e.name||'')&&/battle|league/i.test((e.eventType||'')+(e.name||''))))).forEach(e=>{
     const key=e.start+'|'+e.end,pn=parseGblName(e.name);
-    const o=map[key]||(map[key]={start:new Date(e.start),end:new Date(e.end),parts:[],season:pn.season});
+    const o=map[key]||(map[key]={start:new Date(e.start),end:new Date(e.end),parts:[],season:pn.season,link:e.link});
     pn.parts.forEach(p=>{if(!o.parts.some(q=>q.ko===p.ko))o.parts.push(p)});
   });
   GBL_FB=GBL_FALLBACK.map(([s,e,ps])=>({start:new Date(s+'T21:00:00Z'),end:new Date(e+'T21:00:00Z'),parts:ps.map(classifyGblPart),season:'Daydream Destinations',fallback:true}));
@@ -1359,13 +1372,13 @@ async function renderLeagueRules(k){
   if(!L||!L.cup){box.innerHTML='';return}
   const cap=L.cap;
   const capTxt=cap>=10000?'CP 제한 없음':`CP ${cap} 이하`;
-  if(!k.startsWith('c:')){box.innerHTML=`<b>참가 조건</b> · ${capTxt} · 세부 규칙은 공식 안내를 확인하세요 (PvPoke에 아직 이 컵이 없어요)`;return}
+  if(!k.startsWith('c:')){box.innerHTML=`<b>참가 조건</b> · ${capTxt} · 세부 규칙은 공식 안내를 확인하세요 (PvPoke에 아직 이 컵이 없어요)${officialLinks(k)}`;return}
   box.innerHTML=`<b>참가 조건</b> · ${capTxt} · 규칙을 불러오는 중…`;
   const cup=k.split(':')[1],rules=await loadCupRules(cup);
   if(document.getElementById('league').value!==k)return;
-  if(!rules){box.innerHTML=`<b>참가 조건</b> · ${capTxt} · 세부 규칙을 불러오지 못했어요`;return}
+  if(!rules){box.innerHTML=`<b>참가 조건</b> · ${capTxt} · 세부 규칙을 불러오지 못했어요${officialLinks(k)}`;return}
   const inc=(rules.include||[]).map(koFilter).filter(Boolean),exc=(rules.exclude||[]).map(koFilter).filter(Boolean);
-  box.innerHTML=`<b>참가 조건</b> · ${capTxt}${rules.levelCap?` · 최대 Lv ${rules.levelCap}`:''}<br>${inc.length?`허용: ${inc.join(' / ')}`:'허용: 제한 없음'}${exc.length?`<br>제외: ${exc.join(' / ')}`:''}`;
+  box.innerHTML=`<b>참가 조건</b> · ${capTxt}${rules.levelCap?` · 최대 Lv ${rules.levelCap}`:''}<br>${inc.length?`허용: ${inc.join(' / ')}`:'허용: 제한 없음'}${exc.length?`<br>제외: ${exc.join(' / ')}`:''}${(!inc.length&&!exc.length)?officialLinks(k):''}`;
 }
 function buildLeagues(){
   const now=Date.now();
@@ -1386,10 +1399,15 @@ function buildLeagues(){
     });
   });
   const entries=Object.keys(LEAGUE_BY_KEY).map(k=>({k,ko:LEAGUE_BY_KEY[k].ko,st:info[k]?.state||'',start:info[k]?.start,cup:!!LEAGUE_BY_KEY[k].cup}));
-  const live=entries.filter(e=>e.st==='live'),up=entries.filter(e=>e.st==='up').sort((a,b)=>a.start-b.start);
-  const rest=entries.filter(e=>!e.st&&!e.cup);
+  const upAll=entries.filter(e=>e.st==='up').sort((a,b)=>a.start-b.start);
+  const nextStart=upAll[0]?upAll[0].start.getTime():0;
+  const live=entries.filter(e=>e.st==='live'),up=upAll.filter(e=>e.start.getTime()===nextStart);
+  const rest=entries.filter(e=>!(e.st==='live')&&!(up.includes(e))&&!e.cup).map(e=>({...e,st:''}));
+  const known=new Set(Object.keys(LEAGUE_BY_KEY));
+  const allCups=GMF.filter(f=>f.c&&f.c!=='all'&&!/mega/i.test((f.c||'')+(f.t||''))&&[500,1500,2500,10000].includes(f.cap)).map(f=>`c:${f.c}:${f.cap}`).filter(k=>!known.has(k)).slice(0,120);
+  GMF.forEach(f=>{const k=`c:${f.c}:${f.cap}`;if(allCups.includes(k)&&!LEAGUE_BY_KEY[k])LEAGUE_BY_KEY[k]={k,ko:`${koCup(f.t)} (${f.cap===1500?'슈퍼':f.cap===2500?'하이퍼':f.cap===500?'리틀':'마스터'})`,cap:f.cap,cup:true}});
   const opt=(e,pre)=>`<option value="${e.k}">${pre}${e.ko}${e.st==='up'?` (${fmtMD(e.start)}~)`:''}</option>`;
-  const opts=`${live.length?`<optgroup label="진행 중">${live.map(e=>opt(e,'★ 진행중 · ')).join('')}</optgroup>`:''}${up.length?`<optgroup label="예정 (다음 시즌까지)">${up.map(e=>opt(e,'📅 ')).join('')}</optgroup>`:''}<optgroup label="상시 리그">${rest.map(e=>opt(e,'')).join('')}</optgroup>`;
+  const opts=`${live.length?`<optgroup label="진행 중">${live.map(e=>opt(e,'★ 진행중 · ')).join('')}</optgroup>`:''}${up.length?`<optgroup label="다음 리그">${up.map(e=>opt(e,'📅 ')).join('')}</optgroup>`:''}<optgroup label="상시 리그">${rest.map(e=>opt(e,'')).join('')}</optgroup>${allCups.length?`<optgroup label="PvPoke 전체 컵">${allCups.map(k=>`<option value="${k}">${LEAGUE_BY_KEY[k]?LEAGUE_BY_KEY[k].ko:k}</option>`).join('')}</optgroup>`:''}`;
   const s1=document.getElementById('league'),s2=document.getElementById('teamLeague');
   const prev1=s1.value,prev2=s2.value;
   s1.innerHTML=opts;s2.innerHTML=opts;
@@ -1438,11 +1456,11 @@ function updateLeagueNote(){
   const sl=activeSlots().sort((a,b)=>a.end-b.end)[0];
   let t=names.length?`진행 중 ${names.length}개 리그${sl?` (~${fmtMD(sl.end)}까지)`:''} · 앱을 열 때마다 자동 갱신`:'진행 중 리그 정보를 찾지 못했습니다.';
   const k=document.getElementById('league').value;
-  if(String(k)[0]==='m'&&!RK[k]?.length&&RK[String(k).slice(1)]?.length)t+=' · 이 리그의 메가 전용 순위를 받지 못해 일반 순위를 표시 중입니다.';
   if((k.startsWith('c:')&&RK[k]&&!RK[k].length)||k.startsWith('x:'))t+=' · 이 컵의 순위가 PvPoke에 아직 없어요.';
-  if(!/^[cx]:/.test(k)&&!leagueRows(k).length)t+=' · ⚠ 이 리그 순위 데이터가 없어 샘플을 표시 중이에요. 연동진단에서 전체 동기화를 눌러 주세요.';
+  if(!leagueRows(k).length)t+=' · 이 리그의 순위 데이터가 없어요 (결과 없음)';else if(isEstimating(k))t+=' · 🤖 AI 예상 순위를 보고 있어요';
   document.getElementById('leagueNote').textContent=t;
   renderLeagueRules(k);
+  updateLeagueBadges();
 }
 
 let _clc={};
@@ -1451,11 +1469,6 @@ function currentLeagueList(k){
   const rows=leagueRows(k);
   const ck=k+'|'+rows.length+'|'+(rows[0]?.i||'')+'|'+Object.keys(GM).length;
   return _clc[ck]||(_clc[ck]=_currentLeagueList(k));
-}
-function leagueRows(k){
-  let src=RK[k];
-  if(!src?.length&&String(k)[0]==='m')src=RK[String(k).slice(1)];
-  return src||[];
 }
 function _currentLeagueList(k){
   k=k??document.getElementById('league').value;
@@ -1475,7 +1488,7 @@ function _currentLeagueList(k){
       };
     }).filter(Boolean);
   }
-  return SAMPLE_SPECIES.map((s,i)=>({...s,rank:i+1,score:s.score.toFixed(1)}));
+  return [];
 }
 
 function renderMeta(){
@@ -1498,6 +1511,8 @@ function renderMeta(){
       </div>
       <div class="score-pill ${p.rank<=3?'gold':''}">${p.score}</div>
     </div>`).join('')+outOfRankRows(q,full))||'<div class="small">검색 결과가 없습니다.</div>';
+  if(!full.length)document.getElementById('rankRangeTag').textContent='결과 없음';
+  {const ml=document.getElementById('metaList');ml.innerHTML=estBlock()+(full.length?ml.innerHTML:'');}
 
   const btnMore=document.getElementById('btnMoreRank');
   if(shown.length>=filtered.length){btnMore.classList.add('hidden')}
@@ -1508,43 +1523,113 @@ function renderMeta(){
 }
 function moreRank(){rankLimit+=30;renderMeta()}
 
-function buildPartyPool(full){
-  const pool=SAMPLE_PARTIES.slice();
-  if(full.length>=12){
-    for(let i=0;i<15;i++){
-      const a=full[i%10],b=full[(i+3)%12],c=full[(i+6)%14];
-      if(a&&b&&c&&a.name!==b.name&&b.name!==c.name&&a.name!==c.name){
-        pool.push({lead:a.name,sw:b.name,cl:c.name,pick:Number((4.9-i*0.2).toFixed(1)),win:Number((53.0-i*0.15).toFixed(1))});
-      }
-    }
+/* ===== 데이터 없는 리그: 결과 없음 + AI 예상 순위 ===== */
+const EST={},EST_ON={};
+function matchFilter(f,id,g){
+  const v=f.values||[];
+  switch(f.filterType){
+    case 'type':return g.t.some(t=>v.includes(t));
+    case 'id':return v.includes(id)||v.includes(id.replace(/_shadow$/,''));
+    case 'dex':return v.some(x=>{const m=String(x).match(/^(\d+)\s*[-~]\s*(\d+)$/);if(m)return g.d>=+m[1]&&g.d<=+m[2];return Array.isArray(x)?(g.d>=x[0]&&g.d<=x[1]):Number(x)===g.d});
+    case 'tag':return v.some(x=>(g.tg||[]).includes(x)||(x==='mega'&&/_mega/.test(id))||(x==='shadow'&&/_shadow$/.test(id)));
+    default:return true;
   }
-  return pool;
+}
+function passRules(id,rules){
+  const g=GM[id];if(!g)return false;
+  const inc=rules.include||[],exc=rules.exclude||[];
+  if(inc.length&&!inc.some(f=>matchFilter(f,id,g)))return false;
+  return !exc.some(f=>matchFilter(f,id,g));
+}
+const hasReal=k=>!!(RK[k]&&RK[k].length);
+const isEstimating=k=>!hasReal(k)&&!!EST_ON[k]&&!!EST[k];
+function leagueRows(k){
+  k=String(k);
+  if(hasReal(k))return RK[k];
+  if(EST_ON[k]&&EST[k])return EST[k];
+  return [];
+}
+async function aiEstimate(k){
+  k=String(k);
+  const base=RK[String(capOf(k))];
+  if(!base||!base.length){toast('근거가 될 일반 리그 순위가 없어요');return}
+  let rows=null;
+  if(k.startsWith('c:')){
+    const rules=await loadCupRules(k.split(':')[1]);
+    if(!rules){toast('컵 규칙을 불러오지 못해 예상할 근거가 부족해요');return}
+    rows=base.filter(e=>passRules(e.i,rules));
+  }else if(k.startsWith('x:')){toast('이 컵은 규칙 정보가 없어 예상할 근거가 부족해요');return}
+  else rows=base;
+  if(!rows.length){toast('조건에 맞는 포켓몬을 찾지 못했어요');return}
+  EST[k]=rows;EST_ON[k]=true;_clc={};renderMeta();updateLeagueNote();
+}
+function toggleEstimate(){
+  const k=leagueKeyNow();
+  if(EST_ON[k]){EST_ON[k]=false;_clc={};renderMeta();updateLeagueNote()}else aiEstimate(k);
+}
+function estBlock(){
+  const k=leagueKeyNow();
+  if(hasReal(k))return '';
+  if(isEstimating(k))return `<div class="notice ai-note"><b>🤖 AI 예상 순위 (실제 데이터가 아니에요)</b><div class="small" style="margin-top:3px">${/^m/.test(k)?'같은 CP의 일반 리그 순위를 바탕으로 한 예상이에요. 메가진화 포켓몬은 반영되지 않았어요.':'같은 CP의 일반 리그 순위에 이 컵의 참가 조건을 적용해 걸러낸 예상이에요.'}</div><button type="button" class="secondary full" style="margin-top:6px" onclick="toggleEstimate()">AI 예상 끄기</button></div>`;
+  const can=/^m/.test(k)||k.startsWith('c:');
+  return `<div class="notice"><b>결과 없음</b><div class="small" style="margin-top:3px">${esc(leagueName(k))}의 순위 데이터가 아직 없어요.</div>${can?`<button type="button" class="full" style="margin-top:6px" onclick="toggleEstimate()">🤖 AI 예상 순위 보기</button>`:'<div class="small" style="margin-top:3px">예상할 근거(참가 조건)가 부족해요.</div>'}</div>`;
+}
+/* ===== 파티 순위: 실제 포지션 점수와 팀 완성도로 계산 ===== */
+function buildPartyPool(full){
+  if(full.length<6)return [];
+  const k=leagueKeyNow();
+  const top=(slot,n)=>[...full.slice(0,60)].sort((a,b)=>slotScoreById(b.id,b.score,slot,k)-slotScoreById(a.id,a.score,slot,k)).slice(0,n);
+  const L=top('lead',6),S=top('switch',6),C=top('closer',6);
+  const seen=new Set(),out=[];
+  L.forEach(a=>S.forEach(b=>C.forEach(c=>{
+    if(a.name===b.name||b.name===c.name||a.name===c.name)return;
+    const key=[a.name,b.name,c.name].join('|');if(seen.has(key))return;seen.add(key);
+    const ev=evalParty([{name:a.name},{name:b.name},{name:c.name}],k,true);if(!ev)return;
+    const ps=slotScoreById(a.id,a.score,'lead',k)+slotScoreById(b.id,b.score,'switch',k)+slotScoreById(c.id,c.score,'closer',k);
+    out.push({lead:a.name,sw:b.name,cl:c.name,ev,ps,total:ev.total+ps/6});
+  })));
+  return out.sort((x,y)=>y.total-x.total).slice(0,30);
 }
 let PARTY_POOL=[];
 function renderPartyRanks(full){
   PARTY_POOL=buildPartyPool(full);
   const shown=PARTY_POOL.slice(0,partyLimit);
-  document.getElementById('partyRangeTag').textContent=`상위 1 ~ ${shown.length}조합`;
-  document.getElementById('partyRankList').innerHTML=shown.map((pt,idx)=>`
+  document.getElementById('partyRangeTag').textContent=shown.length?`상위 1 ~ ${shown.length}조합`:'결과 없음';
+  const k=leagueKeyNow();
+  document.getElementById('partyRankList').innerHTML=estBlock()+(shown.map((pt,idx)=>`
     <div class="party-card">
       <div class="row between">
-        <b>#${idx+1} 대표 메타 조합</b>
-        <span class="tag">픽률 ${pt.pick}% · 승률 ${pt.win}%</span>
+        <b>#${idx+1} 추천 조합</b>
+        <span class="tag">팀 ${pt.ev.grade}등급 ${pt.ev.total}점 · 포지션 합 ${pt.ps.toFixed(0)}</span>
       </div>
       <div class="party-trio">
         ${[['선봉','lead',pt.lead],['교체','sw',pt.sw],['마무리','cl',pt.cl]].map(([role,cls,nm])=>`
-          <div class="slot-box" onclick="openDetail('${esc(nm)}')" style="cursor:pointer">
+          <div class="slot-box" data-n="${esc(nm)}" onclick="openDetail(this.dataset.n)" style="cursor:pointer">
             <span class="slot-role ${cls}">${role}</span>
             <div style="display:flex;justify-content:center">${spriteImg(nm)}</div>
             <div class="slot-name">${esc(nm)}</div>
           </div>`).join('')}
       </div>
-    </div>`).join('');
-
+    </div>`).join('')||(hasReal(k)||isEstimating(k)?'<div class="small">결과 없음</div>':''));
   const btn=document.getElementById('btnMoreParty');
   if(shown.length>=PARTY_POOL.length)btn.classList.add('hidden');
   else{btn.classList.remove('hidden');btn.textContent=`파티 순위 더보기 (+10조합 · 현재 ${shown.length}/${PARTY_POOL.length})`}
 }
+/* ===== 선택 리그 표시 ===== */
+function updateLeagueBadges(){
+  const k=leagueKeyNow(),tk=document.getElementById('teamLeague')?.value||k;
+  const act=activeLeagueKeys();
+  document.querySelectorAll('.lg-badge').forEach(b=>{
+    const key=b.dataset.src==='team'?tk:k;
+    b.innerHTML=`🏆 선택 리그 <b>${esc(leagueName(key))}</b>${act.has(key)?' <span class="aitag">진행중</span>':''}`;
+  });
+}
+function officialLinks(k){
+  const L=LEAGUE_BY_KEY[k];
+  const slot=allSlots().find(s=>s.link&&L&&s.parts.some(p=>p.ko===L.ko));
+  return `<div style="margin-top:4px"><a href="https://pokemongo.com/ko/news" target="_blank" rel="noopener">📢 공식 공지 보기</a>${slot?` · <a href="${esc(slot.link)}" target="_blank" rel="noopener">일정·규칙 상세 (LeekDuck)</a>`:''}</div>`;
+}
+
 function moreParty(){partyLimit+=10;renderPartyRanks(currentLeagueList())}
 
 function synergyList(chosen,exclude){
@@ -1749,10 +1834,10 @@ function renderPosTop(){
   const rows=['lead','switch','closer'].map(slot=>{
     const top=[...list].map(x=>({n:x.name,s:slotScoreById(x.id,x.score,slot,k)})).sort((a,b)=>b.s-a.s).slice(0,5);
     return `<div style="margin-top:8px"><div class="small" style="font-weight:800;color:var(--gold)">${SLOT_KO[slot]} 추천 TOP 5</div>
-      <div class="chips">${top.map(t=>`<button type="button" class="chip-pos" data-n="${esc(t.n)}" onclick="recPick('${slot}',this.dataset.n)">${esc(t.n)} <b>${t.s.toFixed(1)}</b></button>`).join('')}</div></div>`;
+      <div class="chips">${top.map(t=>`<span class="chip-pos2"><a data-n="${esc(t.n)}" onclick="openDetail(this.dataset.n)">${esc(t.n)} <b>${t.s.toFixed(1)}</b></a><button type="button" data-n="${esc(t.n)}" onclick="recPick('${slot}',this.dataset.n)" title="이 자리에 넣기">＋</button></span>`).join('')}</div></div>`;
   }).join('');
   box.innerHTML=`<div class="notice" style="margin-bottom:8px"><b>포지션별 추천 (${leagueName(k)})</b>
-    <div class="small">${p&&p.ok?'PvPoke 선봉·교체·마무리 점수 순서예요. 누르면 해당 자리에 들어가요.':'포지션 점수를 불러오는 중이거나 제공되지 않아 종합 점수로 대신 정렬했어요.'}</div>${rows}</div>`;
+    <div class="small">${p&&p.ok?'PvPoke 선봉·교체·마무리 점수 순서예요. 이름을 누르면 상세 페이지로, ＋를 누르면 해당 자리에 들어가요.':'포지션 점수를 불러오는 중이거나 제공되지 않아 종합 점수로 대신 정렬했어요.'}</div>${rows}</div>`;
 }
 
 let recSig='';
@@ -1767,6 +1852,7 @@ function initPartyRecommender(full){
   const sig=league+'|'+full.length+'|'+(full[0]?.name||'')+'|'+(POS[String(league)]?1:0);
   const selL=document.getElementById('recLead');
   renderPosTop();
+  if(!full.length){['recLead','recSwitch','recCloser'].forEach(id=>{document.getElementById(id).innerHTML=''});document.getElementById('recPreview').innerHTML='<div class="small">이 리그는 순위 데이터가 없어 추천할 수 없어요 (결과 없음).</div>';document.getElementById('recEval').innerHTML='';document.getElementById('recTips').innerHTML='';recSig='';return}
   if(sig===recSig&&selL.options.length)return;
   recSig=sig;
   const prevL=selL.value;
@@ -1868,6 +1954,7 @@ function recPick(step,name){
 }
 
 function renderRecTips(lead,sw,cl){
+  if(!lead||!sw||!cl)return;
   const sL=findSpeciesByName(lead),sS=findSpeciesByName(sw);
   const weakL=sL?matchupGroups(sL.types).weak.map(x=>x.type):[];
   const weakS=sS?matchupGroups(sS.types).weak.map(x=>x.type):[];
@@ -2463,7 +2550,7 @@ function koBonus(t){
 }
 function raidTier(t,name){
   const s=String(t||'').toLowerCase(),n=String(name||'').toLowerCase();
-  const num=parseInt((s.match(/(\d)/)||[])[1]||'0',10);
+  const num=parseInt((s.match(/(\d)/)||[])[1]||(/ultra/.test(s)?'5':'0'),10);
   const shadow=/shadow/.test(s)||/^shadow /.test(n),mega=/mega/.test(s)||/^mega /.test(n),primal=/primal/.test(s)||/^primal /.test(n),elite=/elite/.test(s);
   if(primal)return{label:'원시 레이드',major:true,order:0};
   if(mega&&(/legend|6/.test(s)||num>=6))return{label:'메가 전설',major:true,order:1};
@@ -2540,7 +2627,9 @@ function buildFeeds(){
       shiny:!!r.canBeShiny
     };
   }).sort((a,b)=>a.order-b.order||a.ko.localeCompare(b.ko,'ko'));
-  if(!RAIDS.length)RAIDS=raidsFromEvents();
+  {const a=RAIDS.map(r=>({...r,src:'LeekDuck'})),b=PV.raidapi?raidsFromApi(PV.raidapi):[],c=raidsFromEvents().map(r=>({...r,src:'일정'}));
+   RAID_SRC=[a.length?'LeekDuck 보스 목록':'',b.length?'pokemon-go-api':'',c.length?'진행 중 레이드 일정':''].filter(Boolean);
+   RAIDS=mergeRaids(a,b,c);}
   RAIDS.forEach((r,i)=>{r.idx=i});
 }
 
@@ -2572,7 +2661,7 @@ function raidRow(r){
 function renderRaids(){
   const box=document.getElementById('majorRaidList');if(!box)return;
   const now=Date.now();
-  const evs=RAID_EVENTS.filter(e=>e._e>now);
+  const evs=RAID_EVENTS.filter(e=>e._s>now);
   document.getElementById('raidEventList').innerHTML=evs.slice(0,raidEvLimit).map(e=>{
     const st=evState(e._s,e._e),b=e.bosses[0];
     return `
@@ -2584,7 +2673,7 @@ function renderRaids(){
       </div>
       <span class="tag" style="color:${st.c}">${st.t}</span>
     </div>`;
-  }).join('')||`<div class="small">진행·예정 레이드 일정이 없거나 불러오지 못했습니다. (${esc(DIAG.ev?.err||'연동 대기')})</div>`;
+  }).join('')||`<div class="small">공식 공지된 예정 레이드 일정이 아직 없어요.</div>`;
   const mb=document.getElementById('btnMoreRaidEv');
   if(mb){if(evs.length>raidEvLimit){mb.classList.remove('hidden');mb.textContent=`일정 더보기 (${raidEvLimit}/${evs.length})`}else mb.classList.add('hidden')}
 
@@ -2594,8 +2683,7 @@ function renderRaids(){
   document.getElementById('btnLowRaid').textContent=showAllLowRaid?'접기':`자세히 보기 (${low.length}종)`;
   document.getElementById('lowRaidList').innerHTML=shown.map(raidRow).join('')||'<div class="small">표시할 3성 이하 레이드가 없습니다.</div>';
   const st=DIAG.raids?.st;
-  document.getElementById('raidSrcNote').textContent=`출처: LeekDuck(ScrapedDuck 피드) · ${st==='ok'?'방금 갱신':st==='cache'?'캐시 사용 (6시간 이내)':'연결 안 됨'} · 보스 이름·타입·CP는 피드 값을 한글로 변환`;
-  if(RAIDS.some(r=>r.fromEvents))document.getElementById('raidSrcNote').textContent+=' · 보스 목록 피드가 비어 있어 진행 중인 레이드 일정에서 보스를 가져왔어요 (CP는 100% 개체 계산값)';
+  document.getElementById('raidSrcNote').textContent=`출처: ${RAID_SRC.join(' + ')||'연결 안 됨'} · 앱을 열 때마다 30분 간격으로 동기화 · CP는 100% 개체 기준`;
 }
 function moreRaidEv(){raidEvLimit+=8;renderRaids()}
 function toggleLowRaid(){showAllLowRaid=!showAllLowRaid;renderRaids()}
@@ -3125,6 +3213,39 @@ function raidTierFromEvent(name,kind){
   if(n)return{label:`${n}성`,major:false,order:10-n};
   return{label:'레이드',major:true,order:7};
 }
+/* ===== 현재 레이드: 여러 출처를 합쳐 실시간으로 ===== */
+let RAID_SRC=[];
+function raidsFromApi(data){
+  let list=[];
+  if(Array.isArray(data))list=data;
+  else if(data&&typeof data==='object')Object.values(data).forEach(v=>{if(Array.isArray(v))list.push(...v)});
+  const out=[];
+  list.forEach(o=>{
+    if(!o||typeof o!=='object')return;
+    const names=o.names||{};
+    const en=String(names.English||names.en||o.name||o.pokemonName||o.id||'').replace(/_/g,' ').trim();
+    if(!en||/^(undefined|null)$/i.test(en))return;
+    const tierStr=String(o.tier||o.raidLevel||o.raid_level||o.level||'');
+    const shadow=o.shadow===true||o.isShadow===true||/shadow/i.test(tierStr);
+    const k=koBoss(en),kor=names.Korean||names.ko||'';
+    let ko=kor||k.ko;if(shadow&&!/^그림자/.test(ko))ko='그림자 '+ko;
+    const t=raidTier((shadow&&!/shadow/i.test(tierStr)?'Shadow ':'')+tierStr,en);
+    const dex=o.dexNr||o.dex||o.pokedexId||k.dex||0;
+    const sp=SPLIST.find(p=>p.d===dex&&!p.shadow&&!/_(mega|primal|alolan|galarian|hisuian|paldean)/.test(p.id))||SPLIST.find(p=>p.d===dex&&!p.shadow);
+    const cp=sp&&sp.a?calc100CP(sp.a,sp.df,sp.h):{cp20:0,cp25:0};
+    out.push({en,ko,dex,img:(o.assets&&o.assets.image)||o.image||'',tierRaw:tierStr,label:t.label,major:t.major,order:t.order,types:dex?typesByDex(dex,ko):[],cp20:cp.cp20,cp25:cp.cp25,cpMin20:0,cpMin25:0,weather:[],shiny:!!(o.shiny||o.hasShiny||o.canBeShiny||(o.assets&&o.assets.shinyImage)),src:'api'});
+  });
+  return out;
+}
+function mergeRaids(...lists){
+  const seen=new Set(),out=[];
+  lists.forEach(l=>(l||[]).forEach(r=>{
+    const key=normEn(r.dex?String(r.dex):r.en)+'|'+r.label;
+    if(seen.has(key))return;seen.add(key);out.push(r);
+  }));
+  return out.sort((a,b)=>a.order-b.order||a.ko.localeCompare(b.ko,'ko'));
+}
+
 function raidsFromEvents(){
   const now=Date.now(),out=[],seen=new Set();
   RAID_EVENTS.filter(e=>e._s<=now&&now<e._e).forEach(e=>{
@@ -3222,6 +3343,7 @@ function openDetail(name){
   const chip=x=>`<span class="tchip">${typeIcon(x.type,22)}<b>×${x.m.toFixed(2)}</b></span>`;
 
   document.getElementById('detailBody').innerHTML=`
+    <div class="lg-badge" data-src="league"></div>
     <div class="card">
       <div class="row">
         ${spriteImg(name,'large')}
@@ -3253,7 +3375,7 @@ function openDetail(name){
       <div class="tline">${[...g.resist,...g.hard].map(chip).join('')||'없음'}</div>
     </div>`;
   renderIVTable();
-  DETAIL_POSK=leagueKeyNow();renderPosBody();renderRoleBox();
+  DETAIL_POSK=leagueKeyNow();renderPosBody();renderRoleBox();updateLeagueBadges();
   showPage('detail');
   window.scrollTo(0,0);
 }
@@ -3466,6 +3588,7 @@ renderGbl();
 renderGmax();
 initSuggest();
 navInit();
+updateLeagueBadges();
 renderDiag();
 runSync(false);
 setInterval(()=>{buildLeagues();renderGbl()},300000);

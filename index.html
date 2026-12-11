@@ -404,6 +404,24 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 .chip-pos2 button{padding:5px 9px;border:0;border-left:1px solid #553678;border-radius:0;background:#4c1d95;color:#fff;font-size:12px;font-weight:900}
 .ivg{display:grid;grid-template-columns:30px repeat(3,minmax(0,1fr)) 38px 48px 54px;gap:2px;width:100%;box-sizing:border-box;overflow:hidden;white-space:nowrap;align-items:center;text-align:center}
 .ivg span{display:block;min-width:0;border:0;text-decoration:none;padding:0}
+
+.rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 9px}
+.rtabs button{padding:8px 2px;font-size:12px}
+.ivres{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px}
+.ivbig{font-size:17px;font-weight:900;padding:5px 11px;border-radius:12px;background:#2b1a42;border:1px solid #6b4a94;color:#fff}
+.ivbig.gold{color:var(--gold);border-color:#a8832f}
+.ivbar{height:8px;border-radius:99px;background:#3a2455;margin-top:8px;overflow:hidden}
+.ivbar i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#facc15)}
+.rost-edit{margin:-4px 0 8px;padding:10px;border:1px solid #543479;border-top:0;border-radius:0 0 12px 12px;background:#26163a}
+.rost-edit .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rost-edit .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sp-card{border:1px solid #543479;background:#2e1a44;border-radius:12px;margin-top:8px;overflow:hidden}
+.sp-card summary{padding:10px;cursor:pointer;list-style:none}
+.sp-card summary::-webkit-details-marker{display:none}
+.sp-step{padding:8px 10px;border-top:1px solid #45296a}
+.sp-task{font-size:12px;line-height:1.45;margin-top:3px}
+.sp-rw{color:var(--gold);font-weight:700}
+.sp-hit{background:#4c1d95;border-radius:6px;padding:0 4px}
 </style>
 </head>
 <body>
@@ -413,7 +431,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
       <img class="app-badge" src="data:image/png;base64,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" alt="진성몬 아이콘">
       <div>
         <div class="brand">진성몬 <span>포켓몬 LAB</span></div>
-        <div class="subbrand">포켓몬 GO PvP · 도감 · 레이드 · v1.7</div>
+        <div class="subbrand">포켓몬 GO PvP · 도감 · 레이드 · v1.8</div>
       </div>
     </div>
     <div class="row">
@@ -457,6 +475,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
       <h2 style="margin:0">개체 순위</h2>
       <span id="rankRangeTag" class="tag">상위 1 ~ 10위</span>
     </div>
+    <div class="rtabs"><button id="rrAll" onclick="rankRoleTab('all')">종합</button><button id="rrD" class="secondary" onclick="rankRoleTab('d')">딜러</button><button id="rrT" class="secondary" onclick="rankRoleTab('t')">탱커</button></div>
     <div id="metaList" class="rank-list"></div>
     <button id="btnMoreRank" class="secondary full" style="margin-top:9px" onclick="moreRank()">+30위 더보기</button>
   </div>
@@ -500,8 +519,6 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <section id="dex" class="page">
   <h1>도감 검색</h1>
-  <div class="lg-badge" data-src="league" onclick="showPage('meta')"></div>
-  <div class="lg-badge" data-src="league" onclick="showPage('meta')"></div>
   <p class="lead">도감 번호(#150), 이름, 초성, 지방 및 타입으로 전체 포켓몬을 조회합니다.</p>
   <div class="subtabs">
     <button id="dexTabMain" onclick="dexTab('main')">전체</button>
@@ -576,7 +593,6 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <section id="roster" class="page">
   <h1>내 포켓몬</h1>
-  <div class="lg-badge" data-src="team" onclick="showPage('roster')"></div>
   <p class="lead">CP나 기술을 비워두고 저장하면 선택한 용도에 맞는 추천값으로 자동 채워집니다.</p>
 
   <div class="card">
@@ -669,7 +685,6 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <section id="events" class="page active">
   <h1>일정 · 레이드</h1>
-  <div class="lg-badge" data-src="league" onclick="showPage('meta')"></div>
   <p class="lead">LeekDuck 실시간 피드로 이벤트·레이드·배틀리그 일정을 한글로 보여줍니다.</p>
 
   <div class="tabs3" style="grid-template-columns:repeat(4,1fr)">
@@ -713,7 +728,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
     </div>
     <div class="card">
       <h2>예정 레이드 일정 (공식 공지분)</h2>
-      <div class="small" style="margin-bottom:9px">아직 시작하지 않은 레이드 아워·레이드 데이·주요 레이드 중 공지된 것만 보여줘요.</div>
+      <div class="small" style="margin-bottom:9px">아직 시작하지 않은 레이드 데이·위켄드·엘리트 등 공지된 것만 보여줘요. (레이드 아워는 이벤트 캘린더에서 확인하세요)</div>
       <div id="raidEventList" class="rank-list"></div>
       <button id="btnMoreRaidEv" class="secondary full hidden" style="margin-top:8px" onclick="moreRaidEv()">일정 더보기</button>
     </div>
@@ -727,6 +742,14 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
       <div id="resList" class="rank-list" style="margin-top:8px"></div>
       <button id="btnMoreRes" class="secondary full hidden" style="margin-top:8px" onclick="moreRes()">더보기</button>
       <div id="resSrc" class="small" style="margin-top:8px"></div>
+    </div>
+    <div class="card" id="spCard">
+      <h2>특별 리서치 도감</h2>
+      <div class="small" style="margin-bottom:8px">포켓몬 이름만 입력해도 그 포켓몬이 나오는 특별 리서치의 <b>모든 단계</b>를 보여줘요. 예: 뮤 → 1~7단계 전체</div>
+      <div class="field"><label>특별 리서치 검색 (포켓몬·리서치 이름)</label><input id="spSearch" placeholder="예: 뮤, 세레비, 마나피, ㅁ" autocomplete="off" oninput="spLimit=8;renderSpecial()"></div>
+      <div id="spList" style="margin-top:8px"></div>
+      <button id="btnMoreSp" class="secondary full hidden" style="margin-top:8px" onclick="spLimit+=8;renderSpecial()">더보기</button>
+      <div id="spSrc" class="small" style="margin-top:8px"></div>
     </div>
   </div>
 
@@ -755,7 +778,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <div id="modalBg" class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBody"></div></div>
 
-<footer>진성몬 포켓몬 LAB v1.7 · iPhone Safari '홈 화면에 추가' 및 모바일 웹앱 지원 · Pokémon 및 관련 상표는 각 권리자에게 귀속됩니다.</footer>
+<footer>진성몬 포켓몬 LAB v1.8 · iPhone Safari '홈 화면에 추가' 및 모바일 웹앱 지원 · Pokémon 및 관련 상표는 각 권리자에게 귀속됩니다.</footer>
 
 <script>
 (function setupWebManifest(){
@@ -1031,7 +1054,7 @@ function applyData(){
   buildSpList();
 
   buildFeeds();
-  buildResearch();
+  buildResearch();buildSpecial();
   buildLeagues();
   renderMeta();
   renderDex();
@@ -1041,7 +1064,7 @@ function applyData(){
   renderRaids();
   renderGbl();
   renderGmax();
-  renderResearch();
+  renderResearch();renderSpecial();
   DMAX=[];renderMegaDex();renderDmaxDex();
   ensureMegaRanks();
 }
@@ -1172,9 +1195,29 @@ function findSpeciesByName(name){
   }
   return SAMPLE_SPECIES.find(x=>x.name===name)||null;
 }
+const SD_FORM={alolan:'alola',galarian:'galar',hisuian:'hisui',paldean:'paldea'};
+const SD_SKIP=/^(normal|standard|altered|incarnate|average|ordinary|male|female|solo|plant|land|shield|baile|disguised|midday|zero|red striped|meadow|overcast|sunshine|east|spring|amped|single strike|50%|full belly|two segment|ice face|shadow)$/i;
+/* PvPoke 종 이름 → Showdown 스프라이트 이름 (폼 포함). 폼이 없으면 null */
+function sdOfId(id){
+  const g=GM[id];if(!g||!g.n)return null;
+  if(/_mega(_[xy])?(_shadow)?$/.test(id))return sdMega(id.replace(/_shadow$/,''));
+  const n=String(g.n).replace(/\s*\(Shadow\)\s*$/i,'');
+  const m=n.match(/^(.*?)\s*\((.*)\)\s*$/);
+  if(!m)return null;
+  const form=m[2].trim();
+  if(!form||SD_SKIP.test(form))return null;
+  const base=/^ho-oh$/i.test(m[1].trim())?'ho-oh':m[1].toLowerCase().replace(/[^a-z0-9]/g,'');
+  const f=form.toLowerCase().split(/\s+/).map(w=>SD_FORM[w]||w).join('').replace(/[^a-z0-9]/g,'');
+  return f?base+'-'+f:null;
+}
 function spriteImg(name,cls=''){
   const sp=findSpeciesByName(name);
   const dex=sp?.d;
+  const id=NAMEIDX[name],sd=(id&&GM[id])?sdOfId(id):null;
+  if(sd&&dex){
+    const u=sdUrls(sd,dex);
+    return `<img class="sprite pix ${cls}" data-l="${u.join('|')}" data-i="0" src="${u[0]}" alt="${esc(name)}" loading="lazy" onerror="gmaxFb(this)">`;
+  }
   return dex?`<img class="sprite ${cls}" src="${SPR}${dex}.png" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'orb\\'>◈</div>'">`:`<div class="orb">◈</div>`;
 }
 
@@ -1491,10 +1534,22 @@ function _currentLeagueList(k){
   return [];
 }
 
+let RANK_ROLE='all';
+function rankRoleTab(r){
+  RANK_ROLE=r;rankLimit=10;
+  [['rrAll','all'],['rrD','d'],['rrT','t']].forEach(([id,v])=>document.getElementById(id)?.classList.toggle('secondary',v!==r));
+  renderMeta();
+}
 function renderMeta(){
   const q=document.getElementById('metaSearch').value.trim();
   const full=currentLeagueList();
-  const filtered=q?full.filter(x=>matchName(x.name,q)):full;
+  let base=full;
+  if(RANK_ROLE!=='all'){
+    const lk=leagueKeyNow();
+    if(!ROLE[String(lk)])loadRoleCats(lk).then(()=>{if(RANK_ROLE!=='all')renderMeta()});
+    base=full.filter(p=>{const g=GM[p.id];if(!g)return false;const r=roleOf({id:p.id,a:g.a,df:g.df,h:g.h},g,lk);return RANK_ROLE==='d'?r.dealer:!r.dealer}).map((p,i)=>({...p,overall:p.rank,rank:i+1}));
+  }
+  const filtered=q?base.filter(x=>matchName(x.name,q)):base;
   const shown=filtered.slice(0,rankLimit);
 
   document.getElementById('rankRangeTag').textContent=`상위 1 ~ ${shown.length}위 (전체 ${filtered.length})`;
@@ -1507,12 +1562,12 @@ function renderMeta(){
           <span class="rank-name">${esc(p.name)}</span>
           ${p.types.map(t=>`<span class="type">${t}</span>`).join('')}
         </div>
-        <div class="rank-moves">${esc(p.fast)} · ${esc(p.charged.join(' / '))}</div>
+        <div class="rank-moves">${p.overall?`종합 #${p.overall} · `:''}${esc(p.fast)} · ${esc(p.charged.join(' / '))}</div>
       </div>
       <div class="score-pill ${p.rank<=3?'gold':''}">${p.score}</div>
-    </div>`).join('')+outOfRankRows(q,full))||'<div class="small">검색 결과가 없습니다.</div>';
-  if(!full.length)document.getElementById('rankRangeTag').textContent='결과 없음';
-  {const ml=document.getElementById('metaList');ml.innerHTML=estBlock()+(full.length?ml.innerHTML:'');}
+    </div>`).join('')+(RANK_ROLE==='all'?outOfRankRows(q,full):''))||'<div class="small">검색 결과가 없습니다.</div>';
+  if(!base.length)document.getElementById('rankRangeTag').textContent='결과 없음';
+  {const ml=document.getElementById('metaList');ml.innerHTML=(RANK_ROLE==='all'?estBlock():'')+(base.length?ml.innerHTML:(full.length?'<div class="small">이 역할로 분류된 포켓몬이 없어요.</div>':''));}
 
   const btnMore=document.getElementById('btnMoreRank');
   if(shown.length>=filtered.length){btnMore.classList.add('hidden')}
@@ -2084,6 +2139,7 @@ function deletePokemon(id){roster=roster.filter(x=>x.id!==id);localStorage.setIt
 function renderRoster(){
   document.getElementById('rosterCnt').textContent=roster.length;
   document.getElementById('rosterList').innerHTML=roster.map(p=>`
+    <div class="rost-item">
     <div class="rank-row" style="grid-template-columns:38px minmax(0,1fr) auto;cursor:default">
       ${spriteImg(p.name)}
       <div class="rank-info">
@@ -2093,8 +2149,56 @@ function renderRoster(){
         </div>
         <div class="rank-moves">${[p.cp?'CP '+p.cp:'',(p.iv&&p.iv.length)?'IV '+p.iv.join('/'):'',(p.fast||(p.charged&&p.charged.length))?esc(p.fast||'')+' / '+esc((p.charged||[]).join(', ')):''].filter(Boolean).join(' · ')||'스펙 미입력 (이름만 등록됨)'}</div>
       </div>
-      <button class="danger" style="padding:5px 8px;font-size:11px" onclick="deletePokemon('${p.id}')">삭제</button>
+      <div class="row" style="gap:4px;flex-wrap:nowrap">
+        <button class="danger" style="padding:5px 8px;font-size:11px" onclick="deletePokemon('${p.id}')">삭제</button>
+        <button class="secondary" style="padding:5px 8px;font-size:11px" onclick="toggleEdit('${p.id}')">수정</button>
+      </div>
+    </div>
+    <div class="rost-edit hidden" id="re-${p.id}">
+      <div class="g2">
+        <div class="field"><label>CP</label><input type="number" inputmode="numeric" min="10" data-f="cp" value="${p.cp||''}"></div>
+        <div class="field"><label>노말 기술</label><input data-f="fast" value="${esc(p.fast||'')}"></div>
+      </div>
+      <div class="g3">
+        <div class="field"><label>공격 IV</label><input type="number" inputmode="numeric" min="0" max="15" data-f="ia" value="${(p.iv&&p.iv.length)?p.iv[0]:''}"></div>
+        <div class="field"><label>방어 IV</label><input type="number" inputmode="numeric" min="0" max="15" data-f="id" value="${(p.iv&&p.iv.length)?p.iv[1]:''}"></div>
+        <div class="field"><label>HP IV</label><input type="number" inputmode="numeric" min="0" max="15" data-f="ih" value="${(p.iv&&p.iv.length)?p.iv[2]:''}"></div>
+      </div>
+      <div class="g2">
+        <div class="field"><label>차지 기술 1</label><input data-f="c1" value="${esc((p.charged||[])[0]||'')}"></div>
+        <div class="field"><label>차지 기술 2</label><input data-f="c2" value="${esc((p.charged||[])[1]||'')}"></div>
+      </div>
+      <div class="row" style="margin-top:4px">
+        <button type="button" style="flex:1" onclick="saveEdit('${p.id}')">저장</button>
+        <button type="button" class="secondary" style="flex:1" onclick="cancelEdit('${p.id}')">취소</button>
+      </div>
+    </div>
     </div>`).join('')||'<div class="small">아직 등록된 포켓몬이 없습니다. 위 입력창에서 이름만 넣고 저장해도 추천 스펙으로 등록됩니다.</div>';
+}
+function _editBox(id){return document.getElementById('re-'+id)}
+function toggleEdit(id){const b=_editBox(id);if(b)b.classList.toggle('hidden')}
+function cancelEdit(id){
+  const p=roster.find(x=>String(x.id)===String(id)),b=_editBox(id);if(!p||!b)return;
+  const set=(f,v)=>{b.querySelector(`[data-f="${f}"]`).value=v};
+  set('cp',p.cp||'');set('fast',p.fast||'');
+  set('ia',(p.iv&&p.iv.length)?p.iv[0]:'');set('id',(p.iv&&p.iv.length)?p.iv[1]:'');set('ih',(p.iv&&p.iv.length)?p.iv[2]:'');
+  set('c1',(p.charged||[])[0]||'');set('c2',(p.charged||[])[1]||'');
+  b.classList.add('hidden');
+}
+function saveEdit(id){
+  const p=roster.find(x=>String(x.id)===String(id)),b=_editBox(id);if(!p||!b)return;
+  const v=f=>b.querySelector(`[data-f="${f}"]`).value.trim();
+  const cpS=v('cp');
+  if(cpS!==''&&(!Number.isInteger(Number(cpS))||Number(cpS)<10)){toast('CP는 10 이상의 정수로 입력해 주세요');return}
+  const ivs=[v('ia'),v('id'),v('ih')],filled=ivs.filter(x=>x!=='').length;
+  if(filled&&filled<3){toast('개체값은 공격·방어·HP를 모두 입력하거나 모두 비워 주세요');return}
+  if(filled===3&&ivs.some(x=>!Number.isInteger(Number(x))||Number(x)<0||Number(x)>15)){toast('개체값은 0~15 사이 정수로 입력해 주세요');return}
+  p.cp=cpS===''?0:Number(cpS);
+  p.iv=filled===3?ivs.map(Number):[];
+  p.fast=v('fast');
+  p.charged=[v('c1'),v('c2')].filter(Boolean);
+  localStorage.setItem('gml_roster',JSON.stringify(roster));
+  renderRoster();toast(`${p.name} 수정 저장했어요`);
 }
 
 function switchBuilderMode(mode){
@@ -2243,6 +2347,63 @@ function koTask(text){
   // 규칙에 없으면 타입·포켓몬 이름만이라도 한글로
   return koSentence(s);
 }
+let SPECIAL=[],spLimit=8;
+function spRw(w){
+  if(!w)return null;
+  const tx=cleanTxt(typeof w==='string'?w:(w.text||w.name||''));if(!tx)return null;
+  const nm=tx.replace(/\s*(encounters?|Pok[eé]mon)\s*$/i,'').replace(/^\d+\s*x?\s+/i,'');
+  const k=koBoss(nm);
+  return{en:tx,ko:k.dex?k.ko:koSentence(tx),dex:k.dex,img:(w&&w.image)||'',shiny:!!(w&&w.canBeShiny)};
+}
+function buildSpecial(){
+  const map={},feed=Array.isArray(PV.ev)?PV.ev:[];
+  feed.forEach(e=>{
+    const x=e.extraData||{};
+    let arr=x.specialresearch||x.specialResearch;if(!arr)return;
+    if(!Array.isArray(arr))arr=[arr];
+    arr.forEach(r=>{
+      if(!r||typeof r!=='object')return;
+      const en=cleanTxt(r.name||e.name||''),key=normEn(en)||normEn(e.name);
+      const o=map[key]||(map[key]={en,ko:koEvent(en),steps:{},start:e.start||'',link:e.link||''});
+      const sn=parseInt((String(r.step||r.stepNumber||'').match(/\d+/)||[])[0]||'',10)||(Object.keys(o.steps).length+1);
+      if(e.start&&(!o.start||e.start<o.start))o.start=e.start;
+      if(o.steps[sn])return;
+      o.steps[sn]={n:sn,
+        tasks:(r.tasks||[]).map(tk2=>{const tx=typeof tk2==='string'?tk2:(tk2.text||tk2.name||'');return{en:cleanTxt(tx),ko:koTask(tx),rw:spRw(tk2&&tk2.reward)}}).filter(z=>z.en),
+        rewards:(r.rewards||[]).map(spRw).filter(Boolean)};
+    });
+  });
+  SPECIAL=Object.values(map).map(o=>{
+    const steps=Object.values(o.steps).sort((a,b)=>a.n-b.n);
+    const hay=[o.en,o.ko,...steps.flatMap(s=>[...s.tasks.flatMap(z=>[z.en,z.ko,z.rw&&z.rw.en,z.rw&&z.rw.ko]),...s.rewards.flatMap(w=>[w.en,w.ko])])].filter(Boolean).join(' ');
+    return{...o,steps,hay};
+  }).sort((a,b)=>String(b.start).localeCompare(String(a.start)));
+}
+function renderSpecial(){
+  const box=document.getElementById('spList');if(!box)return;
+  const q=document.getElementById('spSearch').value.trim(),ql=q.toLowerCase();
+  const hit=s=>!q||matchName(s,q)||s.toLowerCase().includes(ql);
+  const list=q?SPECIAL.filter(o=>hit(o.hay)):SPECIAL;
+  const shown=list.slice(0,spLimit);
+  box.innerHTML=shown.map(o=>{
+    const nums=o.steps.map(s=>s.n),mx=Math.max(0,...nums);
+    const miss=[];for(let i=1;i<=mx;i++)if(!nums.includes(i))miss.push(i);
+    const preview=[...new Map(o.steps.flatMap(s=>s.rewards).map(w=>[w.ko,w])).values()].slice(0,4);
+    return `<details class="sp-card" ${q?'open':''}>
+      <summary><div class="row between"><b>${esc(o.ko||o.en)}</b><span class="tag">${o.steps.length}단계</span></div>
+        <div class="small" style="margin-top:3px">${o.start?esc(String(o.start).slice(0,10))+' 공개 · ':''}탭하면 단계별 과제·보상이 펼쳐져요</div>
+        <div class="res-r" style="margin-top:5px">${preview.map(rwIcon).join('')}</div></summary>
+      ${o.steps.map(s=>{
+        const sh=q&&hit([...s.tasks.flatMap(z=>[z.en,z.ko,z.rw&&z.rw.en,z.rw&&z.rw.ko]),...s.rewards.flatMap(w=>[w.en,w.ko])].filter(Boolean).join(' '));
+        return `<div class="sp-step"><b>${s.n}단계</b>${sh?' <span class="sp-hit small">검색 일치</span>':''}
+          ${s.tasks.map(z=>`<div class="sp-task">· ${esc(z.ko)}${z.rw?` <span class="sp-rw">→ ${esc(z.rw.ko)}</span>`:''}</div>`).join('')}
+          ${s.rewards.length?`<div class="res-r" style="margin-top:5px">${s.rewards.map(rwIcon).join('')}</div>`:''}</div>`}).join('')}
+      ${miss.length?`<div class="sp-step small">※ ${miss.join('·')}단계는 피드에 없어요${o.link?` · <a href="${esc(o.link)}" target="_blank" rel="noopener" style="color:var(--cyan)">원문 ↗</a>`:''}</div>`:(o.link?`<div class="sp-step small"><a href="${esc(o.link)}" target="_blank" rel="noopener" style="color:var(--cyan)">원문 보기 (LeekDuck) ↗</a></div>`:'')}
+    </details>`}).join('')||`<div class="small">${SPECIAL.length?'검색 결과가 없습니다.':'피드에서 특별 리서치 정보를 찾지 못했어요. 연동진단 탭에서 전체 동기화를 눌러 주세요.'}</div>`;
+  const mb=document.getElementById('btnMoreSp');
+  if(list.length>spLimit){mb.classList.remove('hidden');mb.textContent=`더보기 (${shown.length}/${list.length})`}else mb.classList.add('hidden');
+  document.getElementById('spSrc').textContent=`출처: LeekDuck(ScrapedDuck) 이벤트 피드 · 피드에 올라온 특별 리서치 ${SPECIAL.length}개`;
+}
 function buildResearch(){
   const raw=Array.isArray(PV.research)?PV.research:[];
   RESEARCH=raw.map(r=>({
@@ -2366,7 +2527,7 @@ function renderCalendar(){
       weekDates.push({iso,day:cur.getDate(),inMonth:cur.getMonth()===m,dow:d});
     }
     const wStart=weekDates[0].iso,wEnd=weekDates[6].iso;
-    const weekEvs=events.filter(ev=>ev.start<=wEnd&&ev.end>=wStart).slice(0,3);
+    const weekEvs=events.filter(ev=>ev.start<=wEnd&&ev.end>=wStart).slice(0,4);
 
     html+=`<div class="cal-week">`;
     weekDates.forEach(c=>{
@@ -2608,7 +2769,7 @@ function buildFeeds(){
     if(ex.spotlight?.name)desc=`${koBoss(ex.spotlight.name).ko}${ex.spotlight.bonus?' · '+koBonus(ex.spotlight.bonus):''}`;
     const item={title,start:isoLocal(s),end:isoLocal(en),kind:meta.kind,color:meta.color,desc:desc||'세부 내용은 원문 링크를 확인하세요',link:e.link,_pr:meta.pr,_s:s,_e:en,bosses,_x:ex,_type:e.eventType,_en:e.name};
     events.push(item);
-    if(meta.raid)RAID_EVENTS.push(item);
+    if(meta.raid&&!/raid-hour/.test(e.eventType||''))RAID_EVENTS.push(item);
   });
   events.sort((a,b)=>a._pr-b._pr||a._s-b._s);
   RAID_EVENTS.sort((a,b)=>a._s-b._s);
@@ -2629,7 +2790,23 @@ function buildFeeds(){
   }).sort((a,b)=>a.order-b.order||a.ko.localeCompare(b.ko,'ko'));
   {const a=RAIDS.map(r=>({...r,src:'LeekDuck'})),b=PV.raidapi?raidsFromApi(PV.raidapi):[],c=raidsFromEvents().map(r=>({...r,src:'일정'}));
    RAID_SRC=[a.length?'LeekDuck 보스 목록':'',b.length?'pokemon-go-api':'',c.length?'진행 중 레이드 일정':''].filter(Boolean);
-   RAIDS=mergeRaids(a,b,c);}
+   RAIDS=mergeRaids(a,b,c);
+    /* 보스 목록 피드는 종료일이 없어 끝난 메가·그림자 등이 남을 수 있어요 → 일정 피드로 종료 여부 확인 */
+    const nowT=Date.now();STALE_RAIDS=[];
+    const hits=r=>RAID_EVENTS.filter(e=>e.bosses.some(b=>{
+      if(r.dex&&b.dex){if(r.dex!==b.dex)return false}else if(normEn(b.en)!==normEn(r.en))return false;
+      const tx=(b.en+' '+(e._en||'')).toLowerCase();
+      if(/메가/.test(r.label))return /mega/.test(tx);
+      if(/원시/.test(r.label))return /primal/.test(tx);
+      if(/그림자/.test(r.label))return /shadow/.test(tx);
+      return /elite/.test(tx);
+    }));
+    RAIDS=RAIDS.filter(r=>{
+      if(r.fromEvents||!/메가|원시|그림자|엘리트/.test(r.label||''))return true;
+      const h=hits(r);
+      if(!h.length||h.some(e=>e._s<=nowT&&nowT<e._e))return true;
+      STALE_RAIDS.push(r.ko);return false;
+    });}
   RAIDS.forEach((r,i)=>{r.idx=i});
 }
 
@@ -2683,7 +2860,7 @@ function renderRaids(){
   document.getElementById('btnLowRaid').textContent=showAllLowRaid?'접기':`자세히 보기 (${low.length}종)`;
   document.getElementById('lowRaidList').innerHTML=shown.map(raidRow).join('')||'<div class="small">표시할 3성 이하 레이드가 없습니다.</div>';
   const st=DIAG.raids?.st;
-  document.getElementById('raidSrcNote').textContent=`출처: ${RAID_SRC.join(' + ')||'연결 안 됨'} · 앱을 열 때마다 30분 간격으로 동기화 · CP는 100% 개체 기준`;
+  document.getElementById('raidSrcNote').textContent=`출처: ${RAID_SRC.join(' + ')||'연결 안 됨'} · 앱을 열 때마다 30분 간격으로 동기화 · CP는 100% 개체 기준${STALE_RAIDS.length?` · 종료된 ${STALE_RAIDS.length}종 숨김(${STALE_RAIDS.slice(0,3).join(', ')}${STALE_RAIDS.length>3?' 외':''})`:''}`;
 }
 function moreRaidEv(){raidEvLimit+=8;renderRaids()}
 function toggleLowRaid(){showAllLowRaid=!showAllLowRaid;renderRaids()}
@@ -2725,6 +2902,31 @@ function openRaidEvent(i){
 }
 
 /* ===== 배틀리그 일정 탭 ===== */
+let GBL_VIEW=[],_gblTok=0;
+async function gblRuleHtml(p){
+  if(p.k&&BASE_RULES[p.k])return esc(BASE_RULES[p.k]);
+  const f=findCupFormat(p.en||'');
+  const cap=f?f.cap:CUP_CAP(p.en||'');
+  const capTxt=cap>=10000?'CP 제한 없음':`CP ${cap} 이하`;
+  if(!f)return `${capTxt} · 세부 규칙은 공식 안내를 확인하세요`;
+  const rules=await loadCupRules(f.c);
+  if(!rules)return `${capTxt} · 세부 규칙을 불러오지 못했어요`;
+  const inc=(rules.include||[]).map(koFilter).filter(Boolean),exc=(rules.exclude||[]).map(koFilter).filter(Boolean);
+  return `${capTxt}${rules.levelCap?` · 최대 Lv ${rules.levelCap}`:''}<br>${inc.length?`허용: ${esc(inc.join(' / '))}`:'허용: 제한 없음'}${exc.length?`<br>제외: ${esc(exc.join(' / '))}`:''}`;
+}
+async function openGblPopup(i){
+  const s=GBL_VIEW[i];if(!s)return;
+  const tok=++_gblTok,box=document.getElementById('modalBody');
+  const link=s.link?`<div style="margin-top:8px"><a href="${esc(s.link)}" target="_blank" rel="noopener" style="color:var(--cyan)">일정·규칙 상세 (LeekDuck) ↗</a></div>`:'';
+  const draw=hs=>{box.innerHTML=`
+    <div class="row between"><span class="tag">배틀리그 참가 조건</span><button class="ghost" onclick="closeModal()">닫기</button></div>
+    <h2 style="margin:10px 0 2px">${fmtMD(s.start)} ~ ${fmtMD(s.end)}</h2>
+    <div class="small" style="margin-bottom:8px">${s.parts.length}개 리그 · 각 리그의 참가 조건이에요</div>
+    ${s.parts.map((p,j)=>`<div class="notice" style="margin-bottom:6px"><b>${esc(p.ko)}</b><div class="small" style="margin-top:3px">${hs[j]}</div></div>`).join('')}${link}`};
+  draw(s.parts.map(()=>'규칙 불러오는 중…'));showModal();
+  const hs=await Promise.all(s.parts.map(p=>gblRuleHtml(p).catch(()=>'규칙을 불러오지 못했어요')));
+  if(tok===_gblTok&&modalOpen())draw(hs);
+}
 function renderGbl(){
   const now=Date.now();
   const rows=GBL.filter(s=>s.end>now).slice(0,8);
@@ -2733,9 +2935,9 @@ function renderGbl(){
     <div class="card">
       <h2>GO 배틀리그 일정${season?` · ${esc(season)} 시즌`:''}</h2>
       <div class="small" style="margin-bottom:8px">진행 중인 리그는 배틀분석 탭 리그 선택 목록 최상단에 자동 배치됩니다. ${GBL[0]?.fallback?'(피드 연결 전이라 저장된 공식 발표 일정을 표시 중)':'(LeekDuck 실시간 피드)'}</div>
-      ${rows.map(s=>{
+      ${(GBL_VIEW=rows).map((s,i)=>{
         const live=s.start<=now;
-        return `<div class="rank-row" style="grid-template-columns:1fr auto;margin-top:6px;cursor:default;${live?'border-color:var(--cyan)':''}">
+        return `<div class="rank-row" style="grid-template-columns:1fr auto;margin-top:6px;cursor:pointer;${live?'border-color:var(--cyan)':''}" onclick="openGblPopup(${i})">
           <div><b>${fmtMD(s.start)} ~ ${fmtMD(s.end)}</b><div class="rank-moves">${s.parts.map(p=>esc(p.ko)).join(' · ')}</div></div>
           <span class="tag" style="${live?'color:var(--cyan)':''}">${live?'● 진행 중':'예정'}</span>
         </div>`;
@@ -3160,14 +3362,17 @@ function statArrs(){
 const pctOf=(arr,x)=>arr.filter(v=>v<=x).length/Math.max(1,arr.length)*100;
 function roleOf(sp,g,k){
   const S=statArrs();
-  const aP=pctOf(S.a,sp.a),dP=pctOf(S.d,sp.df),hP=pctOf(S.h,sp.h),bP=(dP+hP)/2;
-  let dealer=aP>=bP,basis=`공격 상위 ${Math.max(1,Math.round(100-aP))}% · 방어 상위 ${Math.max(1,Math.round(100-dP))}% · HP 상위 ${Math.max(1,Math.round(100-hP))}%`;
+  const aP=pctOf(S.a,sp.a),dP=pctOf(S.d,sp.df),hP=pctOf(S.h,sp.h);
+  const bulkP=(dP*2+hP)/3; /* 방어에 가중: 방어가 높으면 탱커 쪽으로 */
+  const tankGuard=dP>=75&&dP>=aP; /* 방어 상위 25% 이내이고 공격보다 높으면 탱커 */
+  let dealer=aP>bulkP&&!tankGuard;
+  let basis=`공격 상위 ${Math.max(1,Math.round(100-aP))}% · 방어 상위 ${Math.max(1,Math.round(100-dP))}% · HP 상위 ${Math.max(1,Math.round(100-hP))}%`;
   const cc=g&&g.c?g.c.length:0;
   let main=cc>=4,basis2=`차지 기술 ${cc}개`;
   const R=ROLE[String(k)];
   if(R&&R.attacker&&sp.id in R.attacker.r){
-    const n=Object.keys(R.attacker.r).length,r=R.attacker.r[sp.id];
-    if(r/n<=0.4)dealer=true;else if(r/n>0.7)dealer=false;
+    const n=Object.keys(R.attacker.r).length,r=R.attacker.r[sp.id],q=r/n;
+    if(q<=0.1)dealer=true;else if(q<=0.25&&!tankGuard)dealer=true;else if(q>0.6)dealer=false;
     basis=`PvPoke 공격수 순위 #${r}/${n} · ${basis}`;
   }
   if(R&&R.charger&&sp.id in R.charger.r){
@@ -3214,7 +3419,7 @@ function raidTierFromEvent(name,kind){
   return{label:'레이드',major:true,order:7};
 }
 /* ===== 현재 레이드: 여러 출처를 합쳐 실시간으로 ===== */
-let RAID_SRC=[];
+let RAID_SRC=[],STALE_RAIDS=[];
 function raidsFromApi(data){
   let list=[];
   if(Array.isArray(data))list=data;
@@ -3223,6 +3428,7 @@ function raidsFromApi(data){
   list.forEach(o=>{
     if(!o||typeof o!=='object')return;
     const names=o.names||{};
+    {const et=o.endTime||o.end||o.endDate||o.raidEnd||o.end_time;if(et){const tt=new Date(typeof et==='number'&&et<1e12?et*1000:et);if(!isNaN(tt)&&tt.getTime()<Date.now())return}}
     const en=String(names.English||names.en||o.name||o.pokemonName||o.id||'').replace(/_/g,' ').trim();
     if(!en||/^(undefined|null)$/i.test(en))return;
     const tierStr=String(o.tier||o.raidLevel||o.raid_level||o.level||'');
@@ -3276,9 +3482,15 @@ function calcMyIV(){
   if(!r){out.textContent='계산할 수 없습니다.';return}
   if(r.over){out.innerHTML='<span class="bad">이 리그 CP 상한 안에 들어올 수 없는 개체입니다.</span>';return}
   const g=r.pct>=98?'최상급 (바로 쓰세요)':r.pct>=95?'우수':r.pct>=90?'쓸 만함':r.pct>=85?'보통':'아쉬움';
+  const top=r.rank/r.total*100;
   out.innerHTML=`<div class="eval-card">
-    <div class="row between"><b>${ia} / ${id} / ${ih}</b><span class="eval-grade ${r.pct>=95?'gS':r.pct>=90?'gB':'gD'}">${g}</span></div>
-    <div style="margin-top:6px">${IV_CAPS.find(x=>x[0]===DETAIL_CAP)[1]} 기준 <b>${r.rank}위 / ${r.total}</b> · 1위 대비 <b>${r.pct.toFixed(1)}%</b></div>
+    <div class="row between"><b style="font-size:15px">${ia} / ${id} / ${ih}</b><span class="eval-grade ${r.pct>=95?'gS':r.pct>=90?'gB':'gD'}" style="font-size:14px;padding:4px 11px">${g}</span></div>
+    <div class="ivres">
+      <span class="ivbig">상위 ${r.rank.toLocaleString()}위</span>
+      <span class="ivbig gold">1위 대비 ${r.pct.toFixed(1)}%</span>
+    </div>
+    <div class="ivbar"><i style="width:${Math.min(100,r.pct).toFixed(1)}%"></i></div>
+    <div class="small" style="margin-top:6px">${IV_CAPS.find(x=>x[0]===DETAIL_CAP)[1]} · 전체 ${r.total.toLocaleString()}개 중 ${r.rank.toLocaleString()}위 (상위 ${top<1?top.toFixed(2):top.toFixed(1)}%)</div>
     <div class="small" style="margin-top:3px">이 개체는 Lv ${r.me.level}까지 올리면 CP ${r.me.cp}입니다. 1위 개체는 ${r.best.iv.join('/')} (Lv ${r.best.level}, CP ${r.best.cp}).</div>
   </div>`;
 }

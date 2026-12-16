@@ -445,6 +445,10 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 .rdchip{font-size:11px;padding:3px 7px;border-radius:999px;background:#2e1b47;border:1px solid #553678;color:#eadfff;cursor:pointer}
 .rdchip i{font-style:normal;color:var(--gold);font-size:9.5px;margin-left:2px}
 .rdh{margin:12px 0 4px;font-size:13px;font-weight:900;color:var(--gold)}
+.mvfx{margin-top:4px;font-size:10.5px;line-height:1.4;color:#fde68a;background:#3b2a12;border:1px solid #6b4f1d;border-radius:6px;padding:3px 5px}
+.pbsrc{font-size:10.5px;color:#cbb6ea;margin-top:8px}
+.pbsrc a{color:var(--cyan)}
+#secTier{scroll-margin-top:110px}
 </style>
 </head>
 <body>
@@ -478,8 +482,9 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
       <button id="mtBattle" onclick="metaTab('battle')">⚔ 배틀</button>
       <button id="mtRaid" class="secondary" onclick="metaTab('raid')">🐉 레이드</button>
     </div>
-    <div class="jump-tabs" id="mtJump">
+    <div class="jump-tabs" id="mtJump" style="grid-template-columns:repeat(4,1fr)">
       <button class="active" onclick="jumpSec('secRank',this)">개체 순위</button>
+      <button onclick="jumpSec('secTier',this)">티어</button>
       <button onclick="jumpSec('secPartyRank',this)">파티 순위</button>
       <button onclick="jumpSec('secPartyRec',this)">파티 추천</button>
     </div>
@@ -508,6 +513,12 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
     <div class="rtabs"><button id="rrAll" onclick="rankRoleTab('all')">종합</button><button id="rrD" class="secondary" onclick="rankRoleTab('d')">딜러</button><button id="rrT" class="secondary" onclick="rankRoleTab('t')">탱커</button></div>
     <div id="metaList" class="rank-list"></div>
     <button id="btnMoreRank" class="secondary full" style="margin-top:9px" onclick="moreRank()">+30위 더보기</button>
+  </div>
+
+  <div id="secTier" class="card">
+    <h2>AI 티어리스트</h2>
+    <div class="small" style="margin-bottom:6px">선택 리그 상위 80마리를 <b>PvPoke 종합 점수 70% + 가장 높은 포지션(선봉·교체·마무리) 점수 30%</b>로 다시 매긴 AI 기준이에요. 공식 티어가 아니에요.</div>
+    <div id="tierBody"></div>
   </div>
 
   <div id="secPartyRank" class="card">
@@ -548,7 +559,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
   </div>
 
   <div id="metaRaid" class="hidden">
-    <div class="notice">속성별 <b>레이드 공격수 랭킹</b>이에요. 해당 속성 차지기술을 가진 포켓몬을 <b>공격력 × 기술 효율(노말+차지 사이클) × 내구도 보정</b>으로 점수화한 <b>AI 추정</b>이고, PvPoke 기술 수치를 바탕으로 해서 실제 레이드 수치와 다를 수 있어요. 점수는 1위를 100으로 환산해요.</div>
+    <div class="notice">레이드 순위는 <b>Pokebattler</b>(레이드 시뮬레이션 사이트)의 공격수 순위를 <b>그대로</b> 가져와요. 순서는 Pokebattler 기준이고, 차지기술 속성별로 나눠 보여 줘요. <b>예상 인원</b>은 레이드를 깨는 데 필요한 평균 트레이너 수예요 (낮을수록 강해요).</div>
     <div class="card">
       <h2>속성별 레이드 랭킹</h2>
       <div class="small">보스가 약한 속성을 고르세요 (공격 속성 기준)</div>
@@ -969,7 +980,7 @@ const tk=t=>KOTYPE[t]||null;
 const RB='https://raw.githubusercontent.com/';
 const PVR=RB+'pvpoke/pvpoke/master/src/data/';
 const SPR=RB+'PokeAPI/sprites/master/sprites/pokemon/';
-const CACHE_V='v17';
+const CACHE_V='v18';
 const JSD='https://cdn.jsdelivr.net/gh/';
 const pv=p=>[PVR+p,JSD+'pvpoke/pvpoke@master/src/data/'+p];
 const SD=f=>[RB+'bigfoott/ScrapedDuck/data/'+f,JSD+'bigfoott/ScrapedDuck@data/'+f];
@@ -1021,7 +1032,7 @@ async function clearCache(){const db=await idb;if(db)await new Promise(r=>{const
 
 function buildGM(j){
   const g={},m={};
-  (j.moves||[]).forEach(x=>m[x.moveId]={n:x.name,t:x.type,p:x.power||0,e:x.energy||0,eg:x.energyGain||0,cd:x.cooldown||0});
+  (j.moves||[]).forEach(x=>m[x.moveId]={n:x.name,t:x.type,p:x.power||0,e:x.energy||0,eg:x.energyGain||0,cd:x.cooldown||0,bf:x.buffs||null,bt:x.buffTarget||'',bc:x.buffApplyChance||'',bs:x.buffsSelf||null,bo:x.buffsOpponent||null});
   (j.pokemon||[]).forEach(p=>g[p.speciesId]={id:p.speciesId,n:p.speciesName,d:p.dex,t:(p.types||[]).filter(t=>t&&t!=='none'),a:p.baseStats?.atk||0,df:p.baseStats?.def||0,h:p.baseStats?.hp||0,f:p.fastMoves||[],c:p.chargedMoves||[],r:p.released!==false,fm:p.family?.id||'',pr:p.family?.parent||'',ev:p.family?.evolutions||[],lg:[...(p.legacyMoves||[]),...(p.eliteMoves||[])],tg:p.tags||[]});
   return{g,m,f:(j.formats||[]).map(x=>({t:x.title,c:x.cup,cap:x.cap}))};
 }
@@ -1083,7 +1094,7 @@ async function runSync(force){
 }
 
 function applyData(){
-  _clc={};resetRaidIdx();
+  _clc={};_pbType=null;
   if(PV.gm3){GM=PV.gm3.g;MV=PV.gm3.m;GMF=PV.gm3.f||[]}
   if(Array.isArray(PV.formats))GMF=PV.formats.map(x=>({t:x.title,c:x.cup,cap:x.cap}));
   KO=PV.names?.ko||{};EN2DEX=PV.names?.en||{};MVID=PV.mvid||{};MVKO=PV.mvko||{};
@@ -1617,6 +1628,7 @@ function renderMeta(){
   else{btnMore.classList.remove('hidden');btnMore.textContent=`+30위 더보기 (현재 ${shown.length}/${filtered.length}위)`}
 
   renderPartyRanks(full);
+  renderBattleTier(full);
   initPartyRecommender(full);
 }
 function moreRank(){rankLimit+=30;renderMeta()}
@@ -3550,6 +3562,18 @@ function ivLine(name,k){
 let DETAIL_TAB='battle',DETAIL_FAST='',DETAIL_GE=null;
 const mvEPT=M=>{const tn=(M.cd||0)/500;return tn>0?(M.eg||0)/tn:0};
 const mvDPE=M=>M.e>0?(M.p||0)/M.e:0;
+/* 배틀(PvP) 기술 부가효과: 능력 단계 변화 */
+function mvEffect(M){
+  if(!M)return '';
+  const ST=['공격력','방어력'];
+  const fx=(arr,who)=>(Array.isArray(arr)?arr:[]).map((v,i)=>v?`${who} ${ST[i]} ${v>0?'+'+v+' 상승':v+' 감소'}`:'').filter(Boolean);
+  let L=[];
+  if(M.bt==='both')L=[...fx(M.bs,'자신'),...fx(M.bo,'상대')];
+  else if(M.bf)L=fx(M.bf,M.bt==='opponent'?'상대':'자신');
+  if(!L.length)return '';
+  const c=parseFloat(M.bc);
+  return `${L.join(' · ')} (${!c||c>=1?'100%':Math.round(c*1000)/10+'% 확률'})`;
+}
 function detailMoves(gEntry,sp){
   const rec=new Set(),order=[leagueKeyNow(),'m1500','1500','2500','10000','m2500','m10000'];
   for(const k of order){const e=leagueRows(k).find(x=>x.i===sp.id);if(e){e.m.forEach(m=>rec.add(m));break}}
@@ -3567,6 +3591,7 @@ function detailMoves(gEntry,sp){
       <div class="mvname">${typeIcon(tk(M.t),20)}<b>${esc(mvName(m))}</b></div>
       <div class="small">위력 ${M.p} · 에너지 +${M.eg} · ${M.cd/500}턴</div>
       <div class="mvstat"><b>EPT</b> ${mvEPT(M).toFixed(2)}</div>
+      ${mvEffect(M)?`<div class="mvfx">✨ ${mvEffect(M)}</div>`:''}
     </div>`;
     }
     const dpe=mvDPE(M);
@@ -3575,10 +3600,11 @@ function detailMoves(gEntry,sp){
       <div class="mvname">${typeIcon(tk(M.t),20)}<b>${esc(mvName(m))}</b></div>
       <div class="small">위력 ${M.p} · 필요 에너지 ${M.e}</div>
       <div class="mvstat"><b>DPE</b> ${dpe.toFixed(2)}<br><b>DPT</b> ${SF?(ept*dpe).toFixed(2):'-'}</div>
+      ${mvEffect(M)?`<div class="mvfx">✨ ${mvEffect(M)}</div>`:''}
     </div>`;
   };
   const sortRec=arr=>[...arr].sort((a,b)=>(rec.has(b)?1:0)-(rec.has(a)?1:0));
-  return `<div class="mvlegend"><b>EPT</b> 턴당 에너지 = 획득 에너지 ÷ 소모 턴 · <b>DPE</b> 에너지당 데미지 = 위력 ÷ 소모 에너지 · <b>DPT</b> 턴당 데미지 = 선택한 노말기술의 EPT × DPE<br>👆 왼쪽 <b>노말 기술을 눌러</b> 선택하면 차지 기술의 DPT가 바뀌어요${SF?` (지금: <b>${esc(mvName(DETAIL_FAST))}</b>)`:''}. 위력만 비교한 값이라 타입 일치·상성은 반영하지 않아요.</div>
+  return `<div class="mvlegend"><b>EPT</b> 턴당 에너지 = 획득 에너지 ÷ 소모 턴 · <b>DPE</b> 에너지당 데미지 = 위력 ÷ 소모 에너지 · <b>DPT</b> 턴당 데미지 = 선택한 노말기술의 EPT × DPE<br>👆 왼쪽 <b>노말 기술을 눌러</b> 선택하면 차지 기술의 DPT가 바뀌어요${SF?` (지금: <b>${esc(mvName(DETAIL_FAST))}</b>)`:''}. 위력만 비교한 값이라 타입 일치·상성은 반영하지 않아요. ✨는 배틀(PvP) 기준 부가효과예요.</div>
   <div class="mvcols">
     <div><div class="mvh">노말 기술</div>${sortRec(gEntry.f).map(m=>card(m,true)).join('')||'<div class="small">없음</div>'}</div>
     <div><div class="mvh">차지 기술</div>${sortRec(gEntry.c).map(m=>card(m,false)).join('')||'<div class="small">없음</div>'}</div>
@@ -3685,7 +3711,7 @@ function renderDiag(){
       <div><b>${s.label}</b><div class="rank-moves">${d?.err||'정상'}</div></div>
       <span class="tag">${badge}</span>
     </div>`;
-  }).join('');
+  }).join('')+`<div class="rank-row" style="grid-template-columns:1fr auto;cursor:default"><div><b>레이드 순위 (Pokebattler)</b><div class="rank-moves">${typeof PB_DIAG!=='undefined'&&PB_DIAG.err?esc(PB_DIAG.err):'메타분석 → 레이드 탭을 열면 불러와요'}</div></div><span class="tag">${typeof PB_DIAG!=='undefined'?esc(PB_DIAG.st):'대기'}</span></div>`;
   document.getElementById('selfCheck').innerHTML=`
     <div class="rank-row" style="grid-template-columns:1fr auto;cursor:default"><span>진성몬 홈화면 아이콘 매니페스트</span><b class="good">PASS</b></div>
     <div class="rank-row" style="grid-template-columns:1fr auto;cursor:default"><span>9:16 모바일 세로 레이아웃 & 스크롤 흐름</span><b class="good">PASS</b></div>
@@ -3875,109 +3901,141 @@ function saveBulk(){
 }
 
 
-/* ===================== v1.9 레이드 분석 (AI 추정) ===================== */
-const RAID_CPM=0.7903; /* Lv40 */
-let _raidIdx=null,_rvCache={};
-function resetRaidIdx(){_raidIdx=null;_rvCache={}}
+/* ===================== v1.9 배틀 AI 티어리스트 ===================== */
+const BT_CUT=[['S',8],['A',25],['B',50],['C',80]];
+function renderBattleTier(full){
+  const box=document.getElementById('tierBody');if(!box)return;
+  if(!full||!full.length){box.innerHTML='<div class="small">이 리그는 순위 데이터가 없어 티어를 만들 수 없어요.</div>';return}
+  const k=leagueKeyNow();
+  const pool=full.slice(0,80).map(p=>{
+    const pos=Math.max(...['lead','switch','closer'].map(s=>slotScoreById(p.id,p.score,s,k)));
+    return{...p,ai:Number(p.score)*0.7+pos*0.3};
+  }).sort((a,b)=>b.ai-a.ai);
+  const tierOf={};let from=0;
+  const rows=BT_CUT.map(([lab,to])=>{const arr=pool.slice(from,to);from=to;arr.forEach(p=>tierOf[p.name]=lab);return[lab,arr]}).filter(([,a])=>a.length);
+  const chip=p=>`<span class="rdchip" data-n="${esc(p.name)}" onclick="openDetail(this.dataset.n)">${esc(p.name)}<i>#${p.rank}</i></span>`;
+  const uniq=arr=>{const s=new Set();return arr.filter(pt=>{const k=[pt.lead,pt.sw,pt.cl].sort().join('|');if(s.has(k))return false;s.add(k);return true})};
+  const parties=uniq((PARTY_POOL||[]).filter(pt=>[pt.lead,pt.sw,pt.cl].every(n=>tierOf[n]&&tierOf[n]!=='C'))).slice(0,3);
+  const usePt=parties.length?parties:uniq(PARTY_POOL||[]).slice(0,3);
+  box.innerHTML=rows.map(([lab,arr])=>`<div class="tierrow"><span class="tierlab t${lab}">${lab}</span><div class="tierchips">${arr.map(chip).join('')}</div></div>`).join('')
+    +`<div class="small" style="margin-top:4px">#숫자는 PvPoke 종합 순위예요.</div>
+    <div class="rdh">🧩 AI 추천 파티</div>
+    <div class="small" style="margin-bottom:6px">${parties.length?'S~B 티어로만 짠 조합 중 팀 점수가 높은 순이에요.':'S~B 티어만으로 만든 조합이 없어 전체 조합 상위를 보여 줘요.'}</div>
+    ${usePt.map((pt,i)=>`<div class="party-card">
+      <div class="row between"><b>AI 추천 #${i+1}</b><span class="tag">팀 ${pt.ev.grade}등급 ${pt.ev.total}점</span></div>
+      <div class="party-trio">${[['선봉','lead',pt.lead],['교체','sw',pt.sw],['마무리','cl',pt.cl]].map(([role,cls,nm])=>`
+        <div class="slot-box" data-n="${esc(nm)}" onclick="openDetail(this.dataset.n)" style="cursor:pointer">
+          <span class="slot-role ${cls}">${role}</span>
+          <div style="display:flex;justify-content:center">${spriteImg(nm)}</div>
+          <div class="slot-name">${esc(nm)} <b style="color:var(--gold)">${tierOf[nm]||''}</b></div>
+        </div>`).join('')}</div></div>`).join('')||'<div class="small">파티를 만들 데이터가 부족해요.</div>'}`;
+}
+
+/* ===================== v1.9 레이드: Pokebattler 순위 그대로 ===================== */
+const PB='https://fight.pokebattler.com',PB_WEB='https://www.pokebattler.com';
+const PB_STRAT='strategies/CINEMATIC_ATTACK_WHEN_POSSIBLE/DEFENSE_RANDOM_MC';
+const PB_Q='sort=ESTIMATOR&weatherCondition=NO_WEATHER&dodgeStrategy=DODGE_REACTION_TIME&aggregation=AVERAGE&includeLegendary=true&includeShadow=true&includeMegas=true';
+const PB_TTL=12*3600e3;
+let PBR=null,PBR_LOAD=null,PB_DIAG={st:'대기',err:''},_pbType=null;
+const PBC={},PBC_LOAD={};
 function raidFlags(id,g){
-  const tg=(g&&g.tg)||[];
-  return{mega:/_mega(_[xy])?(_shadow)?$/.test(id)||tg.includes('mega'),primal:/_primal/.test(id),leg:tg.includes('legendary'),myth:tg.includes('mythical')};
-}
-function raidPre(sp,g){
-  const sh=sp.shadow;
-  return{atk:(g.a+15)*RAID_CPM*(sh?1.2:1),bulk:Math.pow((g.df+15)/(sh?1.2:1)*(g.h+15),0.3)};
-}
-function raidCalc(sp,pre,F,C,eff){
-  const ft=tk(F.t),ct=tk(C.t);
-  const fd=F.p*(sp.types.includes(ft)?1.2:1)*eff(ft);
-  const cd=C.p*(sp.types.includes(ct)?1.2:1)*eff(ct);
-  const n=C.e/F.eg,tf=F.cd/500;
-  return (n*fd+cd)/(n*tf+1)*pre.atk*pre.bulk;
-}
-const okF=F=>F&&F.p>0&&F.eg>0&&F.cd>0, okC=C=>C&&C.p>0&&C.e>0;
-/* 속성별 인덱스: 해당 속성 차지기술을 가진 포켓몬 (노말기술이 같은 속성이면 약점 추가 적용) */
-function raidIndex(){
-  if(_raidIdx)return _raidIdx;
-  const by={};TYPES.forEach(T=>by[T]=[]);
-  SPLIST.forEach(sp=>{
-    const g=GM[sp.id];if(!g||!g.a)return;
-    const fl=raidFlags(sp.id,g),pre=raidPre(sp,g),best={};
-    (g.c||[]).forEach(cid=>{
-      const C=MV[cid];if(!okC(C))return;const T=tk(C.t);if(!T)return;
-      (g.f||[]).forEach(fid=>{
-        const F=MV[fid];if(!okF(F))return;
-        const s=raidCalc(sp,pre,F,C,x=>x===T?1.6:1);
-        if(!best[T]||s>best[T].score)best[T]={id:sp.id,name:sp.name,score:s,f:fid,c:cid,shadow:sp.shadow,fm:g.fm,...fl};
-      });
-    });
-    for(const T in best)by[T].push(best[T]);
-  });
-  TYPES.forEach(T=>by[T].sort((a,b)=>b.score-a.score));
-  return _raidIdx={by};
-}
-/* 특정 보스(타입 목록) 상대: 모든 기술 조합 중 가장 강한 구성 */
-function raidVs(bossTypes){
-  const key=bossTypes.join('|');
-  if(_rvCache[key])return _rvCache[key];
-  const eff=x=>effectiveness(x,bossTypes),out=[];
-  SPLIST.forEach(sp=>{
-    const g=GM[sp.id];if(!g||!g.a)return;
-    const pre=raidPre(sp,g);let best=null;
-    (g.c||[]).forEach(cid=>{const C=MV[cid];if(!okC(C))return;
-      (g.f||[]).forEach(fid=>{const F=MV[fid];if(!okF(F))return;
-        const s=raidCalc(sp,pre,F,C,eff);
-        if(!best||s>best.score)best={f:fid,c:cid,score:s};
-      });});
-    if(best)out.push({id:sp.id,name:sp.name,shadow:sp.shadow,fm:g.fm,...raidFlags(sp.id,g),...best});
-  });
-  out.sort((a,b)=>b.score-a.score);
-  return _rvCache[key]=out;
+  const tg=(g&&g.tg)||[],s=String(id||'');
+  return{mega:/_mega(_[xy])?(_shadow)?$/.test(s)||tg.includes('mega'),primal:/_primal/.test(s),leg:tg.includes('legendary'),myth:tg.includes('mythical')};
 }
 const raidFilter=(list,o)=>list.filter(e=>(o.shadow||!e.shadow)&&(o.mega||!(e.mega||e.primal))&&(o.legend||!(e.leg||e.myth)));
-const raidTierOf=r=>r>=90?'S':r>=80?'A':r>=70?'B':r>=60?'C':'D';
-function raidParty(list){
-  const seen=new Set(),out=[];let mega=0;
-  for(const e of list){
-    const k=e.fm||e.id;if(seen.has(k))continue;
-    const m=e.mega||e.primal;if(m&&mega>=1)continue;
-    seen.add(k);if(m)mega++;out.push(e);if(out.length>=6)break;
-  }
-  return out;
-}
 function rdTags(e){
   const L=[[e.shadow,'그림자'],[e.mega,'메가'],[e.primal,'원시'],[e.leg,'전설'],[e.myth,'환상']];
   return L.filter(([on,l])=>on&&!String(e.name).startsWith(l)).map(([,l])=>`<span class="tag" style="padding:1px 5px;font-size:9.5px">${l}</span>`).join('');
 }
+/* Pokebattler 응답에서 {pokemonId, byMove[]} 목록을 찾아요 (응답 형식이 바뀌어도 최대한 읽도록) */
+function pbFind(o){
+  let best=[];
+  const walk=(x,d)=>{
+    if(d>9||!x||typeof x!=='object')return;
+    if(Array.isArray(x)){
+      if(x.length&&x[0]&&typeof x[0]==='object'&&'pokemonId' in x[0]&&Array.isArray(x[0].byMove)&&x.length>best.length)best=x;
+      x.forEach(y=>walk(y,d+1));
+    }else Object.values(x).forEach(y=>walk(y,d+1));
+  };
+  walk(o,0);return best;
+}
+const pbEst=bm=>{const v=Number(bm?.result?.estimator??bm?.total?.estimator);return isFinite(v)&&v>0?v:NaN};
+const pbMv=m=>String(m||'').replace(/_FAST$/,'');
+function pbCompact(json){
+  const arr=pbFind(json),out=[];
+  arr.forEach((e,i)=>(e.byMove||[]).forEach((bm,j)=>{if(bm&&bm.move1&&bm.move2)out.push({p:e.pokemonId,f:pbMv(bm.move1),c:pbMv(bm.move2),est:pbEst(bm),o:i*1000+j})}));
+  const allEst=out.length&&out.every(x=>isFinite(x.est));
+  out.sort((a,b)=>allEst?a.est-b.est||a.o-b.o:a.o-b.o);
+  return out;
+}
+function pbToPv(pid){
+  let s=String(pid||'').toLowerCase();
+  const sh=/_shadow(_form)?$/.test(s);
+  s=s.replace(/_shadow(_form)?$/,'').replace(/_purified(_form)?$/,'');
+  const c=[];
+  const a=s.replace(/_alola(_form)?$/,'_alolan').replace(/_(galarian|hisuian|paldean)_form$/,'_$1').replace(/_form$/,'');
+  c.push(a,a.replace(/_normal$/,''),s);
+  for(const x of c){const id=x+(sh?'_shadow':'');if(GM[id])return id}
+  return null;
+}
+function pbEntry(x){
+  const id=pbToPv(x.p),g=id&&GM[id];
+  let name=id?koName(id):'';
+  if(!name){const t=String(x.p).split('_');const d=EN2DEX[normEn(t[0])];name=(d&&KO[d]?KO[d]:t[0])+(t.length>1?' ('+t.slice(1).join(' ').toLowerCase()+')':'')}
+  return{...x,id,name,shadow:/_shadow$/.test(id||'')||/SHADOW/.test(x.p),...raidFlags(id||x.p.toLowerCase(),g),fm:g?.fm||x.p};
+}
+async function pbFetchJson(url){
+  const r=await fetch(url,{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return JSON.parse(await r.text());
+}
+/* 전체 공격수 순위 (모든 보스 상대 평균) */
+function pbLoadRankings(force){
+  if(PBR&&!force)return Promise.resolve(PBR);
+  if(PBR_LOAD)return PBR_LOAD;
+  PBR_LOAD=(async()=>{
+    const key='pb:rank:v1',meta=await kvGet('meta:'+key),cached=await kvGet('data:'+key);
+    if(!force&&cached&&meta&&Date.now()-meta.at<PB_TTL){PBR=cached;_pbType=null;PB_DIAG={st:'캐시 사용',err:''};return PBR}
+    let err='';
+    for(const lv of ['levels/40/defenders/levels/RAID_LEVEL_5','levels/40/defenders/levels/40']){
+      try{
+        const c=pbCompact(await pbFetchJson(`${PB}/rankings/attackers/${lv}/${PB_STRAT}?${PB_Q}`));
+        if(c.length){PBR=c;_pbType=null;PB_DIAG={st:'연결됨 ✓',err:''};await kvSet('data:'+key,c);await kvSet('meta:'+key,{at:Date.now()});return PBR}
+        err='응답에 순위 목록이 없어요';
+      }catch(e){err=e.message==='Failed to fetch'||e instanceof TypeError?'접속 차단 (브라우저 보안 정책 또는 네트워크)':e.message;if(e instanceof TypeError)break}
+    }
+    if(cached){PBR=cached;_pbType=null;PB_DIAG={st:'캐시 사용',err};return PBR}
+    PB_DIAG={st:'실패',err};return null;
+  })().finally(()=>{PBR_LOAD=null});
+  return PBR_LOAD;
+}
+/* 차지기술 속성별로 나누기 (같은 포켓몬은 가장 높은 기술 조합 하나만) */
+function pbByType(){
+  if(_pbType)return _pbType;
+  const by={};TYPES.forEach(T=>by[T]=[]);
+  const seen={};
+  (PBR||[]).forEach(x=>{
+    const T=tk(MV[x.c]?.t);if(!T)return;
+    const k=T+'|'+x.p;if(seen[k])return;seen[k]=1;
+    by[T].push(pbEntry(x));
+  });
+  return _pbType=by;
+}
 const rdMoves=e=>`노말 ${esc(mvName(e.f))} · 차지 ${esc(mvName(e.c))}`;
-/* 티어리스트 + 추천 파티 + 순위 목록 */
-function raidBlockHtml(list,o){
-  if(!list.length)return '<div class="small">표시할 포켓몬이 없어요. 필터를 바꿔 보세요.</div>';
-  const top=list[0].score,rel=e=>e.score/top*100;
-  const tiers={S:[],A:[],B:[],C:[]};
-  list.forEach(e=>{const tr=raidTierOf(rel(e));if(tiers[tr])tiers[tr].push(e)});
-  const chip=e=>`<span class="rdchip" data-n="${esc(e.name)}" onclick="openDetail(this.dataset.n,'raid')">${esc(e.name)}</span>`;
-  const tierHtml=['S','A','B','C'].filter(k=>tiers[k].length).map(k=>`<div class="tierrow"><span class="tierlab t${k}">${k}</span><div class="tierchips">${tiers[k].slice(0,12).map(chip).join('')}${tiers[k].length>12?`<span class="small">외 ${tiers[k].length-12}마리</span>`:''}</div></div>`).join('');
-  const party=raidParty(list);
-  const partyHtml=party.map((e,i)=>`<div class="rank-row" data-n="${esc(e.name)}" onclick="openDetail(this.dataset.n,'raid')">
-      <div class="rank-num">${i+1}</div>${spriteImg(e.name)}
-      <div class="rank-info"><div class="rank-name-line"><span class="rank-name">${esc(e.name)}</span>${rdTags(e)}</div><div class="rank-moves">${rdMoves(e)}</div></div>
-      <div class="score-pill ${raidTierOf(rel(e))==='S'?'gold':''}">${raidTierOf(rel(e))}</div></div>`).join('');
-  const shown=list.slice(0,o.limit);
-  const rows=shown.map((e,i)=>`<div class="rank-row" data-n="${esc(e.name)}" onclick="openDetail(this.dataset.n,'raid')">
+function pbRows(list,limit,more){
+  const shown=list.slice(0,limit);
+  return `<div class="rank-list">${shown.map((e,i)=>`<div class="rank-row" data-n="${esc(e.name)}" onclick="openDetail(this.dataset.n,'raid')">
       <div class="rank-num ${i<3?'top3':''}">#${i+1}</div>${spriteImg(e.name)}
       <div class="rank-info"><div class="rank-name-line"><span class="rank-name">${esc(e.name)}</span>${rdTags(e)}</div><div class="rank-moves">${rdMoves(e)}</div></div>
-      <div class="score-pill ${i<3?'gold':''}">${rel(e).toFixed(0)}</div></div>`).join('');
-  return `<div class="rdh">🏅 AI 티어리스트</div>
-    <div class="small">1위 대비 점수로 S(90↑) · A(80↑) · B(70↑) · C(60↑)로 나눠요. 이름을 누르면 상세로 가요.</div>${tierHtml}
-    <div class="rdh">🧩 AI 추천 파티 (6마리)</div>
-    <div class="small" style="margin-bottom:6px">같은 진화 계열은 한 마리만, 메가·원시는 1마리까지만 넣었어요.</div>
-    <div class="rank-list">${partyHtml}</div>
-    <div class="rdh">📋 전체 순위 (${list.length}마리)</div>
-    <div class="rank-list">${rows}</div>
-    ${list.length>o.limit?`<button class="secondary full" style="margin-top:8px" onclick="${o.more}">더보기 (${shown.length}/${list.length})</button>`:''}`;
+      <div style="text-align:right;font-size:10px;line-height:1.3">${isFinite(e.est)?`<div style="color:var(--gold);font-weight:800">${e.est.toFixed(2)}</div><div class="small">예상 인원</div>`:''}</div></div>`).join('')}</div>
+    ${list.length>limit?`<button class="secondary full" style="margin-top:8px" onclick="${more}">더보기 (${shown.length}/${list.length})</button>`:''}`;
 }
-/* ---- 메타분석: 속성별 레이드 랭킹 ---- */
-let RD_T='불꽃',RD_F={shadow:true,mega:true,legend:true},RD_LIM=15;
+const pbFail=(link,label)=>`<div class="notice" style="margin-top:6px">Pokebattler에서 순위를 받지 못했어요.<br><span class="small">원인: ${esc(PB_DIAG.err||'알 수 없음')}</span><br><a href="${link}" target="_blank" rel="noopener" style="color:var(--cyan)">${label} ↗</a> · <a onclick="pbRetry()" style="color:var(--cyan);cursor:pointer">다시 시도</a></div>`;
+function pbRetry(){pbLoadRankings(true).then(()=>{renderRaidTab();if(DETAIL_TAB==='raid')renderRaidDetail()})}
+const TEN=t=>TYPE_EN[t]||'normal';
+
+/* ---- 메타분석: 속성별 레이드 순위 ---- */
+let RD_T='불꽃',RD_F={shadow:true,mega:true,legend:true},RD_LIM=20;
 function metaTab(w){
   const raid=w==='raid';
   document.getElementById('metaBattle').classList.toggle('hidden',raid);
@@ -3987,50 +4045,105 @@ function metaTab(w){
   document.getElementById('mtRaid').classList.toggle('secondary',!raid);
   if(raid)renderRaidTab();
 }
-function rdPick(T){RD_T=T;RD_LIM=15;renderRaidTab()}
-function rdTog(k){RD_F[k]=!RD_F[k];RD_LIM=15;renderRaidTab()}
+function rdPick(T){RD_T=T;RD_LIM=20;renderRaidTab()}
+function rdTog(k){RD_F[k]=!RD_F[k];RD_LIM=20;renderRaidTab()}
 function rdMore(){RD_LIM+=20;renderRaidTab()}
 function renderRaidTab(){
   const box=document.getElementById('rdBody');if(!box)return;
   document.getElementById('rdTypes').innerHTML=TYPES.map(T=>`<button type="button" class="rdt ${T===RD_T?'on':''}" onclick="rdPick('${T}')">${typeIcon(T,22)}<span>${T}</span></button>`).join('');
   document.getElementById('rdToggles').innerHTML=[['shadow','그림자 포함'],['mega','메가·원시 포함'],['legend','전설·환상 포함']].map(([k,l])=>`<button type="button" class="rdtog ${RD_F[k]?'on':''}" onclick="rdTog('${k}')">${RD_F[k]?'✓ ':''}${l}</button>`).join('');
-  if(!SPLIST.length||!Object.keys(MV).length){box.innerHTML='<div class="small">포켓몬·기술 데이터를 불러오는 중이에요. 연동진단 탭에서 전체 동기화를 눌러 주세요.</div>';return}
-  const list=raidFilter(raidIndex().by[RD_T]||[],RD_F);
-  box.innerHTML=`<h3 style="margin:6px 0 0">${typeIcon(RD_T,22)} ${RD_T} 속성 공격수</h3>`+raidBlockHtml(list,{limit:RD_LIM,more:'rdMore()'});
+  const link=`${PB_WEB}/raids/attackers/type/${TEN(RD_T)}`;
+  const src=`<div class="pbsrc">데이터: <a href="${link}" target="_blank" rel="noopener">Pokebattler</a> · Lv40 · 날씨 없음 · ${esc(PB_DIAG.st)}</div>`;
+  if(!PBR){
+    box.innerHTML='<div class="small">Pokebattler 순위를 불러오는 중…</div>';
+    pbLoadRankings().then(r=>{if(document.getElementById('metaRaid').classList.contains('hidden'))return;if(r)renderRaidTab();else box.innerHTML=pbFail(link,`Pokebattler ${RD_T} 속성 순위 열기`)});
+    return;
+  }
+  if(!Object.keys(MV).length){box.innerHTML='<div class="small">기술 데이터를 불러오는 중이에요.</div>';return}
+  const list=raidFilter(pbByType()[RD_T]||[],RD_F);
+  box.innerHTML=`<h3 style="margin:6px 0">${typeIcon(RD_T,22)} ${RD_T} 기술 공격수 (${list.length})</h3>`+(list.length?pbRows(list,RD_LIM,'rdMore()'):'<div class="small">표시할 포켓몬이 없어요. 필터를 바꿔 보세요.</div>')+src;
 }
+
 /* ---- 포켓몬 상세: 레이드 탭 ---- */
-let RB_MODE='all',RB_LIM=10;
-function rbMode(m){RB_MODE=m;RB_LIM=10;renderRaidBoss()}
+let RB_MODE='all',RB_LIM=15;
+function rbMode(m){RB_MODE=m;RB_LIM=15;renderRaidBoss()}
 function rbMore(){RB_LIM+=15;renderRaidBoss()}
+function pvToPb(id){
+  const sh=/_shadow$/.test(id),s=id.replace(/_shadow$/,''),u=s.toUpperCase();
+  let c;
+  if(/_(mega(_[xy])?|primal)$/.test(s))c=[u];
+  else if(/_alolan$/.test(s))c=[u.replace(/_ALOLAN$/,'_ALOLA_FORM')];
+  else if(/_(galarian|hisuian|paldean)$/.test(s))c=[u+'_FORM'];
+  else if(s.includes('_'))c=[u+'_FORM',u];
+  else c=[u];
+  return sh?[...new Set(c.map(x=>x.replace(/_FORM$/,'')+'_SHADOW_FORM'))]:c;
+}
+function pbTiers(id){
+  const g=GM[id],tg=g?.tg||[],leg=tg.includes('legendary')||tg.includes('mythical');
+  if(/_primal/.test(id))return['RAID_LEVEL_PRIMAL','RAID_LEVEL_5'];
+  if(/_mega/.test(id))return leg?['RAID_LEVEL_MEGA_5','RAID_LEVEL_MEGA']:['RAID_LEVEL_MEGA','RAID_LEVEL_5'];
+  if(/_shadow$/.test(id))return leg?['RAID_LEVEL_5_SHADOW','RAID_LEVEL_5']:['RAID_LEVEL_3_SHADOW','RAID_LEVEL_3'];
+  if(tg.includes('ultrabeast'))return['RAID_LEVEL_ULTRA_BEAST','RAID_LEVEL_5'];
+  return leg?['RAID_LEVEL_5']:['RAID_LEVEL_3','RAID_LEVEL_5'];
+}
+const pbBossLink=(boss,tier)=>`${PB_WEB}/raids/defenders/${boss}/levels/${tier}/attackers/levels/40/${PB_STRAT}?${PB_Q}&attackerTypes=POKEMON_TYPE_ALL&numParty=1`;
+/* 보스 상대 추천 공격수 (Pokebattler 카운터 순위 그대로) */
+function pbLoadCounters(id){
+  if(PBC[id])return Promise.resolve(PBC[id]);
+  if(PBC_LOAD[id])return PBC_LOAD[id];
+  PBC_LOAD[id]=(async()=>{
+    const key='pb:ctr:v1:'+id,meta=await kvGet('meta:'+key),cached=await kvGet('data:'+key);
+    if(cached&&meta&&Date.now()-meta.at<PB_TTL)return PBC[id]=cached;
+    const bosses=pvToPb(id),tiers=pbTiers(id);let err='';
+    outer:for(const boss of bosses.slice(0,2))for(const tier of tiers.slice(0,2)){
+      try{
+        const list=pbCompact(await pbFetchJson(`${PB}/raids/defenders/${boss}/levels/${tier}/attackers/levels/40/${PB_STRAT}?${PB_Q}&attackerTypes=POKEMON_TYPE_ALL`));
+        const seen=new Set(),uniq=list.filter(x=>!seen.has(x.p)&&seen.add(x.p));
+        if(uniq.length){const r={ok:true,boss,tier,list:uniq};await kvSet('data:'+key,r);await kvSet('meta:'+key,{at:Date.now()});return PBC[id]=r}
+        err='응답에 카운터 목록이 없어요';
+      }catch(e){err=e instanceof TypeError?'접속 차단 (브라우저 보안 정책 또는 네트워크)':e.message;if(e instanceof TypeError)break outer}
+    }
+    if(cached)return PBC[id]=cached;
+    return{ok:false,err,boss:bosses[0],tier:tiers[0]};
+  })().finally(()=>{delete PBC_LOAD[id]});
+  return PBC_LOAD[id];
+}
 function renderRaidDetail(){
   const box=document.getElementById('dtRaid');if(!box)return;
   const sp=DETAIL_SP;
-  if(!sp||!sp.id||!GM[sp.id]||!Object.keys(MV).length){box.innerHTML='<div class="card"><div class="small">포켓몬·기술 데이터를 동기화하면 레이드 정보가 표시됩니다. (연동진단 탭 → 전체 데이터 동기화)</div></div>';return}
-  const idx=raidIndex();
-  const rows=TYPES.map(T=>{const arr=idx.by[T]||[],i=arr.findIndex(x=>x.id===sp.id);return i<0?null:{T,rank:i+1,n:arr.length,e:arr[i],rel:arr[i].score/arr[0].score*100}}).filter(Boolean).sort((a,b)=>a.rank-b.rank);
-  const topR=rows.filter(r=>r.rank<=30),show=topR.length?topR.slice(0,6):rows.slice(0,3);
-  const rowHtml=r=>`<div class="rank-row" style="grid-template-columns:30px minmax(0,1fr) auto;cursor:default">
-      ${typeIcon(r.T,26)}
-      <div class="rank-info"><div class="rank-name"><b>${r.T} 속성 #${r.rank}</b> <span class="small">/ ${r.n}마리</span></div>
-      <div class="rank-moves">추천 노말 ${esc(mvName(r.e.f))} · 차지 <b>${esc(mvName(r.e.c))}</b></div></div>
-      <span class="tag">${raidTierOf(r.rel)}티어</span></div>`;
+  if(!sp||!sp.id||!GM[sp.id]){box.innerHTML='<div class="card"><div class="small">도감 데이터를 동기화하면 레이드 정보가 표시됩니다. (연동진단 탭 → 전체 데이터 동기화)</div></div>';return}
   const weak=matchupGroups(sp.types).weak.sort((a,b)=>b.m-a.m);
-  box.innerHTML=`
-    <div class="card">
-      <h2>레이드 공격수 랭킹</h2>
-      ${topR.length?`<div class="small">상위 30위 안에 드는 속성 (전체 기준)</div>
+  let rankHtml;
+  if(!PBR){
+    rankHtml='<div class="small">Pokebattler 순위를 불러오는 중…</div>';
+    pbLoadRankings().then(r=>{if(DETAIL_SP===sp&&DETAIL_TAB==='raid'){if(r)renderRaidDetail();else{const b=document.getElementById('pbRankBox');if(b)b.innerHTML=pbFail(`${PB_WEB}/raids/attackers/rankings/normal`,'Pokebattler 공격수 순위 열기')}}});
+  }else{
+    const by=pbByType();
+    const rows=TYPES.map(T=>{const arr=by[T]||[],i=arr.findIndex(x=>x.id===sp.id);return i<0?null:{T,rank:i+1,n:arr.length,e:arr[i]}}).filter(Boolean).sort((a,b)=>a.rank-b.rank);
+    const topR=rows.filter(r=>r.rank<=30),show=topR.length?topR.slice(0,6):rows.slice(0,3);
+    const rowHtml=r=>`<div class="rank-row" style="grid-template-columns:30px minmax(0,1fr) auto;cursor:default">
+      ${typeIcon(r.T,26)}
+      <div class="rank-info"><div class="rank-name"><b>${r.T} 기술 #${r.rank}</b> <span class="small">/ ${r.n}마리</span></div>
+      <div class="rank-moves">노말 ${esc(mvName(r.e.f))} · 차지 <b>${esc(mvName(r.e.c))}</b></div></div>
+      <span class="small">${isFinite(r.e.est)?r.e.est.toFixed(2)+'명':''}</span></div>`;
+    rankHtml=`${topR.length?`<div class="small">상위 30위 안에 드는 속성</div>
         <div class="tline" style="margin:6px 0">${topR.map(r=>typeIcon(r.T,28)).join('')}</div>
         <div class="notice" style="margin:6px 0"><b>속성별 추천 차지기술 1개씩</b><br>${topR.slice(0,6).map(r=>`${typeIcon(r.T,16)} ${esc(mvName(r.e.c))}`).join(' · ')}</div>`
-        :`<div class="small" style="margin-bottom:6px">어느 속성에서도 상위 30위 안에 들지 못했어요. 가장 높은 속성은 아래와 같아요.</div>`}
-      <div class="rank-list">${show.map(rowHtml).join('')||'<div class="small">차지기술 데이터가 없어요.</div>'}</div>
-      <div class="small" style="margin-top:6px">PvPoke 기술 수치로 계산한 AI 추정이에요. 메가·그림자 폼은 각각 따로 순위가 매겨져요.</div>
+      :(rows.length?`<div class="small" style="margin-bottom:6px">어느 속성에서도 상위 30위 안에 들지 못했어요. 가장 높은 속성은 아래와 같아요.</div>`:'<div class="small">Pokebattler 순위에 이 포켓몬이 없어요.</div>')}
+      <div class="rank-list">${show.map(rowHtml).join('')}</div>`;
+  }
+  box.innerHTML=`
+    <div class="card">
+      <h2>레이드 공격수 순위</h2>
+      <div id="pbRankBox">${rankHtml}</div>
+      <div class="pbsrc">데이터: <a href="${PB_WEB}/raids/attackers/rankings/normal" target="_blank" rel="noopener">Pokebattler</a> 공격수 순위를 차지기술 속성별로 나눈 거예요. 오른쪽 숫자는 예상 인원이에요.</div>
     </div>
     <div class="card">
       <h2>이 포켓몬이 레이드 보스일 때 추천 포켓몬</h2>
       <div class="small">약점 속성</div>
       <div class="tline" style="margin:4px 0 8px">${weak.map(w=>`<span class="tchip">${typeIcon(w.type,22)}<b>×${w.m.toFixed(2)}</b></span>`).join('')||'없음'}</div>
       <div class="tabs2">
-        <button id="rbAll" onclick="rbMode('all')">전체 티어리스트</button>
+        <button id="rbAll" onclick="rbMode('all')">전체</button>
         <button id="rbNorm" class="secondary" onclick="rbMode('norm')">일반 (전설·메가·환상 제외)</button>
       </div>
       <div id="rbBody"></div>
@@ -4041,9 +4154,20 @@ function renderRaidBoss(){
   const box=document.getElementById('rbBody');if(!box||!DETAIL_SP)return;
   document.getElementById('rbAll')?.classList.toggle('secondary',RB_MODE!=='all');
   document.getElementById('rbNorm')?.classList.toggle('secondary',RB_MODE!=='norm');
-  const o=RB_MODE==='all'?{shadow:true,mega:true,legend:true}:{shadow:true,mega:false,legend:false};
-  const list=raidFilter(raidVs(DETAIL_SP.types),o);
-  box.innerHTML=raidBlockHtml(list,{limit:RB_LIM,more:'rbMore()'});
+  const sp=DETAIL_SP,id=sp.id;
+  const draw=r=>{
+    if(DETAIL_SP!==sp||!document.getElementById('rbBody'))return;
+    const b=document.getElementById('rbBody');
+    const link=pbBossLink(r.boss,r.tier);
+    if(!r.ok){b.innerHTML=`<div class="notice" style="margin-top:6px">Pokebattler에서 카운터 순위를 받지 못했어요.<br><span class="small">원인: ${esc(r.err||'알 수 없음')}</span><br><a href="${link}" target="_blank" rel="noopener" style="color:var(--cyan)">Pokebattler에서 ${esc(sp.name)} 카운터 보기 ↗</a></div>`;return}
+    const all=r.list.map(pbEntry);
+    const list=RB_MODE==='all'?all:raidFilter(all,{shadow:true,mega:false,legend:false});
+    b.innerHTML=(list.length?pbRows(list,RB_LIM,'rbMore()'):'<div class="small">표시할 포켓몬이 없어요.</div>')
+      +`<div class="pbsrc">데이터: <a href="${link}" target="_blank" rel="noopener">Pokebattler 카운터</a> · ${esc(r.tier.replace('RAID_LEVEL_','레이드 ').replace(/_/g,' '))} · Lv40 · 날씨 없음 · 순서는 Pokebattler 기준이에요</div>`;
+  };
+  if(PBC[id]){draw(PBC[id]);return}
+  box.innerHTML='<div class="small">Pokebattler 카운터 순위를 불러오는 중…</div>';
+  pbLoadCounters(id).then(draw);
 }
 
 

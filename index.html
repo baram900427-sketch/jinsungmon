@@ -482,9 +482,8 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
       <button id="mtBattle" onclick="metaTab('battle')">⚔ 배틀</button>
       <button id="mtRaid" class="secondary" onclick="metaTab('raid')">🐉 레이드</button>
     </div>
-    <div class="jump-tabs" id="mtJump" style="grid-template-columns:repeat(4,1fr)">
+    <div class="jump-tabs" id="mtJump">
       <button class="active" onclick="jumpSec('secRank',this)">개체 순위</button>
-      <button onclick="jumpSec('secTier',this)">티어</button>
       <button onclick="jumpSec('secPartyRank',this)">파티 순위</button>
       <button onclick="jumpSec('secPartyRec',this)">파티 추천</button>
     </div>
@@ -513,12 +512,6 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
     <div class="rtabs"><button id="rrAll" onclick="rankRoleTab('all')">종합</button><button id="rrD" class="secondary" onclick="rankRoleTab('d')">딜러</button><button id="rrT" class="secondary" onclick="rankRoleTab('t')">탱커</button></div>
     <div id="metaList" class="rank-list"></div>
     <button id="btnMoreRank" class="secondary full" style="margin-top:9px" onclick="moreRank()">+30위 더보기</button>
-  </div>
-
-  <div id="secTier" class="card">
-    <h2>AI 티어리스트</h2>
-    <div class="small" style="margin-bottom:6px">선택 리그 상위 80마리를 <b>PvPoke 종합 점수 70% + 가장 높은 포지션(선봉·교체·마무리) 점수 30%</b>로 다시 매긴 AI 기준이에요. 공식 티어가 아니에요.</div>
-    <div id="tierBody"></div>
   </div>
 
   <div id="secPartyRank" class="card">
@@ -980,7 +973,7 @@ const tk=t=>KOTYPE[t]||null;
 const RB='https://raw.githubusercontent.com/';
 const PVR=RB+'pvpoke/pvpoke/master/src/data/';
 const SPR=RB+'PokeAPI/sprites/master/sprites/pokemon/';
-const CACHE_V='v18';
+const CACHE_V='v19';
 const JSD='https://cdn.jsdelivr.net/gh/';
 const pv=p=>[PVR+p,JSD+'pvpoke/pvpoke@master/src/data/'+p];
 const SD=f=>[RB+'bigfoott/ScrapedDuck/data/'+f,JSD+'bigfoott/ScrapedDuck@data/'+f];
@@ -1034,7 +1027,7 @@ function buildGM(j){
   const g={},m={};
   (j.moves||[]).forEach(x=>m[x.moveId]={n:x.name,t:x.type,p:x.power||0,e:x.energy||0,eg:x.energyGain||0,cd:x.cooldown||0,bf:x.buffs||null,bt:x.buffTarget||'',bc:x.buffApplyChance||'',bs:x.buffsSelf||null,bo:x.buffsOpponent||null});
   (j.pokemon||[]).forEach(p=>g[p.speciesId]={id:p.speciesId,n:p.speciesName,d:p.dex,t:(p.types||[]).filter(t=>t&&t!=='none'),a:p.baseStats?.atk||0,df:p.baseStats?.def||0,h:p.baseStats?.hp||0,f:p.fastMoves||[],c:p.chargedMoves||[],r:p.released!==false,fm:p.family?.id||'',pr:p.family?.parent||'',ev:p.family?.evolutions||[],lg:[...(p.legacyMoves||[]),...(p.eliteMoves||[])],tg:p.tags||[]});
-  return{g,m,f:(j.formats||[]).map(x=>({t:x.title,c:x.cup,cap:x.cap}))};
+  return{g,m,f:(j.formats||[]).map(x=>({t:x.title,c:x.cup,cap:x.cap})),cups:(j.cups||[]).filter(c=>c&&c.name).map(c=>({name:c.name,title:c.title||'',include:c.include||[],exclude:c.exclude||[],levelCap:c.levelCap||0}))};
 }
 const buildRK=a=>Array.isArray(a)?a.map((e,idx)=>idx<150?({i:e.speciesId,s:e.score,m:e.moveset||[],mu:(e.matchups||[]).slice(0,5).map(x=>x.opponent),co:(e.counters||[]).slice(0,5).map(x=>x.opponent)}):({i:e.speciesId,s:e.score,m:e.moveset||[],mu:[],co:[]})):[];
 function buildCSVMap(t,langCheck){
@@ -1095,7 +1088,7 @@ async function runSync(force){
 
 function applyData(){
   _clc={};_pbType=null;
-  if(PV.gm3){GM=PV.gm3.g;MV=PV.gm3.m;GMF=PV.gm3.f||[]}
+  if(PV.gm3){GM=PV.gm3.g;MV=PV.gm3.m;GMF=PV.gm3.f||[];GMCUPS=PV.gm3.cups||[]}
   if(Array.isArray(PV.formats))GMF=PV.formats.map(x=>({t:x.title,c:x.cup,cap:x.cap}));
   KO=PV.names?.ko||{};EN2DEX=PV.names?.en||{};MVID=PV.mvid||{};MVKO=PV.mvko||{};
   [1500,2500,10000].forEach(c=>{if(PV['r'+c])RK[c]=PV['r'+c]});
@@ -1406,7 +1399,7 @@ function detailedTips(lead,sw,cl,weakL,weakS){
 
 /* ===== 리그 목록: 진행 중 + 예정(다음 시즌까지) + 컵 ===== */
 const CUP_CAP=en=>/ultra league edition/i.test(en)?2500:/little/i.test(en)?500:/master league edition/i.test(en)?10000:1500;
-let GMF=[];
+let GMF=[],GMCUPS=[];
 function findCupFormat(en){
   const name=normEn(String(en).split(':')[0]),cap=CUP_CAP(en);
   return GMF.find(f=>f.cap===cap&&(normEn(f.t)===name||normEn(f.t).startsWith(name)||name.startsWith(normEn(f.t))));
@@ -1467,15 +1460,10 @@ async function renderLeagueRules(k){
   if(BASE_RULES[k]){box.innerHTML=`<b>참가 조건</b> · ${BASE_RULES[k]}`;return}
   const L=LEAGUE_BY_KEY[k];
   if(!L||!L.cup){box.innerHTML='';return}
-  const cap=L.cap;
-  const capTxt=cap>=10000?'CP 제한 없음':`CP ${cap} 이하`;
-  if(!k.startsWith('c:')){box.innerHTML=`<b>참가 조건</b> · ${capTxt} · 세부 규칙은 공식 안내를 확인하세요 (PvPoke에 아직 이 컵이 없어요)${officialLinks(k)}`;return}
-  box.innerHTML=`<b>참가 조건</b> · ${capTxt} · 규칙을 불러오는 중…`;
-  const cup=k.split(':')[1],rules=await loadCupRules(cup);
+  box.innerHTML=`<b>참가 조건</b> · 규칙을 분석하는 중…`;
+  const r=await resolveRules(k);
   if(document.getElementById('league').value!==k)return;
-  if(!rules){box.innerHTML=`<b>참가 조건</b> · ${capTxt} · 세부 규칙을 불러오지 못했어요${officialLinks(k)}`;return}
-  const inc=(rules.include||[]).map(koFilter).filter(Boolean),exc=(rules.exclude||[]).map(koFilter).filter(Boolean);
-  box.innerHTML=`<b>참가 조건</b> · ${capTxt}${rules.levelCap?` · 최대 Lv ${rules.levelCap}`:''}<br>${inc.length?`허용: ${inc.join(' / ')}`:'허용: 제한 없음'}${exc.length?`<br>제외: ${exc.join(' / ')}`:''}${(!inc.length&&!exc.length)?officialLinks(k):''}`;
+  box.innerHTML=`<b>참가 조건</b> · ${rulesText(r,L.cap)}${r?'':officialLinks(k)}`;
 }
 function buildLeagues(){
   const now=Date.now();
@@ -1554,7 +1542,7 @@ function updateLeagueNote(){
   let t=names.length?`진행 중 ${names.length}개 리그${sl?` (~${fmtMD(sl.end)}까지)`:''} · 앱을 열 때마다 자동 갱신`:'진행 중 리그 정보를 찾지 못했습니다.';
   const k=document.getElementById('league').value;
   if((k.startsWith('c:')&&RK[k]&&!RK[k].length)||k.startsWith('x:'))t+=' · 이 컵의 순위가 PvPoke에 아직 없어요.';
-  if(!leagueRows(k).length)t+=' · 이 리그의 순위 데이터가 없어요 (결과 없음)';else if(isEstimating(k))t+=' · 🤖 AI 예상 순위를 보고 있어요';
+  if(!leagueRows(k).length&&AUTO[k]!=='run')t+=' · 이 리그의 순위 데이터가 없어요 (결과 없음)';else if(isEstimating(k))t+=' · 🤖 개체 순위가 없어 AI 티어리스트로 대체 중';
   document.getElementById('leagueNote').textContent=t;
   renderLeagueRules(k);
   updateLeagueBadges();
@@ -1595,6 +1583,7 @@ function rankRoleTab(r){
   renderMeta();
 }
 function renderMeta(){
+  {const k0=leagueKeyNow();if(!hasReal(k0)&&!EST[k0])autoEst(k0)}
   const q=document.getElementById('metaSearch').value.trim();
   const full=currentLeagueList();
   let base=full;
@@ -1620,7 +1609,7 @@ function renderMeta(){
       </div>
       <div class="score-pill ${p.rank<=3?'gold':''}">${p.score}</div>
     </div>`).join('')+(RANK_ROLE==='all'?outOfRankRows(q,full):''))||'<div class="small">검색 결과가 없습니다.</div>';
-  if(!base.length)document.getElementById('rankRangeTag').textContent='결과 없음';
+  if(!base.length)document.getElementById('rankRangeTag').textContent='결과 없음';else if(isEstimating(leagueKeyNow()))document.getElementById('rankRangeTag').textContent=`AI 순위 ${shown.length}/${filtered.length}`;
   {const ml=document.getElementById('metaList');ml.innerHTML=(RANK_ROLE==='all'?estBlock():'')+(base.length?ml.innerHTML:(full.length?'<div class="small">이 역할로 분류된 포켓몬이 없어요.</div>':''));}
 
   const btnMore=document.getElementById('btnMoreRank');
@@ -1628,7 +1617,6 @@ function renderMeta(){
   else{btnMore.classList.remove('hidden');btnMore.textContent=`+30위 더보기 (현재 ${shown.length}/${filtered.length}위)`}
 
   renderPartyRanks(full);
-  renderBattleTier(full);
   initPartyRecommender(full);
 }
 function moreRank(){rankLimit+=30;renderMeta()}
@@ -1652,6 +1640,74 @@ function passRules(id,rules){
   return !exc.some(f=>matchFilter(f,id,g));
 }
 const hasReal=k=>!!(RK[k]&&RK[k].length);
+/* ===== 컵 규칙 자동 분석: PvPoke 컵 파일 → PvPoke 게임마스터 컵 목록 → 컵 이름 추측 → 저장된 규칙 ===== */
+const KNOWN_CUPS={
+  holiday:{title:'Holiday Cup',include:[{filterType:'type',values:['normal','grass','electric','flying','ice','ghost']}],exclude:[],_src:'저장된 규칙 (LeekDuck 2026-12 공지 기준)'}
+};
+const RULES={};
+function cupSlugs(en){
+  const base=String(en||'').split(':')[0].replace(/\b(great|ultra|master|little)\s+league\b/ig,'').replace(/\bedition\b/ig,'').trim();
+  const w=base.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
+  const nc=w.filter(x=>x!=='cup');
+  return [...new Set([nc.join(''),w.join(''),nc.join('-'),nc[0]||''].filter(Boolean))];
+}
+async function rulesForEn(en){
+  const key='en:'+normEn(en);
+  if(RULES[key]!==undefined)return RULES[key];
+  const name=normEn(String(en||'').split(':')[0]),slugs=cupSlugs(en);
+  let r=null;
+  const f=findCupFormat(en);
+  if(f){const x=await loadCupRules(f.c);if(x)r={...x,_src:`PvPoke 컵 규칙 (${f.c})`,_slug:f.c}}
+  if(!r){const c=GMCUPS.find(c=>normEn(c.title)===name||normEn(c.title).replace(/cup$/,'')===name.replace(/cup$/,'')||slugs.includes(c.name));if(c)r={...c,_src:`PvPoke 게임마스터 컵 (${c.name})`,_slug:c.name}}
+  if(!r)for(const s of slugs){const x=await loadCupRules(s);if(x&&(x.include||x.exclude)){r={...x,_src:`PvPoke 컵 규칙 (${s})`,_slug:s};break}}
+  if(!r)for(const s of slugs)if(KNOWN_CUPS[s]){r={...KNOWN_CUPS[s]};break}
+  return RULES[key]=r;
+}
+async function resolveRules(k){
+  k=String(k);
+  if(!k.startsWith('c:')&&!k.startsWith('x:'))return{include:[],exclude:[],_src:'기본 리그'};
+  if(RULES[k]!==undefined)return RULES[k];
+  let r=null;
+  if(k.startsWith('c:')){const c=k.split(':')[1],x=await loadCupRules(c);if(x)r={...x,_src:`PvPoke 컵 규칙 (${c})`}}
+  if(!r){const L=LEAGUE_BY_KEY[k];if(L)r=await rulesForEn(L.en||L.ko)}
+  return RULES[k]=r;
+}
+function rulesText(r,cap){
+  const capTxt=cap>=10000?'CP 제한 없음':`CP ${cap} 이하 (${cap===1500?'슈퍼리그':cap===2500?'하이퍼리그':cap===500?'리틀':'마스터리그'} 기반)`;
+  if(!r)return capTxt+' · 세부 규칙을 찾지 못했어요';
+  const inc=(r.include||[]).map(koFilter).filter(Boolean),exc=(r.exclude||[]).map(koFilter).filter(Boolean);
+  return `${capTxt}${r.levelCap?` · 최대 Lv ${r.levelCap}`:''}<br>${inc.length?`허용: ${esc(inc.join(' / '))}`:'허용: 제한 없음'}${exc.length?`<br>제외: ${esc(exc.join(' / '))}`:''}<div class="small" style="margin-top:2px">규칙 출처: ${esc(r._src||'PvPoke')}</div>`;
+}
+/* ===== 개체 순위가 없을 때 자동 AI 티어리스트 ===== */
+const AUTO={};
+async function autoEst(k){
+  k=String(k);
+  if(hasReal(k)||EST[k]||AUTO[k]==='run'||AUTO[k]==='fail')return;
+  if(k.startsWith('c:')&&RK[k]===undefined)return; /* PvPoke 컵 순위 확인이 끝난 뒤에 */
+  const cap=capOf(k),base=RK[String(cap>=10000?10000:cap)];
+  if(!base||!base.length||!Object.keys(GM).length)return; /* 데이터 로딩 전: 나중에 다시 */
+  AUTO[k]='run';
+  const L=LEAGUE_BY_KEY[k],isCup=!!(L&&L.cup);
+  const rules=isCup?await resolveRules(k):null;
+  if(isCup&&rules)AUTO[k]='run';
+  if(isCup&&!rules){AUTO[k]='fail';AUTO_ERR[k]='컵 참가 조건을 찾지 못했어요';if(leagueKeyNow()===k){_clc={};renderMeta();updateLeagueNote()}return}
+  /* 규칙을 PvPoke에서 찾았으면 그 컵의 실제 순위 파일도 확인 */
+  if(k.startsWith('x:')&&rules._slug){
+    for(const url of pv(`rankings/${rules._slug}/overall/rankings-${cap}.json`)){
+      try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('http');const arr=buildRK(JSON.parse(await r.text()));if(arr.length){RK[k]=arr;AUTO[k]='done';if(leagueKeyNow()===k){_clc={};renderMeta();updateLeagueNote()}return}}catch(e){}
+    }
+  }
+  const rows=isCup?base.filter(e=>passRules(e.i,rules)):base.slice();
+  if(!rows.length){AUTO[k]='fail';AUTO_ERR[k]='조건에 맞는 포켓몬이 없어요';if(leagueKeyNow()===k){_clc={};renderMeta()}return}
+  const meta=new Set(rows.slice(0,30).map(e=>e.i));
+  EST[k]=rows.map(e=>{
+    const w=(e.mu||[]).filter(x=>meta.has(x)).length,l=(e.co||[]).filter(x=>meta.has(x)).length;
+    return{...e,s:Math.max(0,Number(e.s)+(isCup?1.5*(w-l):0)).toFixed(1),base:e.s};
+  }).sort((a,b)=>b.s-a.s);
+  EST_ON[k]=true;AUTO[k]='done';EST_INFO[k]={rules,cap,n:rows.length};
+  if(leagueKeyNow()===k){_clc={};renderMeta();updateLeagueNote()}
+}
+const AUTO_ERR={},EST_INFO={};
 const isEstimating=k=>!hasReal(k)&&!!EST_ON[k]&&!!EST[k];
 function leagueRows(k){
   k=String(k);
@@ -1677,12 +1733,29 @@ function toggleEstimate(){
   const k=leagueKeyNow();
   if(EST_ON[k]){EST_ON[k]=false;_clc={};renderMeta();updateLeagueNote()}else aiEstimate(k);
 }
+const BT_CUT=[['S',8],['A',25],['B',50],['C',80]];
 function estBlock(){
   const k=leagueKeyNow();
   if(hasReal(k))return '';
-  if(isEstimating(k))return `<div class="notice ai-note"><b>🤖 AI 예상 순위 (실제 데이터가 아니에요)</b><div class="small" style="margin-top:3px">${/^m/.test(k)?'같은 CP의 일반 리그 순위를 바탕으로 한 예상이에요. 메가진화 포켓몬은 반영되지 않았어요.':'같은 CP의 일반 리그 순위에 이 컵의 참가 조건을 적용해 걸러낸 예상이에요.'}</div><button type="button" class="secondary full" style="margin-top:6px" onclick="toggleEstimate()">AI 예상 끄기</button></div>`;
-  const can=/^m/.test(k)||k.startsWith('c:');
-  return `<div class="notice"><b>결과 없음</b><div class="small" style="margin-top:3px">${esc(leagueName(k))}의 순위 데이터가 아직 없어요.</div>${can?`<button type="button" class="full" style="margin-top:6px" onclick="toggleEstimate()">🤖 AI 예상 순위 보기</button>`:'<div class="small" style="margin-top:3px">예상할 근거(참가 조건)가 부족해요.</div>'}</div>`;
+  if(isEstimating(k)){
+    const list=currentLeagueList(k).slice(0,80),inf=EST_INFO[k]||{};
+    let from=0;
+    const rows=BT_CUT.map(([lab,to])=>{const arr=list.slice(from,to);from=to;return[lab,arr]}).filter(([,a])=>a.length);
+    const chip=p=>`<span class="rdchip" data-n="${esc(p.name)}" onclick="openDetail(this.dataset.n)">${esc(p.name)}</span>`;
+    const cup=!!(LEAGUE_BY_KEY[k]&&LEAGUE_BY_KEY[k].cup);
+    return `<div class="notice ai-note"><b>개체 순위가 없어 AI 티어리스트로 대체합니다.</b>
+      <div class="small" style="margin-top:3px">${cup?`같은 CP 리그 순위에서 <b>이 컵의 참가 조건</b>에 맞는 포켓몬만 골라, 컵 안 상위권 상대와의 상성(이기는/지는 상대)을 반영해 다시 매겼어요.`:'같은 CP의 일반 리그 순위를 바탕으로 한 예상이에요. 메가진화 포켓몬은 반영되지 않았어요.'} 공식 순위가 아니에요.</div>
+      ${cup&&inf.rules?`<div class="small" style="margin-top:4px"><b>참가 조건</b> · ${rulesText(inf.rules,inf.cap)}</div>`:''}</div>
+      <div style="margin:4px 0 10px">${rows.map(([lab,arr])=>`<div class="tierrow"><span class="tierlab t${lab}">${lab}</span><div class="tierchips">${arr.map(chip).join('')}</div></div>`).join('')}</div>
+      <div class="rdh" style="margin-top:0">📋 AI 순위</div>`;
+  }
+  const st=AUTO[k];
+  if(st==='fail')return `<div class="notice"><b>결과 없음</b><div class="small" style="margin-top:3px">${esc(leagueName(k))}의 순위 데이터가 없고, AI 티어리스트도 만들지 못했어요 (${esc(AUTO_ERR[k]||'')}).</div>${officialLinks(k)}</div>`;
+  return `<div class="notice"><b>순위 데이터 확인 중…</b><div class="small" style="margin-top:3px">${esc(leagueName(k))}의 순위가 없으면 참가 조건을 분석해 AI 티어리스트를 자동으로 만들어요.</div></div>`;
+}
+function estNote(){
+  const k=leagueKeyNow();
+  return isEstimating(k)?'<div class="small" style="margin-bottom:6px">🤖 AI 티어리스트 기준으로 만든 조합이에요 (공식 순위 없음).</div>':'';
 }
 /* ===== 파티 순위: 실제 포지션 점수와 팀 완성도로 계산 ===== */
 function buildPartyPool(full){
@@ -1706,7 +1779,7 @@ function renderPartyRanks(full){
   const shown=PARTY_POOL.slice(0,partyLimit);
   document.getElementById('partyRangeTag').textContent=shown.length?`상위 1 ~ ${shown.length}조합`:'결과 없음';
   const k=leagueKeyNow();
-  document.getElementById('partyRankList').innerHTML=estBlock()+(shown.map((pt,idx)=>`
+  document.getElementById('partyRankList').innerHTML=estNote()+(shown.map((pt,idx)=>`
     <div class="party-card">
       <div class="row between">
         <b>#${idx+1} 추천 조합</b>
@@ -2960,14 +3033,8 @@ function openRaidEvent(i){
 let GBL_VIEW=[],_gblTok=0;
 async function gblRuleHtml(p){
   if(p.k&&BASE_RULES[p.k])return esc(BASE_RULES[p.k]);
-  const f=findCupFormat(p.en||'');
-  const cap=f?f.cap:CUP_CAP(p.en||'');
-  const capTxt=cap>=10000?'CP 제한 없음':`CP ${cap} 이하`;
-  if(!f)return `${capTxt} · 세부 규칙은 공식 안내를 확인하세요`;
-  const rules=await loadCupRules(f.c);
-  if(!rules)return `${capTxt} · 세부 규칙을 불러오지 못했어요`;
-  const inc=(rules.include||[]).map(koFilter).filter(Boolean),exc=(rules.exclude||[]).map(koFilter).filter(Boolean);
-  return `${capTxt}${rules.levelCap?` · 최대 Lv ${rules.levelCap}`:''}<br>${inc.length?`허용: ${esc(inc.join(' / '))}`:'허용: 제한 없음'}${exc.length?`<br>제외: ${esc(exc.join(' / '))}`:''}`;
+  const f=findCupFormat(p.en||''),cap=f?f.cap:CUP_CAP(p.en||'');
+  return rulesText(await rulesForEn(p.en||p.ko),cap);
 }
 async function openGblPopup(i){
   const s=GBL_VIEW[i];if(!s)return;
@@ -3900,36 +3967,6 @@ function saveBulk(){
   document.getElementById('bulkText').value='';
 }
 
-
-/* ===================== v1.9 배틀 AI 티어리스트 ===================== */
-const BT_CUT=[['S',8],['A',25],['B',50],['C',80]];
-function renderBattleTier(full){
-  const box=document.getElementById('tierBody');if(!box)return;
-  if(!full||!full.length){box.innerHTML='<div class="small">이 리그는 순위 데이터가 없어 티어를 만들 수 없어요.</div>';return}
-  const k=leagueKeyNow();
-  const pool=full.slice(0,80).map(p=>{
-    const pos=Math.max(...['lead','switch','closer'].map(s=>slotScoreById(p.id,p.score,s,k)));
-    return{...p,ai:Number(p.score)*0.7+pos*0.3};
-  }).sort((a,b)=>b.ai-a.ai);
-  const tierOf={};let from=0;
-  const rows=BT_CUT.map(([lab,to])=>{const arr=pool.slice(from,to);from=to;arr.forEach(p=>tierOf[p.name]=lab);return[lab,arr]}).filter(([,a])=>a.length);
-  const chip=p=>`<span class="rdchip" data-n="${esc(p.name)}" onclick="openDetail(this.dataset.n)">${esc(p.name)}<i>#${p.rank}</i></span>`;
-  const uniq=arr=>{const s=new Set();return arr.filter(pt=>{const k=[pt.lead,pt.sw,pt.cl].sort().join('|');if(s.has(k))return false;s.add(k);return true})};
-  const parties=uniq((PARTY_POOL||[]).filter(pt=>[pt.lead,pt.sw,pt.cl].every(n=>tierOf[n]&&tierOf[n]!=='C'))).slice(0,3);
-  const usePt=parties.length?parties:uniq(PARTY_POOL||[]).slice(0,3);
-  box.innerHTML=rows.map(([lab,arr])=>`<div class="tierrow"><span class="tierlab t${lab}">${lab}</span><div class="tierchips">${arr.map(chip).join('')}</div></div>`).join('')
-    +`<div class="small" style="margin-top:4px">#숫자는 PvPoke 종합 순위예요.</div>
-    <div class="rdh">🧩 AI 추천 파티</div>
-    <div class="small" style="margin-bottom:6px">${parties.length?'S~B 티어로만 짠 조합 중 팀 점수가 높은 순이에요.':'S~B 티어만으로 만든 조합이 없어 전체 조합 상위를 보여 줘요.'}</div>
-    ${usePt.map((pt,i)=>`<div class="party-card">
-      <div class="row between"><b>AI 추천 #${i+1}</b><span class="tag">팀 ${pt.ev.grade}등급 ${pt.ev.total}점</span></div>
-      <div class="party-trio">${[['선봉','lead',pt.lead],['교체','sw',pt.sw],['마무리','cl',pt.cl]].map(([role,cls,nm])=>`
-        <div class="slot-box" data-n="${esc(nm)}" onclick="openDetail(this.dataset.n)" style="cursor:pointer">
-          <span class="slot-role ${cls}">${role}</span>
-          <div style="display:flex;justify-content:center">${spriteImg(nm)}</div>
-          <div class="slot-name">${esc(nm)} <b style="color:var(--gold)">${tierOf[nm]||''}</b></div>
-        </div>`).join('')}</div></div>`).join('')||'<div class="small">파티를 만들 데이터가 부족해요.</div>'}`;
-}
 
 /* ===================== v1.9 레이드: Pokebattler 순위 그대로 ===================== */
 const PB='https://fight.pokebattler.com',PB_WEB='https://www.pokebattler.com';

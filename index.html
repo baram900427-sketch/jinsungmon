@@ -422,6 +422,29 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 .sp-task{font-size:12px;line-height:1.45;margin-top:3px}
 .sp-rw{color:var(--gold);font-weight:700}
 .sp-hit{background:#4c1d95;border-radius:6px;padding:0 4px}
+
+.meta-sticky{position:sticky;top:0;z-index:40;background:var(--bg);padding:8px 0 6px;margin:0 0 10px;box-shadow:0 8px 8px -8px rgba(0,0,0,.7)}
+@supports(padding-top:env(safe-area-inset-top)){.meta-sticky{padding-top:calc(8px + env(safe-area-inset-top))}}
+.meta-sticky .subtabs,.meta-sticky .jump-tabs{position:static;box-shadow:none;padding:0;margin:0 0 6px;background:none}
+.meta-sticky .jump-tabs{margin:0}
+#secRank,#secPartyRank,#secPartyRec{scroll-margin-top:110px}
+.mvc.pick{cursor:pointer}
+.mvc.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.mvstat{margin-top:3px;font-size:11px;font-weight:700;color:#e9d5ff;line-height:1.5}
+.mvstat b{color:var(--gold)}
+.mvlegend{font-size:10.5px;color:#d8c5f2;background:#3a2455;border:1px solid #553678;border-radius:8px;padding:6px 8px;margin-bottom:8px;line-height:1.5}
+.rdtypes{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0}
+.rdt{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;font-size:10px;border-radius:10px;background:#2e1b47;border:1px solid #553678;color:#eadfff}
+.rdt.on{background:#4c1d95;border-color:#c4b5fd}
+.rdtog{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#2e1b47;border:1px solid #553678;color:#9d86bd}
+.rdtog.on{background:#4c1d95;border-color:#c4b5fd;color:#fff}
+.tierrow{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
+.tierlab{flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#1a0b2e}
+.tS{background:#facc15}.tA{background:#fb923c}.tB{background:#a3e635}.tC{background:#67e8f9}.tD{background:#cbd5e1}
+.tierchips{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.rdchip{font-size:11px;padding:3px 7px;border-radius:999px;background:#2e1b47;border:1px solid #553678;color:#eadfff;cursor:pointer}
+.rdchip i{font-style:normal;color:var(--gold);font-size:9.5px;margin-left:2px}
+.rdh{margin:12px 0 4px;font-size:13px;font-weight:900;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -431,7 +454,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
       <img class="app-badge" src="data:image/png;base64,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" alt="진성몬 아이콘">
       <div>
         <div class="brand">진성몬 <span>포켓몬 LAB</span></div>
-        <div class="subbrand">포켓몬 GO PvP · 도감 · 레이드 · v1.8</div>
+        <div class="subbrand">포켓몬 GO PvP · 도감 · 레이드 · v1.9</div>
       </div>
     </div>
     <div class="row">
@@ -450,11 +473,18 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <main>
 <section id="meta" class="page">
-  <div class="jump-tabs">
-    <button class="active" onclick="jumpSec('secRank',this)">개체 순위</button>
-    <button onclick="jumpSec('secPartyRank',this)">파티 순위</button>
-    <button onclick="jumpSec('secPartyRec',this)">파티 추천</button>
+  <div class="meta-sticky">
+    <div class="subtabs" style="grid-template-columns:1fr 1fr">
+      <button id="mtBattle" onclick="metaTab('battle')">⚔ 배틀</button>
+      <button id="mtRaid" class="secondary" onclick="metaTab('raid')">🐉 레이드</button>
+    </div>
+    <div class="jump-tabs" id="mtJump">
+      <button class="active" onclick="jumpSec('secRank',this)">개체 순위</button>
+      <button onclick="jumpSec('secPartyRank',this)">파티 순위</button>
+      <button onclick="jumpSec('secPartyRec',this)">파티 추천</button>
+    </div>
   </div>
+  <div id="metaBattle">
 
   <div class="filter-stack">
     <div>
@@ -514,6 +544,18 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
     <div id="recPreview" style="margin-top:10px"></div>
     <div id="recEval" style="margin-top:10px"></div>
     <div id="recTips" class="tip-box"></div>
+  </div>
+  </div>
+
+  <div id="metaRaid" class="hidden">
+    <div class="notice">속성별 <b>레이드 공격수 랭킹</b>이에요. 해당 속성 차지기술을 가진 포켓몬을 <b>공격력 × 기술 효율(노말+차지 사이클) × 내구도 보정</b>으로 점수화한 <b>AI 추정</b>이고, PvPoke 기술 수치를 바탕으로 해서 실제 레이드 수치와 다를 수 있어요. 점수는 1위를 100으로 환산해요.</div>
+    <div class="card">
+      <h2>속성별 레이드 랭킹</h2>
+      <div class="small">보스가 약한 속성을 고르세요 (공격 속성 기준)</div>
+      <div id="rdTypes" class="rdtypes"></div>
+      <div id="rdToggles" class="row" style="gap:6px;margin-bottom:6px"></div>
+      <div id="rdBody"></div>
+    </div>
   </div>
 </section>
 
@@ -778,7 +820,7 @@ footer{padding:14px;color:var(--muted);font-size:10px;text-align:center;line-hei
 
 <div id="modalBg" class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBody"></div></div>
 
-<footer>진성몬 포켓몬 LAB v1.8 · iPhone Safari '홈 화면에 추가' 및 모바일 웹앱 지원 · Pokémon 및 관련 상표는 각 권리자에게 귀속됩니다.</footer>
+<footer>진성몬 포켓몬 LAB v1.9 · iPhone Safari '홈 화면에 추가' 및 모바일 웹앱 지원 · Pokémon 및 관련 상표는 각 권리자에게 귀속됩니다.</footer>
 
 <script>
 (function setupWebManifest(){
@@ -1041,7 +1083,7 @@ async function runSync(force){
 }
 
 function applyData(){
-  _clc={};
+  _clc={};resetRaidIdx();
   if(PV.gm3){GM=PV.gm3.g;MV=PV.gm3.m;GMF=PV.gm3.f||[]}
   if(Array.isArray(PV.formats))GMF=PV.formats.map(x=>({t:x.title,c:x.cup,cap:x.cap}));
   KO=PV.names?.ko||{};EN2DEX=PV.names?.en||{};MVID=PV.mvid||{};MVKO=PV.mvko||{};
@@ -1067,6 +1109,7 @@ function applyData(){
   renderResearch();renderSpecial();
   DMAX=[];renderMegaDex();renderDmaxDex();
   ensureMegaRanks();
+  if(!document.getElementById('metaRaid').classList.contains('hidden'))renderRaidTab();
 }
 
 /* ===== 포켓몬 검색 자동완성 (이름 유사 목록 + 진화 계열 + 리그 순위) ===== */
@@ -2819,7 +2862,7 @@ function bossImg(r,cls=''){
   return `<img class="sprite ${cls}" src="${esc(src)}" alt="${esc(r.ko)}" loading="lazy" data-fb="${esc(fb)}" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb}else{this.outerHTML='<div class=\\'orb\\'>◈</div>'}">`;
 }
 function raidRow(r){
-  const nm=`<span class="rank-name plink" data-n="${esc(r.ko)}" onclick="event.stopPropagation();openDetail(this.dataset.n)">${esc(r.ko)}</span>`;
+  const nm=`<span class="rank-name plink" data-n="${esc(r.ko)}" onclick="event.stopPropagation();openDetail(this.dataset.n,'raid')">${esc(r.ko)}</span>`;
   return `
     <div class="rank-row" style="grid-template-columns:38px minmax(0,1fr) 88px" onclick="openRaidPopup(${r.idx})">
       ${bossImg(r)}
@@ -2875,7 +2918,7 @@ function openRaidPopup(idx){
   const per=raidPeriod(r);
   document.getElementById('modalBody').innerHTML=`
     <div class="row between"><span class="tag" style="border-color:#f43f5e;color:#fda4af">레이드 요약</span><button class="ghost" onclick="closeModal()">닫기</button></div>
-    <h2 style="margin:10px 0 6px">${esc(r.label)}: <span class="plink" data-n="${esc(r.ko)}" onclick="closeModal();openDetail(this.dataset.n)">${esc(r.ko)}</span></h2>
+    <h2 style="margin:10px 0 6px">${esc(r.label)}: <span class="plink" data-n="${esc(r.ko)}" onclick="closeModal();openDetail(this.dataset.n,'raid')">${esc(r.ko)}</span></h2>
     <div class="row" style="margin:8px 0">
       ${bossImg(r,'med')}
       <div>
@@ -2886,7 +2929,7 @@ function openRaidPopup(idx){
       </div>
     </div>
     ${weak.length?`<div class="notice" style="margin-bottom:8px"><b>약점 공략 속성:</b> ${weak.map(w=>`${w.type}(×${w.m.toFixed(2)})`).join(', ')}</div>`:''}
-    <button class="full" data-n="${esc(r.ko)}" onclick="closeModal();openDetail(this.dataset.n)">${esc(r.ko)} 배틀·레이드 상세 보기 →</button>`;
+    <button class="full" data-n="${esc(r.ko)}" onclick="closeModal();openDetail(this.dataset.n,'raid')">${esc(r.ko)} 배틀·레이드 상세 보기 →</button>`;
   showModal();
 }
 function openRaidEvent(i){
@@ -2896,7 +2939,7 @@ function openRaidEvent(i){
     <div class="row between"><span class="tag">${esc(e.kind)}</span><button class="ghost" onclick="closeModal()">닫기</button></div>
     <h2 style="margin:10px 0 4px">${esc(e.title)}</h2>
     <div class="small" style="margin-bottom:10px">${fmtDT(e._s)} ~ ${fmtDT(e._e)}</div>
-    ${e.bosses.length?e.bosses.map(b=>`<div class="rank-row" style="grid-template-columns:38px minmax(0,1fr) auto;cursor:pointer" data-n="${esc(b.ko)}" onclick="closeModal();openDetail(this.dataset.n)">${bossImg(b)}<div class="rank-name">${esc(b.ko)}</div>${b.shiny?'<span class="tag">✨</span>':'<span></span>'}</div>`).join(''):`<div class="notice">${esc(e.desc)}</div>`}
+    ${e.bosses.length?e.bosses.map(b=>`<div class="rank-row" style="grid-template-columns:38px minmax(0,1fr) auto;cursor:pointer" data-n="${esc(b.ko)}" onclick="closeModal();openDetail(this.dataset.n,'raid')">${bossImg(b)}<div class="rank-name">${esc(b.ko)}</div>${b.shiny?'<span class="tag">✨</span>':'<span></span>'}</div>`).join(''):`<div class="notice">${esc(e.desc)}</div>`}
     ${link}`;
   showModal();
 }
@@ -3504,26 +3547,50 @@ function ivLine(name,k){
 }
 
 /* ===== 배틀 상세 페이지 ===== */
+let DETAIL_TAB='battle',DETAIL_FAST='',DETAIL_GE=null;
+const mvEPT=M=>{const tn=(M.cd||0)/500;return tn>0?(M.eg||0)/tn:0};
+const mvDPE=M=>M.e>0?(M.p||0)/M.e:0;
 function detailMoves(gEntry,sp){
   const rec=new Set(),order=[leagueKeyNow(),'m1500','1500','2500','10000','m2500','m10000'];
   for(const k of order){const e=leagueRows(k).find(x=>x.i===sp.id);if(e){e.m.forEach(m=>rec.add(m));break}}
   const lg=new Set(gEntry.lg||[]);
+  const fastIds=(gEntry.f||[]).filter(m=>MV[m]);
+  if(!DETAIL_FAST||!fastIds.includes(DETAIL_FAST))DETAIL_FAST=fastIds.find(m=>rec.has(m))||fastIds[0]||'';
+  const SF=MV[DETAIL_FAST],ept=SF?mvEPT(SF):0;
   const card=(m,fast)=>{
     const M=MV[m];if(!M)return '';
     const isRec=rec.has(m),isLg=lg.has(m);
+    if(fast){
+      const sel=m===DETAIL_FAST;
+      return `<div class="mvc pick ${isRec?'isrec':''} ${sel?'sel':''}" onclick="pickFast('${m}')">
+      <div class="mvtags">${sel?'<span class="bdg" style="background:#a16207">선택</span>':''}${isRec?'<span class="bdg rec">추천</span>':''}${isLg?'<span class="bdg lg">레거시</span>':''}</div>
+      <div class="mvname">${typeIcon(tk(M.t),20)}<b>${esc(mvName(m))}</b></div>
+      <div class="small">위력 ${M.p} · 에너지 +${M.eg} · ${M.cd/500}턴</div>
+      <div class="mvstat"><b>EPT</b> ${mvEPT(M).toFixed(2)}</div>
+    </div>`;
+    }
+    const dpe=mvDPE(M);
     return `<div class="mvc ${isRec?'isrec':''}">
       <div class="mvtags">${isRec?'<span class="bdg rec">추천</span>':''}${isLg?'<span class="bdg lg">레거시</span>':''}</div>
       <div class="mvname">${typeIcon(tk(M.t),20)}<b>${esc(mvName(m))}</b></div>
-      <div class="small">${fast?`위력 ${M.p} · 에너지 +${M.eg} · ${M.cd/500}턴`:`위력 ${M.p} · 필요 에너지 ${M.e}`}</div>
+      <div class="small">위력 ${M.p} · 필요 에너지 ${M.e}</div>
+      <div class="mvstat"><b>DPE</b> ${dpe.toFixed(2)}<br><b>DPT</b> ${SF?(ept*dpe).toFixed(2):'-'}</div>
     </div>`;
   };
   const sortRec=arr=>[...arr].sort((a,b)=>(rec.has(b)?1:0)-(rec.has(a)?1:0));
-  return `<div class="mvcols">
+  return `<div class="mvlegend"><b>EPT</b> 턴당 에너지 = 획득 에너지 ÷ 소모 턴 · <b>DPE</b> 에너지당 데미지 = 위력 ÷ 소모 에너지 · <b>DPT</b> 턴당 데미지 = 선택한 노말기술의 EPT × DPE<br>👆 왼쪽 <b>노말 기술을 눌러</b> 선택하면 차지 기술의 DPT가 바뀌어요${SF?` (지금: <b>${esc(mvName(DETAIL_FAST))}</b>)`:''}. 위력만 비교한 값이라 타입 일치·상성은 반영하지 않아요.</div>
+  <div class="mvcols">
     <div><div class="mvh">노말 기술</div>${sortRec(gEntry.f).map(m=>card(m,true)).join('')||'<div class="small">없음</div>'}</div>
     <div><div class="mvh">차지 기술</div>${sortRec(gEntry.c).map(m=>card(m,false)).join('')||'<div class="small">없음</div>'}</div>
   </div>`;
 }
-function openDetail(name){
+function pickFast(m){
+  DETAIL_FAST=m;
+  const b=document.getElementById('movesBox');
+  if(b&&DETAIL_GE&&DETAIL_SP)b.innerHTML=detailMoves(DETAIL_GE,DETAIL_SP);
+}
+
+function openDetail(name,tab){
   closeModal();
   const cur=document.querySelector('.page.active')?.id;
   if(cur&&cur!=='detail')prevPage=cur;
@@ -3533,6 +3600,8 @@ function openDetail(name){
   const cp=calc100CP(sp.a,sp.df,sp.h);
   const g=matchupGroups(sp.types);
   const gEntry=sp.id&&GM[sp.id];
+  DETAIL_SP=(sp.id||sample)?sp:null;
+  DETAIL_GE=(gEntry&&Object.keys(MV).length)?gEntry:null;DETAIL_FAST='';
 
   const leagues=LEAGUE_DEFS.map(l=>[l.ko,l.k,l.cap]).map(([label,k,cap])=>{
     const list=RK[k]||[];
@@ -3542,8 +3611,8 @@ function openDetail(name){
   }).join('');
 
   let movesHtml='';
-  if(gEntry&&Object.keys(MV).length){
-    movesHtml=detailMoves(gEntry,sp);
+  if(DETAIL_GE){
+    movesHtml=detailMoves(DETAIL_GE,sp);
   }else if(sample){
     movesHtml=`
       <div class="mv rec"><div><b>${sample.fast}</b> <span class="rtag">추천 노말</span><div class="small">빠른 에너지 수급 및 자속/견제 타점</div></div></div>
@@ -3551,11 +3620,10 @@ function openDetail(name){
   }else{
     movesHtml='<div class="small">상세 기술 데이터를 동기화하면 전체 기술 수치가 표시됩니다.</div>';
   }
-  DETAIL_SP=(sp.id||sample)?sp:null;DETAIL_CAP=[1500,2500,10000].includes(capOf(leagueKeyNow()))?capOf(leagueKeyNow()):1500;
+  DETAIL_CAP=[1500,2500,10000].includes(capOf(leagueKeyNow()))?capOf(leagueKeyNow()):1500;
   const chip=x=>`<span class="tchip">${typeIcon(x.type,22)}<b>×${x.m.toFixed(2)}</b></span>`;
 
   document.getElementById('detailBody').innerHTML=`
-    <div class="lg-badge" data-src="league"></div>
     <div class="card">
       <div class="row">
         ${spriteImg(name,'large')}
@@ -3569,27 +3637,44 @@ function openDetail(name){
       </div>
     </div>
     ${statsCardHtml(sp,cp)}
-    <div class="card">
-      <h2>PvP 리그별 배틀 순위</h2>
-      <div class="rank-list">${leagues}</div>
+    <div class="subtabs" style="grid-template-columns:1fr 1fr">
+      <button id="dtbB" onclick="detailTab('battle')">⚔ 배틀</button>
+      <button id="dtbR" class="secondary" onclick="detailTab('raid')">🐉 레이드</button>
     </div>
-    ${ivCardHtml()}${posCardHtml()}
-    <div class="card">
-      <h2>기술 정보</h2>
-      <div class="small" style="margin-bottom:6px">왼쪽은 노말, 오른쪽은 차지 기술입니다. <span class="bdg rec">추천</span>은 선택 리그 추천 기술, <span class="bdg lg">레거시</span>는 현재 습득이 제한된 기술입니다.</div>
-      ${movesHtml}
+    <div id="dtBattle">
+      <div class="lg-badge" data-src="league"></div>
+      <div class="card">
+        <h2>PvP 리그별 배틀 순위</h2>
+        <div class="rank-list">${leagues}</div>
+      </div>
+      ${ivCardHtml()}${posCardHtml()}
+      <div class="card">
+        <h2>기술 정보</h2>
+        <div class="small" style="margin-bottom:6px"><span class="bdg rec">추천</span>은 선택 리그 추천 기술, <span class="bdg lg">레거시</span>는 현재 습득이 제한된 기술입니다.</div>
+        <div id="movesBox">${movesHtml}</div>
+      </div>
+      <div class="card">
+        <h2>방어 상성 요약</h2>
+        <div class="small bad" style="margin-bottom:4px">약점 (받는 피해 증가)</div>
+        <div class="tline" style="margin-bottom:8px">${g.weak.map(chip).join('')||'없음'}</div>
+        <div class="small good" style="margin-bottom:4px">내성 (받는 피해 감소)</div>
+        <div class="tline">${[...g.resist,...g.hard].map(chip).join('')||'없음'}</div>
+      </div>
     </div>
-    <div class="card">
-      <h2>방어 상성 요약</h2>
-      <div class="small bad" style="margin-bottom:4px">약점 (받는 피해 증가)</div>
-      <div class="tline" style="margin-bottom:8px">${g.weak.map(chip).join('')||'없음'}</div>
-      <div class="small good" style="margin-bottom:4px">내성 (받는 피해 감소)</div>
-      <div class="tline">${[...g.resist,...g.hard].map(chip).join('')||'없음'}</div>
-    </div>`;
+    <div id="dtRaid" class="hidden"></div>`;
   renderIVTable();
   DETAIL_POSK=leagueKeyNow();renderPosBody();renderRoleBox();updateLeagueBadges();
+  detailTab(tab==='raid'?'raid':'battle');
   showPage('detail');
   window.scrollTo(0,0);
+}
+function detailTab(tb){
+  DETAIL_TAB=tb;
+  document.getElementById('dtBattle')?.classList.toggle('hidden',tb!=='battle');
+  document.getElementById('dtRaid')?.classList.toggle('hidden',tb!=='raid');
+  document.getElementById('dtbB')?.classList.toggle('secondary',tb!=='battle');
+  document.getElementById('dtbR')?.classList.toggle('secondary',tb!=='raid');
+  if(tb==='raid')renderRaidDetail();
 }
 
 function renderDiag(){
@@ -3787,6 +3872,178 @@ function saveBulk(){
   document.getElementById('bulkStatus').textContent=`${picks.length}마리를 등록했어요.`;
   BULK=[];renderBulk();
   document.getElementById('bulkText').value='';
+}
+
+
+/* ===================== v1.9 레이드 분석 (AI 추정) ===================== */
+const RAID_CPM=0.7903; /* Lv40 */
+let _raidIdx=null,_rvCache={};
+function resetRaidIdx(){_raidIdx=null;_rvCache={}}
+function raidFlags(id,g){
+  const tg=(g&&g.tg)||[];
+  return{mega:/_mega(_[xy])?(_shadow)?$/.test(id)||tg.includes('mega'),primal:/_primal/.test(id),leg:tg.includes('legendary'),myth:tg.includes('mythical')};
+}
+function raidPre(sp,g){
+  const sh=sp.shadow;
+  return{atk:(g.a+15)*RAID_CPM*(sh?1.2:1),bulk:Math.pow((g.df+15)/(sh?1.2:1)*(g.h+15),0.3)};
+}
+function raidCalc(sp,pre,F,C,eff){
+  const ft=tk(F.t),ct=tk(C.t);
+  const fd=F.p*(sp.types.includes(ft)?1.2:1)*eff(ft);
+  const cd=C.p*(sp.types.includes(ct)?1.2:1)*eff(ct);
+  const n=C.e/F.eg,tf=F.cd/500;
+  return (n*fd+cd)/(n*tf+1)*pre.atk*pre.bulk;
+}
+const okF=F=>F&&F.p>0&&F.eg>0&&F.cd>0, okC=C=>C&&C.p>0&&C.e>0;
+/* 속성별 인덱스: 해당 속성 차지기술을 가진 포켓몬 (노말기술이 같은 속성이면 약점 추가 적용) */
+function raidIndex(){
+  if(_raidIdx)return _raidIdx;
+  const by={};TYPES.forEach(T=>by[T]=[]);
+  SPLIST.forEach(sp=>{
+    const g=GM[sp.id];if(!g||!g.a)return;
+    const fl=raidFlags(sp.id,g),pre=raidPre(sp,g),best={};
+    (g.c||[]).forEach(cid=>{
+      const C=MV[cid];if(!okC(C))return;const T=tk(C.t);if(!T)return;
+      (g.f||[]).forEach(fid=>{
+        const F=MV[fid];if(!okF(F))return;
+        const s=raidCalc(sp,pre,F,C,x=>x===T?1.6:1);
+        if(!best[T]||s>best[T].score)best[T]={id:sp.id,name:sp.name,score:s,f:fid,c:cid,shadow:sp.shadow,fm:g.fm,...fl};
+      });
+    });
+    for(const T in best)by[T].push(best[T]);
+  });
+  TYPES.forEach(T=>by[T].sort((a,b)=>b.score-a.score));
+  return _raidIdx={by};
+}
+/* 특정 보스(타입 목록) 상대: 모든 기술 조합 중 가장 강한 구성 */
+function raidVs(bossTypes){
+  const key=bossTypes.join('|');
+  if(_rvCache[key])return _rvCache[key];
+  const eff=x=>effectiveness(x,bossTypes),out=[];
+  SPLIST.forEach(sp=>{
+    const g=GM[sp.id];if(!g||!g.a)return;
+    const pre=raidPre(sp,g);let best=null;
+    (g.c||[]).forEach(cid=>{const C=MV[cid];if(!okC(C))return;
+      (g.f||[]).forEach(fid=>{const F=MV[fid];if(!okF(F))return;
+        const s=raidCalc(sp,pre,F,C,eff);
+        if(!best||s>best.score)best={f:fid,c:cid,score:s};
+      });});
+    if(best)out.push({id:sp.id,name:sp.name,shadow:sp.shadow,fm:g.fm,...raidFlags(sp.id,g),...best});
+  });
+  out.sort((a,b)=>b.score-a.score);
+  return _rvCache[key]=out;
+}
+const raidFilter=(list,o)=>list.filter(e=>(o.shadow||!e.shadow)&&(o.mega||!(e.mega||e.primal))&&(o.legend||!(e.leg||e.myth)));
+const raidTierOf=r=>r>=90?'S':r>=80?'A':r>=70?'B':r>=60?'C':'D';
+function raidParty(list){
+  const seen=new Set(),out=[];let mega=0;
+  for(const e of list){
+    const k=e.fm||e.id;if(seen.has(k))continue;
+    const m=e.mega||e.primal;if(m&&mega>=1)continue;
+    seen.add(k);if(m)mega++;out.push(e);if(out.length>=6)break;
+  }
+  return out;
+}
+function rdTags(e){
+  const L=[[e.shadow,'그림자'],[e.mega,'메가'],[e.primal,'원시'],[e.leg,'전설'],[e.myth,'환상']];
+  return L.filter(([on,l])=>on&&!String(e.name).startsWith(l)).map(([,l])=>`<span class="tag" style="padding:1px 5px;font-size:9.5px">${l}</span>`).join('');
+}
+const rdMoves=e=>`노말 ${esc(mvName(e.f))} · 차지 ${esc(mvName(e.c))}`;
+/* 티어리스트 + 추천 파티 + 순위 목록 */
+function raidBlockHtml(list,o){
+  if(!list.length)return '<div class="small">표시할 포켓몬이 없어요. 필터를 바꿔 보세요.</div>';
+  const top=list[0].score,rel=e=>e.score/top*100;
+  const tiers={S:[],A:[],B:[],C:[]};
+  list.forEach(e=>{const tr=raidTierOf(rel(e));if(tiers[tr])tiers[tr].push(e)});
+  const chip=e=>`<span class="rdchip" data-n="${esc(e.name)}" onclick="openDetail(this.dataset.n,'raid')">${esc(e.name)}</span>`;
+  const tierHtml=['S','A','B','C'].filter(k=>tiers[k].length).map(k=>`<div class="tierrow"><span class="tierlab t${k}">${k}</span><div class="tierchips">${tiers[k].slice(0,12).map(chip).join('')}${tiers[k].length>12?`<span class="small">외 ${tiers[k].length-12}마리</span>`:''}</div></div>`).join('');
+  const party=raidParty(list);
+  const partyHtml=party.map((e,i)=>`<div class="rank-row" data-n="${esc(e.name)}" onclick="openDetail(this.dataset.n,'raid')">
+      <div class="rank-num">${i+1}</div>${spriteImg(e.name)}
+      <div class="rank-info"><div class="rank-name-line"><span class="rank-name">${esc(e.name)}</span>${rdTags(e)}</div><div class="rank-moves">${rdMoves(e)}</div></div>
+      <div class="score-pill ${raidTierOf(rel(e))==='S'?'gold':''}">${raidTierOf(rel(e))}</div></div>`).join('');
+  const shown=list.slice(0,o.limit);
+  const rows=shown.map((e,i)=>`<div class="rank-row" data-n="${esc(e.name)}" onclick="openDetail(this.dataset.n,'raid')">
+      <div class="rank-num ${i<3?'top3':''}">#${i+1}</div>${spriteImg(e.name)}
+      <div class="rank-info"><div class="rank-name-line"><span class="rank-name">${esc(e.name)}</span>${rdTags(e)}</div><div class="rank-moves">${rdMoves(e)}</div></div>
+      <div class="score-pill ${i<3?'gold':''}">${rel(e).toFixed(0)}</div></div>`).join('');
+  return `<div class="rdh">🏅 AI 티어리스트</div>
+    <div class="small">1위 대비 점수로 S(90↑) · A(80↑) · B(70↑) · C(60↑)로 나눠요. 이름을 누르면 상세로 가요.</div>${tierHtml}
+    <div class="rdh">🧩 AI 추천 파티 (6마리)</div>
+    <div class="small" style="margin-bottom:6px">같은 진화 계열은 한 마리만, 메가·원시는 1마리까지만 넣었어요.</div>
+    <div class="rank-list">${partyHtml}</div>
+    <div class="rdh">📋 전체 순위 (${list.length}마리)</div>
+    <div class="rank-list">${rows}</div>
+    ${list.length>o.limit?`<button class="secondary full" style="margin-top:8px" onclick="${o.more}">더보기 (${shown.length}/${list.length})</button>`:''}`;
+}
+/* ---- 메타분석: 속성별 레이드 랭킹 ---- */
+let RD_T='불꽃',RD_F={shadow:true,mega:true,legend:true},RD_LIM=15;
+function metaTab(w){
+  const raid=w==='raid';
+  document.getElementById('metaBattle').classList.toggle('hidden',raid);
+  document.getElementById('metaRaid').classList.toggle('hidden',!raid);
+  document.getElementById('mtJump').classList.toggle('hidden',raid);
+  document.getElementById('mtBattle').classList.toggle('secondary',raid);
+  document.getElementById('mtRaid').classList.toggle('secondary',!raid);
+  if(raid)renderRaidTab();
+}
+function rdPick(T){RD_T=T;RD_LIM=15;renderRaidTab()}
+function rdTog(k){RD_F[k]=!RD_F[k];RD_LIM=15;renderRaidTab()}
+function rdMore(){RD_LIM+=20;renderRaidTab()}
+function renderRaidTab(){
+  const box=document.getElementById('rdBody');if(!box)return;
+  document.getElementById('rdTypes').innerHTML=TYPES.map(T=>`<button type="button" class="rdt ${T===RD_T?'on':''}" onclick="rdPick('${T}')">${typeIcon(T,22)}<span>${T}</span></button>`).join('');
+  document.getElementById('rdToggles').innerHTML=[['shadow','그림자 포함'],['mega','메가·원시 포함'],['legend','전설·환상 포함']].map(([k,l])=>`<button type="button" class="rdtog ${RD_F[k]?'on':''}" onclick="rdTog('${k}')">${RD_F[k]?'✓ ':''}${l}</button>`).join('');
+  if(!SPLIST.length||!Object.keys(MV).length){box.innerHTML='<div class="small">포켓몬·기술 데이터를 불러오는 중이에요. 연동진단 탭에서 전체 동기화를 눌러 주세요.</div>';return}
+  const list=raidFilter(raidIndex().by[RD_T]||[],RD_F);
+  box.innerHTML=`<h3 style="margin:6px 0 0">${typeIcon(RD_T,22)} ${RD_T} 속성 공격수</h3>`+raidBlockHtml(list,{limit:RD_LIM,more:'rdMore()'});
+}
+/* ---- 포켓몬 상세: 레이드 탭 ---- */
+let RB_MODE='all',RB_LIM=10;
+function rbMode(m){RB_MODE=m;RB_LIM=10;renderRaidBoss()}
+function rbMore(){RB_LIM+=15;renderRaidBoss()}
+function renderRaidDetail(){
+  const box=document.getElementById('dtRaid');if(!box)return;
+  const sp=DETAIL_SP;
+  if(!sp||!sp.id||!GM[sp.id]||!Object.keys(MV).length){box.innerHTML='<div class="card"><div class="small">포켓몬·기술 데이터를 동기화하면 레이드 정보가 표시됩니다. (연동진단 탭 → 전체 데이터 동기화)</div></div>';return}
+  const idx=raidIndex();
+  const rows=TYPES.map(T=>{const arr=idx.by[T]||[],i=arr.findIndex(x=>x.id===sp.id);return i<0?null:{T,rank:i+1,n:arr.length,e:arr[i],rel:arr[i].score/arr[0].score*100}}).filter(Boolean).sort((a,b)=>a.rank-b.rank);
+  const topR=rows.filter(r=>r.rank<=30),show=topR.length?topR.slice(0,6):rows.slice(0,3);
+  const rowHtml=r=>`<div class="rank-row" style="grid-template-columns:30px minmax(0,1fr) auto;cursor:default">
+      ${typeIcon(r.T,26)}
+      <div class="rank-info"><div class="rank-name"><b>${r.T} 속성 #${r.rank}</b> <span class="small">/ ${r.n}마리</span></div>
+      <div class="rank-moves">추천 노말 ${esc(mvName(r.e.f))} · 차지 <b>${esc(mvName(r.e.c))}</b></div></div>
+      <span class="tag">${raidTierOf(r.rel)}티어</span></div>`;
+  const weak=matchupGroups(sp.types).weak.sort((a,b)=>b.m-a.m);
+  box.innerHTML=`
+    <div class="card">
+      <h2>레이드 공격수 랭킹</h2>
+      ${topR.length?`<div class="small">상위 30위 안에 드는 속성 (전체 기준)</div>
+        <div class="tline" style="margin:6px 0">${topR.map(r=>typeIcon(r.T,28)).join('')}</div>
+        <div class="notice" style="margin:6px 0"><b>속성별 추천 차지기술 1개씩</b><br>${topR.slice(0,6).map(r=>`${typeIcon(r.T,16)} ${esc(mvName(r.e.c))}`).join(' · ')}</div>`
+        :`<div class="small" style="margin-bottom:6px">어느 속성에서도 상위 30위 안에 들지 못했어요. 가장 높은 속성은 아래와 같아요.</div>`}
+      <div class="rank-list">${show.map(rowHtml).join('')||'<div class="small">차지기술 데이터가 없어요.</div>'}</div>
+      <div class="small" style="margin-top:6px">PvPoke 기술 수치로 계산한 AI 추정이에요. 메가·그림자 폼은 각각 따로 순위가 매겨져요.</div>
+    </div>
+    <div class="card">
+      <h2>이 포켓몬이 레이드 보스일 때 추천 포켓몬</h2>
+      <div class="small">약점 속성</div>
+      <div class="tline" style="margin:4px 0 8px">${weak.map(w=>`<span class="tchip">${typeIcon(w.type,22)}<b>×${w.m.toFixed(2)}</b></span>`).join('')||'없음'}</div>
+      <div class="tabs2">
+        <button id="rbAll" onclick="rbMode('all')">전체 티어리스트</button>
+        <button id="rbNorm" class="secondary" onclick="rbMode('norm')">일반 (전설·메가·환상 제외)</button>
+      </div>
+      <div id="rbBody"></div>
+    </div>`;
+  renderRaidBoss();
+}
+function renderRaidBoss(){
+  const box=document.getElementById('rbBody');if(!box||!DETAIL_SP)return;
+  document.getElementById('rbAll')?.classList.toggle('secondary',RB_MODE!=='all');
+  document.getElementById('rbNorm')?.classList.toggle('secondary',RB_MODE!=='norm');
+  const o=RB_MODE==='all'?{shadow:true,mega:true,legend:true}:{shadow:true,mega:false,legend:false};
+  const list=raidFilter(raidVs(DETAIL_SP.types),o);
+  box.innerHTML=raidBlockHtml(list,{limit:RB_LIM,more:'rbMore()'});
 }
 
 
